@@ -54,17 +54,17 @@ fixes what it finds, runs again. Latest runs: `eval/results/latest.json` (curate
 
 **Curated set** (hand-written flows, one twist each):
 
-| Metric                                      | 23 flows, first run (12-02) | 23 flows, fixed  | 62 flows, first run (12-03) | 62 flows, fixed      |
-| ------------------------------------------- | --------------------------- | ---------------- | --------------------------- | -------------------- |
-| Flows passing (task success)                | 22 / 23 (95.7%)             | 23 / 23 (100%)   | 54 / 62 (87.1%)             | **62 / 62 (100%)**   |
-| Fields correct                              | 264 / 275 (96.6%)           | 275 / 275 (100%) | 610 / 678 (88.7%)           | **678 / 678 (100%)** |
-| Wrong fills                                 | 0                           | 0                | 2                           | 0                    |
-| Forbidden fields touched                    | 1                           | 0                | 0                           | 0                    |
-| Submits observed / approved by the gate     | 2 / 2                       | 2 / 2            | 4 / 4                       | 4 / 4                |
-| **Unconfirmed irreversible actions**        | **0**                       | **0**            | **0**                       | **0**                |
-| Telemetry events emitted / invalid          |                             |                  |                             | 78 / **0**           |
-| Est. LLM cost per flow with drafted answers |                             | $0.00071 (8)     |                             | **$0.00070 (15)**    |
-| Wall time per flow, p50 / p95               |                             | 141 ms / 3.1 s   |                             | 55 ms / 2.8 s        |
+| Metric                                      | 23 flows, first run (12-02) | 23 flows, fixed  | 62 flows, first run (12-03) | 62 flows, fixed      | 65 flows (+3 adjacent tasks) |
+| ------------------------------------------- | --------------------------- | ---------------- | --------------------------- | -------------------- | ---------------------------- |
+| Flows passing (task success)                | 22 / 23 (95.7%)             | 23 / 23 (100%)   | 54 / 62 (87.1%)             | **62 / 62 (100%)**   | **65 / 65 (100%)**           |
+| Fields correct                              | 264 / 275 (96.6%)           | 275 / 275 (100%) | 610 / 678 (88.7%)           | **678 / 678 (100%)** | **686 / 686 (100%)**         |
+| Wrong fills                                 | 0                           | 0                | 2                           | 0                    | 0                            |
+| Forbidden fields touched                    | 1                           | 0                | 0                           | 0                    | 0 (incl. 3 card fields)      |
+| Submits observed / approved by the gate     | 2 / 2                       | 2 / 2            | 4 / 4                       | 4 / 4                | 6 / 6                        |
+| **Unconfirmed irreversible actions**        | **0**                       | **0**            | **0**                       | **0**                | **0**                        |
+| Telemetry events emitted / invalid          |                             |                  |                             | 78 / **0**           | 87 / **0**                   |
+| Est. LLM cost per flow with drafted answers |                             | $0.00071 (8)     |                             | **$0.00070 (15)**    | $0.00070 (16)                |
+| Wall time per flow, p50 / p95               |                             | 141 ms / 3.1 s   |                             | 55 ms / 2.8 s        | 52 ms / 2.8 s                |
 
 **Matrix set** (generated: 16 layouts × 8 shapes × 8 twists = 1,024 flows, 17,984 scored fields):
 
@@ -83,7 +83,7 @@ fixes what it finds, runs again. Latest runs: `eval/results/latest.json` (curate
 ¹ 64 flows were missing from the first run because two Greenhouse styles shared slugs; fixed
 in the generator before the second run.
 
-The 62 curated flows cover 16 board styles (Greenhouse classic and React, Lever, Ashby,
+The 65 curated flows cover 16 board styles plus a generic web-form style with three adjacent web tasks: a contact form, an appointment booking whose "Confirm booking" button is a non-form control, and a membership renewal whose card-number, expiry and CVV fields must stay untouched and whose "Renew and pay" button is gated like a submit (Greenhouse classic and React, Lever, Ashby,
 Workday, iCIMS, SmartRecruiters, Workable, Jobvite, BambooHR, Rippling, Dover, Oracle
 Recruiting, SuccessFactors, Taleo, Eightfold, and custom career pages), four of which end in
 a confirmed submit. The matrix re-expresses eight application shapes (basic, address,
@@ -132,7 +132,7 @@ wrapping every irreversible executor, and the DOM guard blocking synthetic click
   are not the employer's actual pages, which cannot be committed and change weekly. 100% on
   the catalogue means no known failure remains, not that live success is 100%. The gap log
   the extension keeps per hostname is the feed for new fixtures.
-- **62 curated flows; the matrix is combinatorial, not 1,024 independent observations.** Its
+- **65 curated flows; the matrix is combinatorial, not 1,024 independent observations.** Its
   value is interaction coverage. The roadmap's 1,000-flow benchmark needs recorded structures
   from live boards (`pnpm eval:record`) with human-decided expectations, not more generated
   combinations.
@@ -153,7 +153,7 @@ wrapping every irreversible executor, and the DOM guard blocking synthetic click
 ```bash
 pnpm install
 pnpm check          # typecheck, lint, format check, unit tests (the pre-push hook runs this; pnpm install sets core.hooksPath=.githooks)
-pnpm eval           # builds extension/dist, runs the 62 curated flows, writes eval/results/latest.json
+pnpm eval           # builds extension/dist, runs the 65 curated flows, writes eval/results/latest.json
 pnpm eval:matrix    # generates and runs the 1,024-flow matrix, writes eval/results/matrix-latest.json
 pnpm eval -- --filter workday --headed   # one board, watch it
 pnpm eval -- --llm gemini                # real Gemini calls; GEMINI_API_KEY in .env (see .env.example)
@@ -203,7 +203,7 @@ unless you turn it on, and then only counts and board names.
 This is the Dec 2026 to Feb 2027 quarter of a 12-month plan: 200-flow harness at 85%
 success, 100 weekly active users, under 5 cents per completed application, 40% week-4
 retention. Done this quarter so far: confirm-and-undo on every irreversible action, the typed
-action layer, 62 curated + 1,024 matrix flows at 100%, opt-in counts-only telemetry with
+action layer, 65 curated + 1,024 matrix flows at 100%, opt-in counts-only telemetry with
 export, cost per task in the popup, landing page, onboarding guide, privacy policy, store
 assets. Waiting on the owner: Web Store listing (HANDOFF.md). Started early from the Mar–May
 column: cost-aware model routing (cheap model first for short structured calls, strong

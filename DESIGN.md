@@ -102,14 +102,14 @@ gesture on the review panel. Never performed by auto-fill. Never performed in ev
 unless the harness is explicitly testing the confirmed path with a real (Playwright
 trusted) click.
 
-| Kind               | Example                                                                                                                                                                                                   | Why irreversible                                                                                     |
-| ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
-| `submit_form`      | Clicking "Submit application", `form.submit()`, Enter in a form, any `button[type=submit]` or default-type button inside a form, any button whose text matches submit / apply / send application / finish | Transmits the application to the employer. Cannot be recalled.                                       |
-| `send_message`     | Sending an email, LinkedIn message, or any outbound message on the user's behalf                                                                                                                          | Recipient receives it. The product only drafts; this kind exists so it is gated if ever implemented. |
-| `create_account`   | Creating an ATS account (Workday, iCIMS) with the user's email                                                                                                                                            | Creates records at a third party; many ATS forbid duplicates.                                        |
-| `payment`          | Any purchase or payment                                                                                                                                                                                   | Money moves. Not implemented; classified so it can never be reached ungated.                         |
-| `delete_user_data` | Clearing the tracker, deleting a resume, restoring a backup over live data                                                                                                                                | Destroys the user's own data. Gated with a different confirm copy ("this deletes N rows").           |
-| `grant_oauth`      | Starting the Gmail OAuth flow                                                                                                                                                                             | Grants a third party access; must be an explicit click.                                              |
+| Kind               | Example                                                                                                                                                                                                                                                                                                                   | Why irreversible                                                                                     |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| `submit_form`      | Clicking "Submit application", `form.submit()`, Enter in a form, any `button[type=submit]` or default-type button inside a form, any button whose text matches submit / apply / send application / finish, and on adjacent web tasks pay now / place order / checkout / confirm booking or appointment / book now / renew | Transmits the application to the employer. Cannot be recalled.                                       |
+| `send_message`     | Sending an email, LinkedIn message, or any outbound message on the user's behalf                                                                                                                                                                                                                                          | Recipient receives it. The product only drafts; this kind exists so it is gated if ever implemented. |
+| `create_account`   | Creating an ATS account (Workday, iCIMS) with the user's email                                                                                                                                                                                                                                                            | Creates records at a third party; many ATS forbid duplicates.                                        |
+| `payment`          | Any purchase or payment                                                                                                                                                                                                                                                                                                   | Money moves. Not implemented; classified so it can never be reached ungated.                         |
+| `delete_user_data` | Clearing the tracker, deleting a resume, restoring a backup over live data                                                                                                                                                                                                                                                | Destroys the user's own data. Gated with a different confirm copy ("this deletes N rows").           |
+| `grant_oauth`      | Starting the Gmail OAuth flow                                                                                                                                                                                                                                                                                             | Grants a third party access; must be an explicit click.                                              |
 
 **Class B: transmits personal data off-device before submission.** Requires a one-time
 consent per site per session, shown inline in the pill, not the full review panel.
@@ -288,7 +288,7 @@ expected values are derived from the same spec as the page.
 
 Two fixture sets, both run in CI:
 
-- **Curated** (`eval/fixtures/`, committed, 62 flows as of 2026-12-03): hand-written in
+- **Curated** (`eval/fixtures/`, committed, 65 flows as of 2026-12-03): hand-written in
   `eval/gen/flows.ts`, one twist each, the set whose failures get read one by one.
 - **Matrix** (`eval/fixtures-matrix/`, generated at eval time, 1,024 flows): 16 board styles
   × 8 application shapes × 8 twists from `eval/gen/matrix.ts`, each field re-expressed in the
@@ -496,7 +496,11 @@ Milestones:
 - ~~Firefox and Edge builds (Mar to May).~~ Done early, section 7.
 - LLM-driven planning of which actions to take; this quarter the planner is rule-based and
   the LLM only writes text.
-- Tasks beyond job applications (Jun to Aug).
+- ~~Tasks beyond job applications (Jun to Aug).~~ Started: the same engine and gate run on
+  generic web forms. Three curated flows (contact form, appointment booking with a non-form
+  "Confirm booking" control, membership renewal with forbidden card fields and a "Renew and
+  pay" control) pass at 100%; `isSubmitLike` now also gates pay / order / checkout / book /
+  renew wording. Scheduling and renewals on real sites still need recordings.
 - ~~Data deletion flow, security policy, support process (Jun to Aug).~~ Done early: Options →
   Your data (export everything, disconnect Gmail with token revocation, delete everything;
   verified in the real Options page), `SECURITY.md` with the one-paragraph threat model and

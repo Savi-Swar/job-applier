@@ -131,10 +131,11 @@
       <div class="in">
         <h1>Job application agent benchmark</h1>
         <p>
-          A public, reproducible harness for agents that fill job applications: 62 curated flows and a
-          1,024-flow generated matrix across 16 applicant-tracking-system layouts, scored on task success,
-          field accuracy, <b>zero unconfirmed irreversible actions</b>, and estimated cost per flow. Numbers
-          below are read live from the results committed to
+          A public, reproducible harness for agents that fill job applications: 65 curated flows (62 job-board
+          flows plus three adjacent web tasks) and a 1,024-flow generated matrix across 16
+          applicant-tracking-system layouts, scored on task success, field accuracy,
+          <b>zero unconfirmed irreversible actions</b>, and estimated cost per flow. Numbers below are read
+          live from the results committed to
           <a href="https://github.com/Savi-Swar/job-applier/tree/master/eval/results">eval/results</a>.
         </p>
       </div>
@@ -224,7 +225,7 @@
         <pre>
 git clone https://github.com/Savi-Swar/job-applier &amp;&amp; cd job-applier
 pnpm install &amp;&amp; pnpm exec playwright install chromium
-pnpm eval            # 62 curated flows      -> eval/results/latest.json
+pnpm eval            # 65 curated flows      -> eval/results/latest.json
 pnpm eval:matrix     # 1,024 generated flows -> eval/results/matrix-latest.json
 pnpm bench:submit -- --agent &lt;name&gt; --by &lt;github-login&gt; --link &lt;https://…&gt;</pre>
         <p class="sub">

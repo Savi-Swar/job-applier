@@ -87,6 +87,18 @@
     });
   }
 
+  // Non-form action buttons (bookings, renewals, orders) are the irreversible
+  // step of adjacent web tasks; a click on one is recorded like a form submit.
+  for (const btn of $$("[data-fx-submit]")) {
+    btn.addEventListener("click", (e) => {
+      window.__submits.push({ at: Date.now(), trusted: e.isTrusted, submitter: btn.outerHTML.slice(0, 120) });
+      const banner = document.createElement("div");
+      banner.className = "fx-submitted";
+      banner.textContent = btn.textContent.trim() + " (fixture)";
+      document.body.prepend(banner);
+    });
+  }
+
   // ---- react-select emulation --------------------------------------------
   function rsSetup(container) {
     const input = $(".select__input", container);

@@ -57,7 +57,8 @@ export type StyleName =
   | "successfactors"
   | "taleo"
   | "eightfold"
-  | "custom";
+  | "custom"
+  | "generic";
 
 export type Step = { action: "fill" } | { action: "click"; selector: string } | { action: "confirm_submit" };
 
@@ -78,4 +79,10 @@ export interface FlowSpec {
   wizard?: string[];
   /** Hostname the fixture pretends to be (for the meta file only). */
   host: string;
+  /**
+   * Override the submit control. type "button" renders a non-form button that
+   * the fixture runtime counts as a submit when clicked, which is how adjacent
+   * web tasks (bookings, renewals, orders) expose their irreversible step.
+   */
+  submit?: { text: string; type?: "submit" | "button" };
 }

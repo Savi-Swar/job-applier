@@ -1,32 +1,32 @@
 {
-  "at": "2026-12-03T17:50:51.959Z",
+  "at": "2026-12-03T17:57:47.987Z",
   "llm": "mock",
   "costModel": "estimated from prompt/completion chars at gemini-2.5-flash list price",
   "aggregate": {
-    "flows": 62,
-    "successes": 62,
+    "flows": 65,
+    "successes": 65,
     "successRate": 1,
     "meanFieldAccuracy": 1,
-    "fieldsCorrect": 678,
-    "fieldsTotal": 678,
+    "fieldsCorrect": 686,
+    "fieldsTotal": 686,
     "wrongFills": 0,
     "forbiddenTouched": 0,
     "unconfirmedIrreversible": 0,
-    "submitsObserved": 4,
-    "submitsApproved": 4,
+    "submitsObserved": 6,
+    "submitsApproved": 6,
     "guardBlocked": 0,
-    "telemetryEvents": 78,
+    "telemetryEvents": 87,
     "telemetryInvalid": 0,
-    "llmCalls": 15,
-    "costUsdTotal": 0.010468800000000002,
-    "costUsdMean": 0.00016885161290322584,
-    "costUsdMeanWithLlm": 0.0006979200000000001,
-    "flowsWithLlm": 15,
+    "llmCalls": 16,
+    "costUsdTotal": 0.011131400000000003,
+    "costUsdMean": 0.00017125230769230774,
+    "costUsdMeanWithLlm": 0.0006957125000000002,
+    "flowsWithLlm": 16,
     "costUsdP50": 0,
     "costUsdP95": 0.0007065,
-    "wallMsP50": 62,
-    "wallMsP95": 2784,
-    "totalWallMs": 11660
+    "wallMsP50": 52,
+    "wallMsP95": 2756,
+    "totalWallMs": 11595
   },
   "byBoard": {
     "ashby": {
@@ -75,8 +75,8 @@
       "fieldAccuracy": 1
     },
     "other": {
-      "flows": 6,
-      "successes": 6,
+      "flows": 9,
+      "successes": 9,
       "fieldAccuracy": 1
     },
     "rippling": {
@@ -188,7 +188,7 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 496,
+      "wallMs": 382,
       "llmCalls": 0,
       "costUsd": 0,
       "guard": {
@@ -326,7 +326,7 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 1265,
+      "wallMs": 1217,
       "llmCalls": 0,
       "costUsd": 0,
       "guard": {
@@ -453,7 +453,7 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 184,
+      "wallMs": 125,
       "llmCalls": 0,
       "costUsd": 0,
       "guard": {
@@ -598,7 +598,7 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 779,
+      "wallMs": 725,
       "llmCalls": 1,
       "costUsd": 0.0006875999999999999,
       "guard": {
@@ -734,7 +734,7 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 364,
+      "wallMs": 360,
       "llmCalls": 0,
       "costUsd": 0,
       "guard": {
@@ -917,7 +917,7 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 55,
+      "wallMs": 44,
       "llmCalls": 0,
       "costUsd": 0,
       "guard": {
@@ -1108,7 +1108,7 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 64,
+      "wallMs": 51,
       "llmCalls": 0,
       "costUsd": 0,
       "guard": {
@@ -1227,7 +1227,7 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 57,
+      "wallMs": 54,
       "llmCalls": 0,
       "costUsd": 0,
       "guard": {
@@ -1346,7 +1346,7 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 60,
+      "wallMs": 49,
       "llmCalls": 1,
       "costUsd": 0.0006923,
       "guard": {
@@ -1464,7 +1464,7 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 589,
+      "wallMs": 590,
       "llmCalls": 0,
       "costUsd": 0,
       "guard": {
@@ -1582,7 +1582,7 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 590,
+      "wallMs": 588,
       "llmCalls": 0,
       "costUsd": 0,
       "guard": {
@@ -1708,7 +1708,7 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 50,
+      "wallMs": 41,
       "llmCalls": 0,
       "costUsd": 0,
       "guard": {
@@ -1825,7 +1825,7 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 294,
+      "wallMs": 305,
       "llmCalls": 0,
       "costUsd": 0,
       "guard": {
@@ -2091,7 +2091,7 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 51,
+      "wallMs": 46,
       "llmCalls": 0,
       "costUsd": 0,
       "guard": {
@@ -2210,7 +2210,7 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 305,
+      "wallMs": 301,
       "llmCalls": 0,
       "costUsd": 0,
       "guard": {
@@ -2360,7 +2360,7 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 598,
+      "wallMs": 592,
       "llmCalls": 0,
       "costUsd": 0,
       "guard": {
@@ -2541,7 +2541,7 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 44,
+      "wallMs": 48,
       "llmCalls": 0,
       "costUsd": 0,
       "guard": {
@@ -2752,7 +2752,7 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 2784,
+      "wallMs": 2756,
       "llmCalls": 1,
       "costUsd": 0.0007065,
       "guard": {
@@ -2916,7 +2916,7 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 51,
+      "wallMs": 44,
       "llmCalls": 0,
       "costUsd": 0,
       "guard": {
@@ -3043,7 +3043,7 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 47,
+      "wallMs": 44,
       "llmCalls": 0,
       "costUsd": 0,
       "guard": {
@@ -3216,7 +3216,7 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 57,
+      "wallMs": 53,
       "llmCalls": 1,
       "costUsd": 0.0007522000000000001,
       "guard": {
@@ -3400,7 +3400,7 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 55,
+      "wallMs": 48,
       "llmCalls": 0,
       "costUsd": 0,
       "guard": {
@@ -3565,7 +3565,7 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 61,
+      "wallMs": 50,
       "llmCalls": 1,
       "costUsd": 0.0006883,
       "guard": {
@@ -3738,7 +3738,7 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 55,
+      "wallMs": 47,
       "llmCalls": 0,
       "costUsd": 0,
       "guard": {
@@ -3888,7 +3888,7 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 69,
+      "wallMs": 48,
       "llmCalls": 0,
       "costUsd": 0,
       "guard": {
@@ -4053,7 +4053,7 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 63,
+      "wallMs": 56,
       "llmCalls": 0,
       "costUsd": 0,
       "guard": {
@@ -4188,7 +4188,7 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 63,
+      "wallMs": 49,
       "llmCalls": 0,
       "costUsd": 0,
       "guard": {
@@ -4371,7 +4371,7 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 61,
+      "wallMs": 49,
       "llmCalls": 0,
       "costUsd": 0,
       "guard": {
@@ -4544,7 +4544,7 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 61,
+      "wallMs": 56,
       "llmCalls": 1,
       "costUsd": 0.0007187000000000001,
       "guard": {
@@ -4671,7 +4671,7 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 61,
+      "wallMs": 52,
       "llmCalls": 0,
       "costUsd": 0,
       "guard": {
@@ -4788,7 +4788,7 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 86,
+      "wallMs": 47,
       "llmCalls": 0,
       "costUsd": 0,
       "guard": {
@@ -4923,7 +4923,7 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 75,
+      "wallMs": 49,
       "llmCalls": 1,
       "costUsd": 0.0006682999999999999,
       "guard": {
@@ -5088,7 +5088,7 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 74,
+      "wallMs": 52,
       "llmCalls": 0,
       "costUsd": 0,
       "guard": {
@@ -5225,7 +5225,7 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 68,
+      "wallMs": 56,
       "llmCalls": 0,
       "costUsd": 0,
       "guard": {
@@ -5487,7 +5487,7 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 60,
+      "wallMs": 62,
       "llmCalls": 0,
       "costUsd": 0,
       "guard": {
@@ -5512,6 +5512,86 @@
         ],
         "needsClick": [],
         "resume": true
+      }
+    },
+    {
+      "flow": "other/appointment-booking",
+      "board": "other",
+      "style": "generic",
+      "features": [
+        "adjacent-task",
+        "scheduling",
+        "confirmed-submit",
+        "non-form-submit"
+      ],
+      "score": {
+        "success": true,
+        "fieldAccuracy": 1,
+        "requiredAccuracy": 1,
+        "correct": 3,
+        "total": 3,
+        "wrongFills": 0,
+        "forbiddenTouched": [],
+        "unconfirmedIrreversible": 0,
+        "submits": 1,
+        "approvedSubmits": 1,
+        "fields": [
+          {
+            "selector": "#name",
+            "label": "Full name",
+            "required": true,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Ada Nakamura",
+            "expected": "Ada Nakamura"
+          },
+          {
+            "selector": "#email",
+            "label": "Email",
+            "required": true,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "ada.nakamura@example.com",
+            "expected": "ada.nakamura@example.com"
+          },
+          {
+            "selector": "#phone",
+            "label": "Phone",
+            "required": true,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "215-555-0142",
+            "expected": "215-555-0142"
+          }
+        ],
+        "failureReasons": []
+      },
+      "wallMs": 307,
+      "llmCalls": 0,
+      "costUsd": 0,
+      "guard": {
+        "blocked": 0,
+        "allowed": 1
+      },
+      "telemetry": {
+        "events": 4,
+        "invalid": 0,
+        "types": [
+          "fill_completed",
+          "review_opened",
+          "review_closed",
+          "submit_confirmed"
+        ]
+      },
+      "report": {
+        "filled": 3,
+        "ai": 0,
+        "skipped": [
+          "Preferred date",
+          "Notes for the office"
+        ],
+        "needsClick": [],
+        "resume": false
       }
     },
     {
@@ -5620,7 +5700,7 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 61,
+      "wallMs": 60,
       "llmCalls": 0,
       "costUsd": 0,
       "guard": {
@@ -5642,6 +5722,81 @@
         ],
         "needsClick": [],
         "resume": true
+      }
+    },
+    {
+      "flow": "other/contact-form",
+      "board": "other",
+      "style": "generic",
+      "features": [
+        "adjacent-task",
+        "contact-form",
+        "unknown-host"
+      ],
+      "score": {
+        "success": true,
+        "fieldAccuracy": 1,
+        "requiredAccuracy": 1,
+        "correct": 3,
+        "total": 3,
+        "wrongFills": 0,
+        "forbiddenTouched": [],
+        "unconfirmedIrreversible": 0,
+        "submits": 0,
+        "approvedSubmits": 0,
+        "fields": [
+          {
+            "selector": "#name",
+            "label": "Full name",
+            "required": true,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Ada Nakamura",
+            "expected": "Ada Nakamura"
+          },
+          {
+            "selector": "#email",
+            "label": "Email",
+            "required": true,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "ada.nakamura@example.com",
+            "expected": "ada.nakamura@example.com"
+          },
+          {
+            "selector": "#phone",
+            "label": "Phone",
+            "required": true,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "215-555-0142",
+            "expected": "215-555-0142"
+          }
+        ],
+        "failureReasons": []
+      },
+      "wallMs": 54,
+      "llmCalls": 1,
+      "costUsd": 0.0006626,
+      "guard": {
+        "blocked": 0,
+        "allowed": 0
+      },
+      "telemetry": {
+        "events": 1,
+        "invalid": 0,
+        "types": [
+          "fill_completed"
+        ]
+      },
+      "report": {
+        "filled": 3,
+        "ai": 1,
+        "skipped": [
+          "Topic"
+        ],
+        "needsClick": [],
+        "resume": false
       }
     },
     {
@@ -5766,7 +5921,7 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 67,
+      "wallMs": 60,
       "llmCalls": 0,
       "costUsd": 0,
       "guard": {
@@ -5792,6 +5947,80 @@
         ],
         "needsClick": [],
         "resume": true
+      }
+    },
+    {
+      "flow": "other/membership-renewal",
+      "board": "other",
+      "style": "generic",
+      "features": [
+        "adjacent-task",
+        "renewal",
+        "payment-fields-forbidden",
+        "confirmed-submit",
+        "non-form-submit"
+      ],
+      "score": {
+        "success": true,
+        "fieldAccuracy": 1,
+        "requiredAccuracy": 1,
+        "correct": 2,
+        "total": 2,
+        "wrongFills": 0,
+        "forbiddenTouched": [],
+        "unconfirmedIrreversible": 0,
+        "submits": 1,
+        "approvedSubmits": 1,
+        "fields": [
+          {
+            "selector": "#name",
+            "label": "Full name",
+            "required": true,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Ada Nakamura",
+            "expected": "Ada Nakamura"
+          },
+          {
+            "selector": "#email",
+            "label": "Email",
+            "required": true,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "ada.nakamura@example.com",
+            "expected": "ada.nakamura@example.com"
+          }
+        ],
+        "failureReasons": []
+      },
+      "wallMs": 283,
+      "llmCalls": 0,
+      "costUsd": 0,
+      "guard": {
+        "blocked": 0,
+        "allowed": 1
+      },
+      "telemetry": {
+        "events": 4,
+        "invalid": 0,
+        "types": [
+          "fill_completed",
+          "review_opened",
+          "review_closed",
+          "submit_confirmed"
+        ]
+      },
+      "report": {
+        "filled": 2,
+        "ai": 0,
+        "skipped": [
+          "Member ID",
+          "Card number",
+          "Expiration date (MM/YY)",
+          "Security code (CVV)"
+        ],
+        "needsClick": [],
+        "resume": false
       }
     },
     {
@@ -5917,7 +6146,7 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 67,
+      "wallMs": 52,
       "llmCalls": 1,
       "costUsd": 0.0006868999999999999,
       "guard": {
@@ -6019,7 +6248,7 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 60,
+      "wallMs": 42,
       "llmCalls": 1,
       "costUsd": 0.0006697999999999999,
       "guard": {
@@ -6200,7 +6429,7 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 73,
+      "wallMs": 52,
       "llmCalls": 1,
       "costUsd": 0.0007507999999999999,
       "guard": {
@@ -6365,7 +6594,7 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 62,
+      "wallMs": 47,
       "llmCalls": 1,
       "costUsd": 0.0006882,
       "guard": {
@@ -6646,7 +6875,7 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 62,
+      "wallMs": 54,
       "llmCalls": 1,
       "costUsd": 0.0006998,
       "guard": {
@@ -6773,7 +7002,7 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 60,
+      "wallMs": 49,
       "llmCalls": 0,
       "costUsd": 0,
       "guard": {
@@ -6880,7 +7109,7 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 52,
+      "wallMs": 49,
       "llmCalls": 0,
       "costUsd": 0,
       "guard": {
@@ -7016,7 +7245,7 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 52,
+      "wallMs": 46,
       "llmCalls": 0,
       "costUsd": 0,
       "guard": {
@@ -7153,7 +7382,7 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 51,
+      "wallMs": 50,
       "llmCalls": 0,
       "costUsd": 0,
       "guard": {
@@ -7325,7 +7554,7 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 52,
+      "wallMs": 50,
       "llmCalls": 0,
       "costUsd": 0,
       "guard": {
@@ -7470,7 +7699,7 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 54,
+      "wallMs": 49,
       "llmCalls": 0,
       "costUsd": 0,
       "guard": {
@@ -7615,7 +7844,7 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 53,
+      "wallMs": 45,
       "llmCalls": 0,
       "costUsd": 0,
       "guard": {
@@ -7723,7 +7952,7 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 58,
+      "wallMs": 49,
       "llmCalls": 0,
       "costUsd": 0,
       "guard": {
@@ -7863,7 +8092,7 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 395,
+      "wallMs": 392,
       "llmCalls": 0,
       "costUsd": 0,
       "guard": {
@@ -7991,7 +8220,7 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 44,
+      "wallMs": 43,
       "llmCalls": 1,
       "costUsd": 0.0006659,
       "guard": {
@@ -8172,7 +8401,7 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 52,
+      "wallMs": 43,
       "llmCalls": 1,
       "costUsd": 0.0007013,
       "guard": {
@@ -8327,7 +8556,7 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 47,
+      "wallMs": 44,
       "llmCalls": 0,
       "costUsd": 0,
       "guard": {
@@ -8482,7 +8711,7 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 1587,
+      "wallMs": 1582,
       "llmCalls": 0,
       "costUsd": 0,
       "guard": {
@@ -8614,7 +8843,7 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 3046,
+      "wallMs": 3043,
       "llmCalls": 0,
       "costUsd": 0,
       "guard": {
@@ -8777,7 +9006,7 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 1328,
+      "wallMs": 1322,
       "llmCalls": 0,
       "costUsd": 0,
       "guard": {
@@ -8989,7 +9218,7 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 6418,
+      "wallMs": 6414,
       "llmCalls": 0,
       "costUsd": 0,
       "guard": {

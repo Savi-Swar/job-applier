@@ -35,7 +35,12 @@ export function findSubmitControl(doc: Document, near?: Element | null): HTMLEle
   const score = (el: HTMLElement): number => {
     const t = (el.textContent || (el as HTMLInputElement).value || "").trim().toLowerCase();
     if (/submit application|send application|submit my application/.test(t)) return 4;
-    if (/^submit$|^apply$|apply now|finish|complete application/.test(t)) return 3;
+    if (
+      /^submit$|^apply$|apply now|finish|complete application|confirm (booking|appointment|order|payment)|pay now|place order|renew/.test(
+        t,
+      )
+    )
+      return 3;
     if (t.includes("submit")) return 2;
     return 1;
   };

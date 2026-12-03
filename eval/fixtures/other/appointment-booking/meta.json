@@ -1,0 +1,22 @@
+{
+  "board": "other",
+  "style": "generic",
+  "host": "book.northside-dental.example",
+  "slug": "appointment-booking",
+  "title": "Book an appointment at Northside Dental",
+  "features": [
+    "adjacent-task",
+    "scheduling",
+    "confirmed-submit",
+    "non-form-submit"
+  ],
+  "steps": [
+    {
+      "action": "fill"
+    },
+    {
+      "action": "confirm_submit"
+    }
+  ],
+  "generated": "eval/gen/flows.ts"
+}

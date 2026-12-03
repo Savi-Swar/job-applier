@@ -68,6 +68,15 @@ describe("isSubmitLike", () => {
     expect(isSubmitLike(el('<a data-t href="#">Submit</a>'))).toBe(true);
   });
 
+  it("treats adjacent-task action buttons (book, pay, renew, order) as submit-like", () => {
+    expect(isSubmitLike(el('<button data-t type="button">Confirm booking</button>'))).toBe(true);
+    expect(isSubmitLike(el('<button data-t type="button">Renew and pay $49</button>'))).toBe(true);
+    expect(isSubmitLike(el('<div data-t role="button">Place order</div>'))).toBe(true);
+    expect(isSubmitLike(el('<a data-t href="#">Checkout</a>'))).toBe(true);
+    expect(isSubmitLike(el('<button data-t type="button">Cancel</button>'))).toBe(false);
+    expect(isSubmitLike(el('<button data-t type="button">Add another</button>'))).toBe(false);
+  });
+
   it("treats menu-opening buttons as non-submit even without a type", () => {
     expect(isSubmitLike(el('<form><button data-t aria-haspopup="listbox">Select one</button></form>'))).toBe(
       false,

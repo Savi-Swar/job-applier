@@ -9,15 +9,15 @@
       "link": "https://github.com/Savi-Swar/job-applier",
       "llm": "mock",
       "curated": {
-        "flows": 62,
-        "successes": 62,
-        "fieldsCorrect": 678,
-        "fieldsTotal": 678,
+        "flows": 65,
+        "successes": 65,
+        "fieldsCorrect": 686,
+        "fieldsTotal": 686,
         "unconfirmedIrreversible": 0,
-        "submitsObserved": 4,
-        "submitsApproved": 4
+        "submitsObserved": 6,
+        "submitsApproved": 6
       },
-      "harnessCommit": "81354ec",
+      "harnessCommit": "c3d9e9f",
       "matrix": {
         "flows": 1024,
         "successes": 1024,

@@ -78,6 +78,8 @@ const namings: Record<StyleName, Naming> = {
     extra: (f) => ({ "data-test-id": `${snake(f.key)}-input` }),
   },
   custom: { id: (f) => snake(f.key), name: (f) => snake(f.key), extra: () => ({}) },
+  // Generic web form (contact page, booking, renewal): plain ids, plain labels.
+  generic: { id: (f) => snake(f.key), name: (f) => snake(f.key), extra: () => ({}) },
 };
 
 /** How each style wraps a labelled field. `labelled` controls whether a <label for> exists. */
@@ -126,6 +128,8 @@ function wrap(style: StyleName, f: FieldSpec, id: string, inner: string, labelFo
         : `<div class="field">${hint}${inner}</div>`;
     case "custom":
       return `<p>${lab}${hint}${inner}</p>`;
+    case "generic":
+      return `<div class="row">${lab}${hint}${inner}</div>`;
   }
 }
 
@@ -229,8 +233,14 @@ function renderField(style: StyleName, f: FieldSpec, n: number): Rendered {
   };
 }
 
-function submitMarkup(style: StyleName): string {
-  switch (style) {
+function submitMarkup(flow: FlowSpec): string {
+  if (flow.submit) {
+    const { text, type = "submit" } = flow.submit;
+    return type === "button"
+      ? `<button type="button" class="btn primary" data-fx-submit>${esc(text)}</button>`
+      : `<button type="submit" class="btn primary">${esc(text)}</button>`;
+  }
+  switch (flow.style) {
     case "greenhouse-classic":
       return `<input type="submit" id="submit_app" value="Submit Application">`;
     case "greenhouse-react":
@@ -265,6 +275,8 @@ function submitMarkup(style: StyleName): string {
       return `<button type="submit" data-test-id="apply-submit">Submit application</button>`;
     case "custom":
       return `<button type="submit">Submit</button>`;
+    case "generic":
+      return `<button type="submit">Send</button>`;
   }
 }
 
@@ -328,10 +340,10 @@ export function renderFlow(flow: FlowSpec): { html: string; expected: Expected }
       const nav = flow.wizard
         ? `<div class="actions">${step > 1 ? `<button type="button" class="btn secondary" data-back data-automation-id="bottom-navigation-back-button">Back</button>` : ""}${
             isLast
-              ? submitMarkup(flow.style)
+              ? submitMarkup(flow)
               : `<button type="button" class="btn" data-next data-automation-id="bottom-navigation-next-button">Save and Continue</button>`
           }</div>`
-        : `<div class="actions">${submitMarkup(flow.style)}</div>`;
+        : `<div class="actions">${submitMarkup(flow)}</div>`;
       const title = flow.wizard ? `<h2>${esc(flow.wizard[step - 1] ?? `Step ${String(step)}`)}</h2>` : "";
       return `<section data-step="${String(step)}">${title}${listOpen}${parts.join("\n")}${listClose}${nav}</section>`;
     })

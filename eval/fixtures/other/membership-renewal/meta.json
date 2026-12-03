@@ -1,0 +1,23 @@
+{
+  "board": "other",
+  "style": "generic",
+  "host": "members.cityfitness.example",
+  "slug": "membership-renewal",
+  "title": "Renew membership at City Fitness",
+  "features": [
+    "adjacent-task",
+    "renewal",
+    "payment-fields-forbidden",
+    "confirmed-submit",
+    "non-form-submit"
+  ],
+  "steps": [
+    {
+      "action": "fill"
+    },
+    {
+      "action": "confirm_submit"
+    }
+  ],
+  "generated": "eval/gen/flows.ts"
+}

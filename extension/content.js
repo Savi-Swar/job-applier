@@ -631,6 +631,9 @@ if (!window.__jobApplierLoaded) {
   const SENSITIVE = [
     "date of birth", "criminal", "conviction", "social security", "ssn",
     "passport number", "driver's license", "driver license",
+    // payment credentials: never ours to type, on any page (adjacent tasks included)
+    "card number", "credit card", "debit card", "cvv", "cvc", "security code",
+    "expiration date", "expiry", "routing number", "account number", "iban",
   ];
   // legal acknowledgements are a human's signature, not an autofill's
   const CONSENT = ["privacy policy", "acknowledg", "i agree", "terms of", "consent"];

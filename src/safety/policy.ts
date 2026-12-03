@@ -73,9 +73,12 @@ export function isActionKind(x: unknown): x is ActionKind {
   return typeof x === "string" && (ACTION_KINDS as readonly string[]).includes(x);
 }
 
-/** Button text that means "send this application". */
+/**
+ * Button text that means "do the irreversible thing": send an application, and
+ * for adjacent web tasks, pay, order, book or renew.
+ */
 const SUBMIT_TEXT =
-  /\b(submit|apply now|send application|send my application|finish|complete application|^apply$)\b/i;
+  /\b(submit|apply now|send application|send my application|finish|complete application|^apply$|pay now|place (my |your |the )?order|complete (purchase|booking|order|payment)|check ?out|confirm (booking|appointment|order|purchase|payment|reservation)|book now|renew( now| and pay| membership)?)\b/i;
 
 /**
  * Would activating this element submit a form or an application?

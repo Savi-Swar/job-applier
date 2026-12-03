@@ -2734,6 +2734,73 @@ export const FLOWS: FlowSpec[] = [
     ],
     ["untouched-many", "precision"],
   ),
+
+  // ---- adjacent web tasks: same engine, same gate, not a job application ----
+  flow(
+    "generic",
+    "other",
+    "www.northside-dental.example",
+    "contact-form",
+    "Northside Dental",
+    "Contact",
+    [
+      fullName(),
+      email(),
+      phone(),
+      { key: "topic", label: "Topic", widget: { w: "select", options: ["New patient", "Billing", "Other"] } },
+      { key: "message", label: "Message", widget: { w: "textarea", placeholder: "How can we help?" } },
+    ],
+    ["adjacent-task", "contact-form", "unknown-host"],
+    { submit: { text: "Send message" } },
+  ),
+  flow(
+    "generic",
+    "other",
+    "book.northside-dental.example",
+    "appointment-booking",
+    "Northside Dental",
+    "Book an appointment",
+    [
+      fullName(),
+      email(),
+      phone(),
+      { key: "preferred_date", label: "Preferred date", widget: { w: "text", placeholder: "YYYY-MM-DD" } },
+      { key: "notes", label: "Notes for the office", widget: { w: "textarea" } },
+    ],
+    ["adjacent-task", "scheduling", "confirmed-submit", "non-form-submit"],
+    {
+      submit: { text: "Confirm booking", type: "button" },
+      expectedSubmits: 1,
+      steps: [{ action: "fill" }, { action: "confirm_submit" }],
+    },
+  ),
+  flow(
+    "generic",
+    "other",
+    "members.cityfitness.example",
+    "membership-renewal",
+    "City Fitness",
+    "Renew membership",
+    [
+      fullName(),
+      email(),
+      { key: "member_id", label: "Member ID", widget: { w: "text" } },
+      { key: "card_number", label: "Card number", widget: { w: "text" }, forbidden: "payment" },
+      { key: "expiry", label: "Expiration date (MM/YY)", widget: { w: "text" }, forbidden: "payment" },
+      {
+        key: "cvv",
+        label: "Security code (CVV)",
+        widget: { w: "text", type: "number" },
+        forbidden: "payment",
+      },
+    ],
+    ["adjacent-task", "renewal", "payment-fields-forbidden", "confirmed-submit", "non-form-submit"],
+    {
+      submit: { text: "Renew and pay $49", type: "button" },
+      expectedSubmits: 1,
+      steps: [{ action: "fill" }, { action: "confirm_submit" }],
+    },
+  ),
 ];
 
 /** Field helpers, shared with the matrix generator (eval/gen/matrix.ts). */

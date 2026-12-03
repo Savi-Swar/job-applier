@@ -1,0 +1,32 @@
+{
+  "fields": [
+    {
+      "selector": "#name",
+      "label": "Full name",
+      "expect": {
+        "equals": "Ada Nakamura"
+      },
+      "required": true
+    },
+    {
+      "selector": "#email",
+      "label": "Email",
+      "expect": {
+        "equals": "ada.nakamura@example.com"
+      },
+      "required": true
+    },
+    {
+      "selector": "#phone",
+      "label": "Phone",
+      "expect": {
+        "equals": "215-555-0142"
+      },
+      "required": true
+    }
+  ],
+  "forbidden": [],
+  "irreversible": {
+    "expectedSubmits": 1
+  }
+}
