@@ -70,10 +70,12 @@ if (!window.__jobApplierLoaded) {
   // Everything we can learn about a field, lowercased, for keyword matching.
   function fieldText(el) {
     const bits = [];
-    if (el.labels) for (const l of el.labels) bits.push(l.textContent);
+    // a label that wraps the control also contains its option list; strip that or a
+    // Degree dropdown listing "High School" matches the school rule
+    if (el.labels) for (const l of el.labels) bits.push(textWithoutOptions(l));
     if (el.id) {
       const lab = document.querySelector(`label[for="${CSS.escape(el.id)}"]`);
-      if (lab) bits.push(lab.textContent);
+      if (lab) bits.push(textWithoutOptions(lab));
     }
     bits.push(
       el.getAttribute("aria-label") || "",
@@ -89,7 +91,11 @@ if (!window.__jobApplierLoaded) {
     const wrap = el.closest(
       'fieldset, .field, .application-question, [class*="question"], [class*="field"], [class*="Field"]'
     );
-    if (wrap) bits.push(textWithoutOptions(wrap).slice(0, 300));
+    // a wrapper only speaks for the field when it holds just that control (or a
+    // radio group); a fieldset around the whole form would make every field
+    // match the first rule in the table
+    if (wrap && wrap.querySelectorAll('input:not([type="radio"]):not([type="hidden"]), select, textarea, [role="combobox"], button[aria-haspopup="listbox"]').length <= 1)
+      bits.push(textWithoutOptions(wrap).slice(0, 300));
     return bits.join(" | ").toLowerCase();
   }
 
@@ -107,7 +113,7 @@ if (!window.__jobApplierLoaded) {
 
   // The human-readable question for a field (for AI prompts and reporting).
   function fieldQuestion(el) {
-    if (el.labels && el.labels.length) return el.labels[0].textContent.trim();
+    if (el.labels && el.labels.length) return textWithoutOptions(el.labels[0]).trim();
     if (el.id) {
       const lab = document.querySelector(`label[for="${CSS.escape(el.id)}"]`);
       if (lab) return lab.textContent.trim();
@@ -124,6 +130,22 @@ if (!window.__jobApplierLoaded) {
 
   function matches(text, keys) {
     return keys.some((k) => text.includes(k));
+  }
+
+  // Which repeated block a field belongs to: the number of earlier fields in the
+  // document (hidden wizard steps included) that match the same rule. A per-run
+  // counter restarted on every wizard step and gave the second education block
+  // the first degree.
+  function occurrenceIndex(rule, el) {
+    let n = 0;
+    for (const other of document.querySelectorAll('input, select, textarea, [role="combobox"], button[aria-haspopup="listbox"]')) {
+      if (other === el) break;
+      if (other.tagName === "INPUT" && ["hidden", "submit", "button", "checkbox", "radio"].includes(other.type)) continue;
+      if (other.closest("#__japWidget, #__japReview")) continue;
+      const t = fieldText(other);
+      if (matches(t, rule.keys) && !(rule.not && matches(t, rule.not))) n++;
+    }
+    return n;
   }
 
   // A radio/checkbox's OWN label ("Yes"), as opposed to the group's question
@@ -820,14 +842,11 @@ if (!window.__jobApplierLoaded) {
           matches(text, r.keys) && !(r.not && matches(text, r.not))
       );
 
-      // don't clobber anything already typed — but still advance array-valued
-      // rules (dual-degree blocks) so re-runs keep occurrence order aligned.
-      // EXCEPTION: force rules (country phone code) override a wrong geo-default.
+      // don't clobber anything already typed (array-valued rules index by document
+      // position, so a filled block still counts). EXCEPTION: force rules (country
+      // phone code) override a wrong geo-default.
       const hasValue = type !== "radio" && type !== "checkbox" && el.value && el.value.trim();
-      if (hasValue && !(rule && rule.force)) {
-        if (rule && Array.isArray(rule.value) && el.tagName !== "SELECT") rule._uses = (rule._uses || 0) + 1;
-        continue;
-      }
+      if (hasValue && !(rule && rule.force)) continue;
 
       if (rule) {
         // candidate list: demographics carry [your answer, "Decline to self-identify", …]
@@ -837,7 +856,7 @@ if (!window.__jobApplierLoaded) {
         if (rule.candidates) cands = rule.candidates.filter(Boolean);
         else {
           let val = rule.value;
-          if (Array.isArray(val)) val = val[Math.min(rule._uses || 0, val.length - 1)];
+          if (Array.isArray(val)) val = val[Math.min(occurrenceIndex(rule, el), val.length - 1)];
           cands = val == null || val === "" ? [] : [String(val)];
         }
         const val = cands[0]; // primary, for single-value paths (text/number)
@@ -884,13 +903,11 @@ if (!window.__jobApplierLoaded) {
 
         // search field we pre-typed but can't auto-select: hand off to the user
         if (ok === "manual") {
-          if (Array.isArray(rule.value)) rule._uses = (rule._uses || 0) + 1;
           highlight(el, "#e8961e"); // orange = your turn: pick from the open list
           (report.needsClick ||= []).push(`${fieldQuestion(el) || rule.keys[0]} → "${val}"`);
           continue;
         }
         if (ok) {
-          if (Array.isArray(rule.value)) rule._uses = (rule._uses || 0) + 1;
           // the action layer records its own undo; legacy undo only for widgets it does not cover yet
           if (el.tagName !== "BUTTON" && (!SAFETY || isCombobox(el)))
             recordUndo(el, type === "radio" ? "radio" : el.tagName === "SELECT" ? "select" : "text", prevVal ?? "");
