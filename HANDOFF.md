@@ -4,7 +4,8 @@ Everything else in this repo is done by the agent sessions and verified by CI. T
 need your own accounts or your money, so they are written here as exact steps and left
 alone. Nothing below has been started; no account, upload or payment has been made.
 
-Cost total: **$5 one time** (Chrome Web Store developer registration). Everything else is $0.
+Cost total: **$5 one time** (Chrome Web Store developer registration). Everything else is $0;
+Stripe (section 5) is per-transaction only and optional.
 
 ## 1. Revoke the Gemini API key that was committed in `f30fd7c`
 
@@ -121,13 +122,33 @@ The Firefox build differs from Chrome only in its manifest (event-page backgroun
 host permissions after install (MV3 host permissions are optional there), so the onboarding
 guide tells Firefox users to allow the job-board sites when prompted.
 
+## 5. Billing for a paid tier (Mar–May): Stripe account, when you want it
+
+Not started; nothing in the extension charges anyone. The free path keeps every feature free
+and the roadmap's paid tier is a decision for you. When you decide to add one:
+
+1. Create a Stripe account at https://dashboard.stripe.com/register (free to open; Stripe
+   takes 2.9% + 30¢ per card payment in the US; no monthly fee). Finish identity and bank
+   verification yourself.
+2. Create one product ("Job Applier Pro", monthly price) and a Payment Link for it
+   (Products → Add product → Create payment link). Payment Links need no server.
+3. Paste the Payment Link URL into Options → "Upgrade" when that card exists. The agent will
+   add the card, an entitlement check (a signed token you issue from a Stripe webhook), and
+   the gating of Pro features only after you confirm the price and the feature split in
+   writing in this file. Until then everything stays free and there is no "Pro" in the UI.
+
+The one piece that needs hosting is the webhook that turns a Stripe event into an
+entitlement. Free options when reached: a Cloudflare Worker (free tier, 100k requests/day)
+or a GitHub Pages-hosted static key list refreshed by a GitHub Actions cron. Both are $0 and
+will be proposed here with exact steps when you give the go-ahead.
+
 ## Things that were NOT done because they cost money or need an account
 
 | Roadmap item                       | Why it is here                             | Free path taken instead                                             |
 | ---------------------------------- | ------------------------------------------ | ------------------------------------------------------------------- |
 | Telemetry endpoint                 | needs hosting with an HTTPS endpoint       | events queue locally; Options has Export and Delete; policy says so |
 | Real-site eval recordings          | would load employer pages during a session | structure recorder (`pnpm eval:record`) runs against pages you open |
-| Billing / paid tier (Mar–May)      | Stripe account, tax identity               | code behind a flag, account steps will be added here when reached   |
+| Billing / paid tier (Mar–May)      | Stripe account, tax identity, your pricing | nothing built; steps in section 5, waiting on your decision         |
 | Firefox / Edge store accounts      | accounts in your name (both free)          | packages built and linted in CI; steps in section 4                 |
 | Custom domain for the landing page | domain registration                        | GitHub Pages default URL                                            |
 
