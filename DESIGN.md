@@ -486,8 +486,8 @@ Milestones:
 
 ## 10. Out of scope this quarter
 
-- Billing, paid tier, Stripe (Mar to May).
-- Firefox and Edge builds (Mar to May).
+- Billing, paid tier, Stripe (Mar to May; needs an account, see HANDOFF.md).
+- ~~Firefox and Edge builds (Mar to May).~~ Done early, section 7.
 - LLM-driven planning of which actions to take; this quarter the planner is rule-based and
   the LLM only writes text.
 - Tasks beyond job applications (Jun to Aug).
@@ -496,7 +496,10 @@ Milestones:
 - Full TypeScript migration of `dashboard.js` and the feed. They work; they are not the
   product's risk.
 - A telemetry backend. Events queue locally with export.
-- Public benchmark leaderboard and external submissions (Mar to May).
+- ~~Public benchmark leaderboard and external submissions (Mar to May).~~ Done early, 5.5.
+- ~~Shareable application summaries (Mar to May growth loop).~~ Done early: `src/share/summary.ts`,
+  popup "Share this week"; counts and board families only, employer names opt-in in the text,
+  never on the image; `share_created` event carries kind and a count.
 - Mobile.
 
 ---

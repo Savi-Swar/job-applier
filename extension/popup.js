@@ -49,6 +49,52 @@ const fillBtn = document.getElementById("fill");
   el.textContent = `AI spend: ${money(total)} over ${byTask.size} page${byTask.size === 1 ? "" : "s"} · p50 ${money(p50)} per page · ${costLedger.length} calls`;
 })();
 
+// ---- shareable weekly summary (local only; the growth loop) ----
+(() => {
+  const SHARE = window.__japShare;
+  const box = document.getElementById("share");
+  const text = document.getElementById("shareText");
+  const names = document.getElementById("shareNames");
+  if (!SHARE) { document.getElementById("shareBtn").style.display = "none"; return; }
+  let summary = null;
+  const tele = (event) => chrome.runtime.sendMessage({ type: "TELEMETRY_RECORD", event }).catch(() => {});
+  async function refresh() {
+    const { tracker = {}, costLedger = [] } = await chrome.storage.local.get(["tracker", "costLedger"]);
+    summary = SHARE.summarize(tracker, costLedger);
+    text.value = SHARE.summaryText(summary, names.checked);
+  }
+  document.getElementById("shareBtn").addEventListener("click", async () => {
+    const open = box.style.display !== "none";
+    box.style.display = open ? "none" : "";
+    if (!open) await refresh();
+  });
+  names.addEventListener("change", refresh);
+  document.getElementById("shareCopy").addEventListener("click", async () => {
+    await refresh();
+    await navigator.clipboard.writeText(text.value);
+    statusEl.innerHTML = `<span class="ok">Copied. Paste it wherever you like.</span>`;
+    tele({ type: "share_created", kind: "text", applied: Math.min(10000, summary.applied) });
+  });
+  document.getElementById("shareCard").addEventListener("click", async () => {
+    await refresh();
+    const svg = new Blob([SHARE.summaryCardSvg(summary)], { type: "image/svg+xml" });
+    const url = URL.createObjectURL(svg);
+    try {
+      const img = new Image();
+      await new Promise((ok, err) => { img.onload = ok; img.onerror = err; img.src = url; });
+      const c = document.createElement("canvas"); c.width = 1200; c.height = 630;
+      c.getContext("2d").drawImage(img, 0, 0);
+      const png = await new Promise((r) => c.toBlob(r, "image/png"));
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(png); a.download = `job-applier-week-${new Date().toISOString().slice(0, 10)}.png`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+      statusEl.innerHTML = `<span class="ok">Saved the image card to your downloads.</span>`;
+      tele({ type: "share_created", kind: "image", applied: Math.min(10000, summary.applied) });
+    } finally { URL.revokeObjectURL(url); }
+  });
+})();
+
 // ---- ensure content script is present in the active tab, return tab ----
 async function readyTab() {
   const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });

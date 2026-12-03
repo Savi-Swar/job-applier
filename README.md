@@ -206,6 +206,9 @@ export, cost per task in the popup, landing page, onboarding guide, privacy poli
 assets. Waiting on the owner: Web Store listing (HANDOFF.md). Started early from the Mar–May
 column: cost-aware model routing (cheap model first for short structured calls, strong
 model for essays; "best quality" switch in Options), Firefox and Edge packages built and
-linted in CI, the public benchmark page. Next: recorded structures from live boards toward
-the 1,000-flow benchmark, react-select/listbox/tag fills through the action layer. See
-DESIGN.md sections 9 and 10.
+linted in CI, the public benchmark page with a validated leaderboard, and the "Share this
+week" summary in the popup (text and image card, built locally, no employer names unless
+you ask). Still in that column and blocked on the owner: billing (Stripe account) and the
+500-flow target from live-board recordings. Next build items: react-select/listbox/tag fills
+through the action layer, then the Jun–Aug column (data deletion flow, security review,
+support process). See DESIGN.md sections 9 and 10.

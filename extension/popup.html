@@ -56,11 +56,22 @@
     <span class="sw" style="background:#e8961e"></span>AI draft — review it!
   </div>
   <div id="cost" class="legend" title="Estimated from token counts at list price. Stored only in this browser."></div>
+  <div class="row"><button id="shareBtn" class="secondary" title="A summary of this week's applications, built locally. Nothing is posted anywhere.">📣 Share this week</button></div>
+  <div id="share" style="display:none; margin-top:8px">
+    <textarea id="shareText" readonly style="width:100%; box-sizing:border-box; height:96px; font: 12px/1.4 -apple-system, system-ui, sans-serif; border:1px solid #ccc; border-radius:6px; padding:6px"></textarea>
+    <label class="ai" style="margin:6px 0"><input type="checkbox" id="shareNames"> Include employer names in the text</label>
+    <div class="row" style="margin-top:4px">
+      <button id="shareCopy" class="secondary">Copy text</button>
+      <button id="shareCard" class="secondary">Save image card</button>
+    </div>
+    <div class="legend" style="margin-top:6px">The image never shows employer names. Built from your local tracker and AI ledger; nothing is uploaded.</div>
+  </div>
   <div id="status"></div>
   <p style="margin-bottom:0">
     <a href="#" id="openDashboard">Dashboard: feed &amp; tracker</a> ·
     <a href="#" id="openOptions">Profile &amp; API key</a>
   </p>
+  <script src="dist/share.js"></script>
   <script src="popup.js"></script>
 </body>
 </html>

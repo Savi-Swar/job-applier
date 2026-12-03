@@ -45,13 +45,18 @@ folder only when you ask, plus a weekly silent backup you can turn off.
    last 21 days with the read-only scope to detect interview, assessment and rejection emails
    and update your tracker. Message bodies are processed in memory and not stored.
 5. **Telemetry (optional, off by default).** See below.
+6. **Nowhere, for the "Share this week" summary.** The popup builds a text summary and an
+   image card from your local tracker and AI ledger. The text names counts and job-board
+   families; employer names are added only if you tick the box. The image never carries
+   employer names. Copying or saving is yours to do; the extension posts nothing anywhere.
 
 ## Telemetry
 
 Off until you turn it on in Options. When on, the extension records events with these fields
 only: event type, job board name (one of 15 known boards or "other"), counts (fields filled,
-AI drafts, fields skipped), durations, model name and token counts, cost in micro-dollars,
-extension version, and a random install id. There is no free text: no names, emails, URLs,
+AI drafts, fields skipped, applications in a shared summary), durations, model name and token
+counts, cost in micro-dollars, whether a share was text or an image, extension version, and
+a random install id. There is no free text: no names, emails, URLs,
 employer names, job titles, answers or page content. The schema is enforced in code
 (`src/telemetry/events.ts`) and tested.
 
@@ -88,3 +93,4 @@ GitHub profile.
 
 2026-12-02: first version.
 2026-12-03: cost ledger fields described; telemetry export/delete controls named.
+2026-12-03: "Share this week" summary described (local only); share event fields listed.

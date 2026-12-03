@@ -45,6 +45,7 @@ export const GATE_REASONS = [
 export const REVIEW_OUTCOMES = ["submitted", "undone", "closed", "declined"] as const;
 export const LLM_ERRORS = ["none", "quota", "network", "auth", "other"] as const;
 export const ERROR_CLASSES = ["fill", "llm", "storage", "ui", "other"] as const;
+export const SHARE_KINDS = ["text", "image"] as const;
 
 interface Variant {
   type: string;
@@ -72,6 +73,7 @@ export const EventSchema = {
       error: oneOf(LLM_ERRORS),
     }),
     variant("error", { errorClass: oneOf(ERROR_CLASSES), board }),
+    variant("share_created", { kind: oneOf(SHARE_KINDS), applied: count }),
   ] as readonly Variant[],
 };
 
@@ -97,6 +99,7 @@ export type TelemetryEvent = EventBase &
         error: (typeof LLM_ERRORS)[number];
       }
     | { type: "error"; errorClass: (typeof ERROR_CLASSES)[number]; board: Board }
+    | { type: "share_created"; kind: (typeof SHARE_KINDS)[number]; applied: number }
   );
 
 /** Keys that must never appear in any event, checked by tests against the schema shapes. */

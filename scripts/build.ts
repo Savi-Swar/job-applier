@@ -8,6 +8,7 @@ await build({
     safety: "src/extension/safety-entry.ts",
     telemetry: "src/extension/telemetry-entry.ts",
     routing: "src/extension/routing-entry.ts",
+    share: "src/extension/share-entry.ts",
   },
   bundle: true,
   format: "iife",
