@@ -39,7 +39,7 @@ async function readyTab() {
     alive = !!(pong && pong.ok);
   } catch (_) { /* not injected yet */ }
   if (!alive) {
-    await chrome.scripting.executeScript({ target: { tabId: tab.id }, files: ["content.js"] });
+    await chrome.scripting.executeScript({ target: { tabId: tab.id }, files: ["dist/safety.js", "content.js"] });
   }
   return tab;
 }
@@ -197,6 +197,31 @@ fillBtn.addEventListener("click", async () => {
     statusEl.innerHTML = `<span class="err">${escapeHtml(String(err.message || err))}</span>`;
   } finally {
     fillBtn.disabled = false;
+  }
+});
+
+// Review & submit: opens the on-page review panel. Submission happens only on a
+// real click on that panel's Submit button (the confirm gate); this just asks.
+document.getElementById("review").addEventListener("click", async () => {
+  const btn = document.getElementById("review");
+  btn.disabled = true;
+  statusEl.textContent = "Opening review panel on the page…";
+  try {
+    const tab = await readyTab();
+    const res = await chrome.tabs.sendMessage(tab.id, { type: "REVIEW_SUBMIT" });
+    if (!res.ok) throw new Error(res.error);
+    const o = res.outcome;
+    const msg = {
+      submitted: `<span class="ok">Submitted and tracked as applied.</span>`,
+      declined: `<span class="muted">Not submitted — you closed the review.</span>`,
+      no_control: `<span class="warn">No submit button found on this page. Submit it yourself.</span>`,
+      refused: `<span class="err">Refused by the safety gate: ${escapeHtml(o.detail || "")}</span>`,
+    }[o.status] || escapeHtml(JSON.stringify(o));
+    statusEl.innerHTML = msg;
+  } catch (err) {
+    statusEl.innerHTML = `<span class="err">${escapeHtml(String(err.message || err))}</span>`;
+  } finally {
+    btn.disabled = false;
   }
 });
 

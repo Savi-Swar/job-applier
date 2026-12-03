@@ -5,12 +5,27 @@
 if (!window.__jobApplierLoaded) {
   window.__jobApplierLoaded = true;
 
+  // Safety runtime (dist/safety.js, loaded before this file): confirm gate, submit
+  // guard, review panel. Without it the extension never submits anything.
+  const SAFETY = window.__japSafety || null;
+  // Everything filled on this page, for the review panel: { label, value, source }.
+  let reviewEntries = [];
+
   chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     if (msg.type === "FILL_PAGE") {
       fillPage(msg.useAI)
         .then((report) => sendResponse({ ok: true, report }))
         .catch((err) => sendResponse({ ok: false, error: String(err.message || err) }));
       return true;
+    }
+    if (msg.type === "REVIEW_SUBMIT") {
+      reviewAndSubmit()
+        .then((outcome) => sendResponse({ ok: true, outcome }))
+        .catch((err) => sendResponse({ ok: false, error: String(err.message || err) }));
+      return true;
+    }
+    if (msg.type === "GET_AUDIT") {
+      sendResponse({ ok: true, audit: SAFETY ? SAFETY.gate.audit : [], guard: SAFETY ? { blocked: SAFETY.guard.blocked, allowed: SAFETY.guard.allowed } : null });
     }
     if (msg.type === "PING") {
       sendResponse({ ok: true });
@@ -607,7 +622,7 @@ if (!window.__jobApplierLoaded) {
 
     const rules = buildRules(profile);
     for (const a of profile.answers || []) {
-      rules.push({ keys: a.match.map((m) => m.toLowerCase()), value: a.value });
+      rules.push({ keys: a.match.map((m) => m.toLowerCase()), value: a.value, fromAnswers: true });
     }
 
     // Dual degree / multiple jobs: many ATS show ONE education (or work) block
@@ -616,6 +631,7 @@ if (!window.__jobApplierLoaded) {
     await expandRepeatingSections(profile);
 
     lastUndo = [];
+    reviewEntries = [];
     const report = { filled: [], ai: [], skipped: [], needsClick: [], resume: false };
     const fields = [
       ...document.querySelectorAll('input, textarea, select, button[aria-haspopup="listbox"]'),
@@ -651,6 +667,7 @@ if (!window.__jobApplierLoaded) {
             await attachResume(el, activeResume);
             highlight(el, "#22a55b");
             report.resume = true;
+            reviewEntries.push({ label: fieldQuestion(el) || "Resume", value: activeResume.name || "resume.pdf", source: "file" });
           } catch (e) {
             report.skipped.push("resume upload failed: " + e.message);
           }
@@ -694,12 +711,12 @@ if (!window.__jobApplierLoaded) {
         if (matches(text, ["skills", "skill set", "key skills", "areas of expertise"]) &&
             !matches(text, ["clearance", "no skill"]) && (profile.skills || []).length) {
           const n = await fillTagField(el, profile.skills);
-          if (n) { highlight(el, "#22a55b"); report.filled.push(`Skills (${n})`); continue; }
+          if (n) { highlight(el, "#22a55b"); report.filled.push(`Skills (${n})`); reviewEntries.push({ label: "Skills", value: profile.skills.slice(0, n).join(", "), source: "profile" }); continue; }
         }
         if (matches(text, ["languages", "language"]) && !matches(text, ["programming"])) {
           const langs = profile.languages && profile.languages.length ? profile.languages : ["English"];
           const n = await fillTagField(el, langs);
-          if (n) { highlight(el, "#22a55b"); report.filled.push(`Languages (${n})`); continue; }
+          if (n) { highlight(el, "#22a55b"); report.filled.push(`Languages (${n})`); reviewEntries.push({ label: "Languages", value: langs.slice(0, n).join(", "), source: "profile" }); continue; }
         }
       }
 
@@ -776,6 +793,11 @@ if (!window.__jobApplierLoaded) {
             recordUndo(el, type === "radio" ? "radio" : el.tagName === "SELECT" ? "select" : "text", prevVal ?? "");
           highlight(el, "#22a55b");
           report.filled.push(fieldQuestion(el) || rule.keys[0]);
+          reviewEntries.push({
+            label: fieldQuestion(el) || rule.keys[0],
+            value: type === "radio" ? ownLabel(el) : el.tagName === "SELECT" ? (el.selectedOptions[0]?.textContent || String(val)).trim() : String(el.value || val),
+            source: rule.fromAnswers ? "answer" : "profile",
+          });
           continue;
         }
       }
@@ -810,6 +832,7 @@ if (!window.__jobApplierLoaded) {
           setNativeValue(el, res.text);
           highlight(el, "#e8961e"); // orange = AI draft, review before submitting
           report.ai.push(q);
+          reviewEntries.push({ label: q, value: res.text, source: "ai" });
           answerMemory.unshift({ q, a: res.text, ts: Date.now() });
         } else {
           report.skipped.push(`${q} (AI: ${res ? res.error : "no response"})`);
@@ -843,13 +866,16 @@ if (!window.__jobApplierLoaded) {
       if (target) {
         clickReact(target);
         highlight(target, "#22a55b");
-        report.filled.push((qEl?.querySelector("label, legend, p, span")?.textContent || "yes/no question").trim().slice(0, 60));
+        const ynLabel = (qEl?.querySelector("label, legend, p, span")?.textContent || "yes/no question").trim().slice(0, 60);
+        report.filled.push(ynLabel);
+        reviewEntries.push({ label: ynLabel, value: String(rule.value), source: "profile" });
         await sleep(60);
       }
     }
 
     report.skipped = [...new Set(report.skipped)]; // radio groups report per-option
     report.filled = [...new Set(report.filled)];
+    report.entries = reviewEntries.slice();
 
     if (report.filled.length || report.ai.length || report.resume) {
       await trackApplication({ status: "filled", resumeUsed: activeResume?.name || "" });
@@ -902,6 +928,26 @@ if (!window.__jobApplierLoaded) {
   const wBtn = (label, title) =>
     `<button title="${title || ""}" style="background:rgba(255,255,255,.14);border:0;color:#fff;border-radius:999px;padding:5px 11px;font:12px -apple-system,sans-serif;cursor:pointer">${label}</button>`;
 
+  // ---------- review & submit (the only irreversible action; always gated) ----------
+
+  // Opens the review panel listing every value filled on this page. The panel is
+  // the gate's confirmer: only a real click on its Submit button mints the
+  // token that lets the page's submit control fire. Everything else declines.
+  async function reviewAndSubmit() {
+    if (!SAFETY) return { status: "refused", detail: "Safety runtime not loaded — reload the extension." };
+    const outcome = await SAFETY.reviewAndSubmit(reviewEntries, {
+      onUndoAll: () => undoLastFill(),
+      near: document.querySelector("form textarea, form input:not([type=hidden])"),
+    });
+    if (outcome.status === "submitted") {
+      await trackApplication({ status: "applied" });
+      const w = document.getElementById("__japWidget");
+      if (w) w.innerHTML = `<span>✅ Submitted — tracked as applied</span>` + wBtn("✕");
+      w?.querySelector("button")?.addEventListener("click", () => w.remove());
+    }
+    return outcome;
+  }
+
   function showWidget(report) {
     const w = widget();
     const left = report.skipped.length;
@@ -909,12 +955,21 @@ if (!window.__jobApplierLoaded) {
     w.innerHTML =
       `<span>⚡ Filled <b>${report.filled.length + report.ai.length}</b>${report.resume ? " + resume" : ""}${nClick ? ` · <span style="color:#e8961e">${nClick} search field${nClick > 1 ? "s" : ""} pre-typed — click the highlighted one${nClick > 1 ? "s" : ""}</span>` : ""}${left ? ` · <span style="opacity:.7">${left} left</span>` : ""}</span>` +
       wBtn("✨ AI answers", "Draft answers for the free-text questions") +
+      wBtn("📋 Review & submit", "See every value before anything is sent") +
       wBtn("↩", "Undo everything I filled") + wBtn("✕");
-    const [aiB, undoB, closeB] = w.querySelectorAll("button");
+    const [aiB, reviewB, undoB, closeB] = w.querySelectorAll("button");
     aiB.addEventListener("click", async () => {
       aiB.textContent = "✨ drafting…"; aiB.disabled = true;
       const rep = await fillPage(true).catch(() => null);
       if (rep) showWidget(rep);
+    });
+    reviewB.addEventListener("click", async () => {
+      reviewB.disabled = true;
+      const out = await reviewAndSubmit().catch((e) => ({ status: "refused", detail: String(e) }));
+      reviewB.disabled = false;
+      if (out.status === "no_control" || out.status === "refused") {
+        reviewB.textContent = out.status === "no_control" ? "no submit button found" : "⛔ refused";
+      }
     });
     undoB.addEventListener("click", () => { undoLastFill(); w.remove(); });
     closeB.addEventListener("click", () => w.remove());

@@ -87,8 +87,12 @@ export function isSubmitLike(el: Element | null): boolean {
   const type = (el.getAttribute("type") ?? "").toLowerCase();
   if (tag === "input" && (type === "submit" || type === "image")) return true;
   if (tag === "button") {
-    // Per the HTML spec a <button> without a type inside a form submits it.
     if (type === "submit") return true;
+    // Buttons that open a menu, toggle, or switch tabs never submit, whatever their type.
+    if (el.hasAttribute("aria-haspopup") || el.hasAttribute("aria-expanded")) return false;
+    const r = el.getAttribute("role");
+    if (r === "combobox" || r === "switch" || r === "tab" || r === "menuitem" || r === "option") return false;
+    // Per the HTML spec a <button> without a type inside a form submits it.
     if (type === "" && el.closest("form")) return true;
     return SUBMIT_TEXT.test(el.textContent.trim().replace(/\s+/g, " "));
   }

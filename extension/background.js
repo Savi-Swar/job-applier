@@ -504,11 +504,30 @@ async function callClaudeBridge(prompt) {
   return data.text;
 }
 
+// ---------- cost ledger (local only; shown in the popup, exported with telemetry) ----------
+// Prices mirror src/eval/cost.ts PRICES (USD per million tokens). Edit both together.
+const PRICES = {
+  "gemini-flash-latest": [0.3, 2.5], "gemini-flash-lite-latest": [0.1, 0.4], "gemini-2.0-flash": [0.1, 0.4],
+  "claude-bridge": [0, 0],
+};
+async function recordLlmCost(model, inputTokens, outputTokens, source, latencyMs) {
+  const [pin, pout] = PRICES[model] || [0.3, 2.5];
+  const usd = (inputTokens * pin + outputTokens * pout) / 1e6;
+  const { costLedger = [] } = await chrome.storage.local.get("costLedger");
+  costLedger.push({ at: Date.now(), model, inputTokens, outputTokens, usd, source, latencyMs });
+  await chrome.storage.local.set({ costLedger: costLedger.slice(-500) });
+  return usd;
+}
+
 async function callGemini(prompt, { json = false, long = false } = {}) {
   // Claude (Max plan, free) first; Gemini free tier as the fallback
+  const t0 = Date.now();
   try {
     const text = await callClaudeBridge(prompt);
-    if (text?.trim()) return text.trim();
+    if (text?.trim()) {
+      recordLlmCost("claude-bridge", Math.ceil(prompt.length / 4), Math.ceil(text.length / 4), "estimate", Date.now() - t0).catch(() => {});
+      return text.trim();
+    }
   } catch (e) { /* bridge offline or not logged in — Gemini path below */ }
 
   const { apiKey } = await chrome.storage.local.get("apiKey");
@@ -539,7 +558,17 @@ async function callGemini(prompt, { json = false, long = false } = {}) {
       if (res.ok) {
         const data = await res.json();
         const text = data?.candidates?.[0]?.content?.parts?.map((p) => p.text).join("") || "";
-        if (text.trim()) return text.trim();
+        if (text.trim()) {
+          const u = data.usageMetadata;
+          recordLlmCost(
+            model,
+            u?.promptTokenCount ?? Math.ceil(prompt.length / 4),
+            u?.candidatesTokenCount ?? Math.ceil(text.length / 4),
+            u ? "usage" : "estimate",
+            Date.now() - t0,
+          ).catch(() => {});
+          return text.trim();
+        }
         lastDetail = `${model}: empty response`;
         continue;
       }
