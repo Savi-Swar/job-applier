@@ -10,7 +10,7 @@ await build({
   target: ["chrome120"],
   outdir: "extension/dist",
   sourcemap: false,
-  minify: false,
+  minify: true,
   legalComments: "none",
   logLevel: "info",
 });
