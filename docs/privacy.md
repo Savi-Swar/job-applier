@@ -18,8 +18,9 @@ All of the following live in `chrome.storage.local` on your computer and sync no
   authorization answers, screener answers, optional demographic choices, highlights.
 - Resumes you upload, as files inside extension storage.
 - Your application tracker, postings cache, answer memory (previous AI drafts), gap log
-  (which fields on which sites were left unfilled), and a cost ledger (token counts and
-  estimated cost of AI calls).
+  (which fields on which sites were left unfilled), and a cost ledger (token counts,
+  estimated cost of AI calls, the job-board family, and a random per-page task id so the
+  popup can show cost per application).
 - If you connect Gmail: an OAuth token with the read-only scope.
 
 Uninstalling the extension deletes all of it. "Backup" writes a JSON copy to your Downloads
@@ -54,8 +55,9 @@ extension version, and a random install id. There is no free text: no names, ema
 employer names, job titles, answers or page content. The schema is enforced in code
 (`src/telemetry/events.ts`) and tested.
 
-There is currently no telemetry server. Events accumulate locally and you can export or
-delete them from Options. When an endpoint is added, this policy will name it and the
+There is currently no telemetry server. Events accumulate locally (at most 2,000) and you
+can export or delete them from Options → Anonymous usage statistics. Turning the setting off
+deletes the events and the install id. When an endpoint is added, this policy will name it and the
 extension will ask again before sending anything.
 
 ## What the extension never does
@@ -85,3 +87,4 @@ GitHub profile.
 ## Changes
 
 2026-12-02: first version.
+2026-12-03: cost ledger fields described; telemetry export/delete controls named.

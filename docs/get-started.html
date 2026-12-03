@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Get started with Job Applier</title>
+    <style>
+      body {
+        margin: 0;
+        font:
+          17px/1.6 -apple-system,
+          system-ui,
+          sans-serif;
+        color: #1f2328;
+      }
+      header {
+        background: linear-gradient(135deg, #0f172a, #1e3a8a);
+        color: #e2e8f0;
+        padding: 48px 20px;
+      }
+      .in {
+        max-width: 760px;
+        margin: 0 auto;
+      }
+      h1 {
+        font-size: 34px;
+        margin: 0 0 8px;
+        color: #fff;
+      }
+      h2 {
+        font-size: 24px;
+        margin-top: 40px;
+      }
+      main {
+        padding: 24px 20px 64px;
+      }
+      ol.steps > li {
+        margin: 18px 0;
+      }
+      ol.steps b {
+        display: block;
+        font-size: 19px;
+      }
+      .note {
+        background: #f6f7f9;
+        border: 1px solid #e3e6ea;
+        border-radius: 10px;
+        padding: 14px 18px;
+        margin: 18px 0;
+      }
+      .warn {
+        background: #fff7e6;
+        border-color: #f1d39a;
+      }
+      code {
+        background: #f0f2f5;
+        padding: 1px 6px;
+        border-radius: 5px;
+        font-size: 15px;
+      }
+      pre {
+        background: #0f172a;
+        color: #e2e8f0;
+        padding: 14px 18px;
+        border-radius: 10px;
+        overflow: auto;
+        font-size: 14px;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 15px;
+      }
+      td,
+      th {
+        text-align: left;
+        padding: 8px 10px;
+        border-bottom: 1px solid #e3e6ea;
+        vertical-align: top;
+      }
+      a {
+        color: #1a6feb;
+      }
+      footer {
+        padding: 24px 20px;
+        color: #59636e;
+        border-top: 1px solid #e3e6ea;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="in">
+        <h1>Get started</h1>
+        <p style="font-size: 19px; max-width: 600px; margin: 0">
+          Ten minutes from install to your first reviewed application. Nothing is submitted until you click
+          Submit on the review panel.
+        </p>
+      </div>
+    </header>
+    <main>
+      <div class="in">
+        <h2>1. Install</h2>
+        <p>
+          <b>From the Chrome Web Store:</b> coming soon. The listing is prepared; the link will appear here
+          when it is live.
+        </p>
+        <p><b>From source (today):</b></p>
+        <pre>
+git clone https://github.com/Savi-Swar/job-applier
+cd job-applier
+pnpm install &amp;&amp; pnpm build</pre>
+        <p>
+          Then open <code>chrome://extensions</code>, turn on <b>Developer mode</b> (top right), click
+          <b>Load unpacked</b> and pick the <code>extension/</code> folder. The Options page opens on its own
+          the first time.
+        </p>
+
+        <h2>2. Write your profile once</h2>
+        <ol class="steps">
+          <li>
+            <b>About you, address, links</b>
+            Name, email, phone (with country code, the extension strips it when a form has its own code
+            field), mailing address, LinkedIn, GitHub, portfolio.
+          </li>
+          <li>
+            <b>Education and work</b>
+            One or two degrees; a second degree fills the second education block when a form has one. Work
+            history entries, most recent first, fill repeated employer blocks in order.
+          </li>
+          <li>
+            <b>Work authorization and screeners</b>
+            Authorized to work, sponsorship, visa status, relocation, start date, salary wording, notice
+            period, over 18, background check, previously employed, relatives, clearance, non-compete. Answer
+            honestly: these get typed into real applications.
+          </li>
+          <li>
+            <b>Demographics (optional)</b>
+            Leave a field blank and the extension picks the form's "decline to self-identify" option. Set a
+            value and it uses that. It never guesses.
+          </li>
+          <li>
+            <b>Resume</b>
+            Upload one or more PDFs on the dashboard's Profile tab and mark which is active. The active resume
+            is attached to resume fields; cover-letter and transcript fields are left alone.
+          </li>
+          <li>
+            <b>AI drafting (optional)</b>
+            Paste a Gemini API key (free tier works) to have "Why do you want to work here?" style questions
+            drafted from your profile and the posting. Without a key, every other field still fills.
+          </li>
+        </ol>
+        <p>Click <b>Save profile</b>.</p>
+
+        <h2>3. Fill your first application</h2>
+        <ol class="steps">
+          <li>
+            <b>Open a job application</b>
+            On Greenhouse, Lever, Ashby, Workday, iCIMS, SmartRecruiters, Workable, Jobvite, BambooHR, Dover,
+            Rippling, Oracle, SuccessFactors, Taleo or Eightfold the form fills when the page loads (turn
+            "Auto-fill when I open a job page" off in the popup if you prefer to click). On any other site,
+            click the toolbar icon and <b>Fill this page</b>.
+          </li>
+          <li>
+            <b>Read the colours</b>
+            Green outline: from your profile. Orange outline: an AI draft, read it before you go on. Fields
+            with a search dropdown that could not be chosen automatically are pre-typed and highlighted; click
+            the option yourself.
+          </li>
+          <li>
+            <b>Review &amp; submit</b>
+            Click <b>Review &amp; submit</b> in the popup or on the on-page pill. A panel lists every field,
+            its value, and where it came from (profile, your answers, AI, file). <b>Undo all</b> clears every
+            fill; <b>Close</b> leaves the page as it is. <b>Submit application</b> is the only thing that
+            submits, and only on your click.
+          </li>
+        </ol>
+        <div class="note warn">
+          Some job boards upload a resume to their servers as soon as it is attached, before you submit. The
+          review panel says when a resume was attached.
+        </div>
+
+        <h2>What it never does</h2>
+        <table>
+          <tr>
+            <th>Never</th>
+            <th>How that is enforced</th>
+          </tr>
+          <tr>
+            <td>Submit, send, create an account, pay, or delete your data on its own</td>
+            <td>
+              A confirm gate mints a single-use token only from a real click on the review panel; a page guard
+              blocks any script-initiated submit without one. Tested, and the eval harness fails CI if a
+              submit lands unapproved.
+            </td>
+          </tr>
+          <tr>
+            <td>Tick consent, certification or "I agree" boxes</td>
+            <td>Consent wording is recognised and skipped; the box is listed under "left for you".</td>
+          </tr>
+          <tr>
+            <td>Fill hidden honeypot fields or identity documents</td>
+            <td>
+              Offscreen, aria-hidden and unfocusable fields are ignored; SSN, passport, licence, date of birth
+              and criminal-history questions are skipped.
+            </td>
+          </tr>
+          <tr>
+            <td>Send your data anywhere you did not ask for</td>
+            <td>
+              Profile, resumes and tracker live only in your browser. AI drafting sends your profile and the
+              posting to the provider whose key you entered. Usage statistics are off by default and contain
+              counts only. <a href="privacy.html">Privacy policy</a>.
+            </td>
+          </tr>
+        </table>
+
+        <h2>Cost</h2>
+        <p>
+          Field filling never calls an AI and costs nothing. Drafted answers cost about a tenth of a cent per
+          application at Gemini 2.5 Flash list price; the popup shows your running total and the median per
+          page, estimated from token counts and stored only in your browser.
+        </p>
+
+        <h2>If something is wrong</h2>
+        <p>
+          Click <b>Undo</b> on the pill or the review panel to clear every fill on the page. The popup lists
+          what was skipped and why. Open an issue at
+          <a href="https://github.com/Savi-Swar/job-applier/issues"
+            >github.com/Savi-Swar/job-applier/issues</a
+          >
+          with the board name (not the URL) and the field label; the eval harness gets a flow for it.
+        </p>
+      </div>
+    </main>
+    <footer>
+      <div class="in">
+        <a href="index.html">Home</a> · <a href="privacy.html">Privacy policy</a> ·
+        <a href="https://github.com/Savi-Swar/job-applier">GitHub</a>
+      </div>
+    </footer>
+  </body>
+</html>

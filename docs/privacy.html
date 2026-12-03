@@ -55,7 +55,8 @@
       <li>Resumes you upload, as files inside extension storage.</li>
       <li>
         Your application tracker, postings cache, answer memory (previous AI drafts), gap log (which fields on
-        which sites were left unfilled), and a cost ledger (token counts and estimated cost of AI calls).
+        which sites were left unfilled), and a cost ledger (token counts, estimated cost of AI calls, the
+        job-board family, and a random per-page task id so the popup can show cost per application).
       </li>
       <li>If you connect Gmail: an OAuth token with the read-only scope.</li>
     </ul>
@@ -100,9 +101,10 @@
       content. The schema is enforced in code (<code>src/telemetry/events.ts</code>) and tested.
     </p>
     <p>
-      There is currently no telemetry server. Events accumulate locally and you can export or delete them from
-      Options. When an endpoint is added, this policy will name it and the extension will ask again before
-      sending anything.
+      There is currently no telemetry server. Events accumulate locally (at most 2,000) and you can export or
+      delete them from Options → Anonymous usage statistics; turning the setting off deletes the events and
+      the install id. They can be reached from Options. When an endpoint is added, this policy will name it
+      and the extension will ask again before sending anything.
     </p>
     <h2>What the extension never does</h2>
     <ul>
@@ -138,6 +140,7 @@
     </p>
     <h2>Changes</h2>
     <p>2026-12-02: first version.</p>
+    <p>2026-12-03: cost ledger fields described; telemetry export/delete controls named.</p>
     <footer style="margin-top: 40px; color: #59636e">
       Source of this page: <code>docs/privacy.md</code> in the repository.
     </footer>
