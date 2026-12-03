@@ -142,6 +142,45 @@ entitlement. Free options when reached: a Cloudflare Worker (free tier, 100k req
 or a GitHub Pages-hosted static key list refreshed by a GitHub Actions cron. Both are $0 and
 will be proposed here with exact steps when you give the go-ahead.
 
+## 6. Branch protection on `master` (free, two minutes)
+
+The pre-push hook keeps pushes from this machine green; branch protection makes GitHub
+refuse red merges from anyone. Repo → **Settings** → **Branches** → **Add branch ruleset**:
+target `master`, tick **Require status checks to pass** and pick the four CI jobs
+(`typecheck, lint, format, unit tests`, `eval harness (mock LLM)`,
+`matrix benchmark (generated flows, mock LLM)`, `store packages …`), tick **Block force
+pushes**. Or:
+
+```bash
+gh api -X PUT repos/Savi-Swar/job-applier/branches/master/protection -H "Accept: application/vnd.github+json" --input - <<'JSON'
+{"required_status_checks":{"strict":true,"contexts":["typecheck, lint, format, unit tests","eval harness (mock LLM)","matrix benchmark (generated flows, mock LLM)","store packages (Chrome/Edge zip, Firefox zip + Mozilla linter)"]},"enforce_admins":false,"required_pull_request_reviews":null,"restrictions":null,"allow_force_pushes":false}
+JSON
+```
+
+## 7. Things that need a public act by you
+
+The agent never posts, messages or recruits on your behalf. These roadmap rows wait on you:
+
+| Roadmap row                              | What you do                                                                                                 | What is ready                                                            |
+| ---------------------------------------- | ----------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| Public benchmark release                 | Post the write-up and the leaderboard link where agent builders read (HN, a Discord, your own feed)         | `docs/benchmark-writeup.md`, `docs/benchmark.html` (needs Pages, step 3) |
+| 3 external benchmark submissions         | Invite two or three agent authors to run `pnpm bench:submit` and open a PR; re-run their agent before merge | `eval/results/submissions/README.md`, validator in CI                    |
+| Two external contributors merging weekly | Label a few issues `good first issue` from the list in `CONTRIBUTING.md`; review PRs                        | CONTRIBUTING.md, issue templates, PR template                            |
+| Harness to 500 then 1,000 recorded flows | Open application pages while signed in where needed and run `pnpm eval:record` on each; commit the JSON     | recorder, generator renders `eval/recorded/*.json`, self-test 97.6%      |
+| Weekly actives, retention, MRR           | Publish the store listings (steps 2 and 4); decide on the paid tier (step 5 and `docs/enterprise-plan.md`)  | telemetry opt-in with export; no server, so WAU is counted by the stores |
+| Monthly build-in-public posts, one talk  | Write and post; the numbers are in README "Results"                                                         | README, write-up                                                         |
+| Fundraise vs bootstrap vs sell           | Your call, with real numbers                                                                                | nothing to prepare until there are users                                 |
+
+## Backlog status (2026-12-03, end of the agent's pass)
+
+Every row of roadmap section 5 that can be built without users, money, accounts or a
+public act is built and green on CI: safety gate and tool layer (all fills), 65 curated +
+1,024 matrix flows, telemetry opt-in, cost per task, model routing, Firefox/Edge packages,
+benchmark page and leaderboard with validated submissions, shareable summaries, data
+export/deletion, security policy and controls page, incident and support process, adjacent
+web tasks behind the same gate, contributor docs, benchmark write-up draft, enterprise
+plan proposal, store assets for three stores. What remains is in sections 1 to 7 above.
+
 ## Things that were NOT done because they cost money or need an account
 
 | Roadmap item                       | Why it is here                             | Free path taken instead                                             |

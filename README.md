@@ -173,6 +173,14 @@ Install the extension from source: `pnpm build`, then `chrome://extensions` (or
 resume in the dashboard's Profile tab, open a job application, and use **Fill this page**,
 then **Review & submit**.
 
+## Documents
+
+- [DESIGN.md](DESIGN.md): the spec; section 3 is the safety model.
+- [docs/benchmark-writeup.md](docs/benchmark-writeup.md): method, numbers, the twelve bugs the harness found, threats to validity.
+- [docs/security-controls.md](docs/security-controls.md), [SECURITY.md](SECURITY.md), [docs/incident-process.md](docs/incident-process.md): controls, reporting, response.
+- [docs/enterprise-plan.md](docs/enterprise-plan.md): a proposal for a team tier, not a product.
+- [CONTRIBUTING.md](CONTRIBUTING.md), [SUPPORT.md](SUPPORT.md), [HANDOFF.md](HANDOFF.md): how to help, how to get help, what only the owner can do.
+
 ## Repository layout
 
 ```
