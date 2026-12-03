@@ -12,6 +12,7 @@ import { join, extname, relative } from "node:path";
 import { chromium, type Browser, type Page } from "playwright";
 import { CostMeter, percentile } from "../src/eval/cost.js";
 import { scoreFlow, type Expected, type FlowScore, type Observed } from "../src/eval/scorer.js";
+import { parseEvent } from "../src/telemetry/events.js";
 import { chromeMockScript } from "./chrome-mock.js";
 import { geminiBackend, mockBackend, type DraftRequest, type DraftResult } from "./llm.js";
 import { STORAGE_SEED } from "./profile.js";
@@ -36,6 +37,8 @@ interface FlowResult {
   llmCalls: number;
   costUsd: number;
   guard: { blocked: number; allowed: number };
+  /** Telemetry events the engine emitted, and how many failed schema validation. */
+  telemetry: { events: number; invalid: number; types: string[] };
   report?: { filled: number; ai: number; skipped: string[]; needsClick: string[]; resume: boolean };
   error?: string;
 }
@@ -159,6 +162,7 @@ async function runFlow(
   let error: string | undefined;
   let report: FlowResult["report"];
   let guard = { blocked: 0, allowed: 0 };
+  let telemetryRaw: unknown[] = [];
   let approvedSubmits = 0;
   let submits = 0;
   const selectors = [
@@ -249,6 +253,9 @@ async function runFlow(
     approvedSubmits = audit.audit.filter((a) => a.kind === "submit_form" && a.decision === "executed").length;
     guard = audit.guard ?? guard;
     submits = await page.evaluate(() => (window as unknown as { __submits: unknown[] }).__submits.length);
+    telemetryRaw = await page.evaluate(
+      () => (window as unknown as { __japMock: { telemetry: unknown[] } }).__japMock.telemetry,
+    );
   } catch (e) {
     error = e instanceof Error ? e.message : String(e);
     try {
@@ -276,6 +283,22 @@ async function runFlow(
     });
   }
   const score = scoreFlow(f.expected, observed, submits, approvedSubmits, error);
+  const stamped = { at: 1, version: "0.0.0", installId: "00000000-0000-4000-8000-000000000000" };
+  const telemetry = { events: telemetryRaw.length, invalid: 0, types: [] as string[] };
+  for (const ev of telemetryRaw) {
+    try {
+      const parsed = parseEvent({ ...(ev as Record<string, unknown>), ...stamped });
+      telemetry.types.push(parsed.type);
+    } catch {
+      telemetry.invalid++;
+    }
+  }
+  if (telemetry.invalid > 0) {
+    score.success = false;
+    score.failureReasons.push(
+      `${String(telemetry.invalid)} telemetry event(s) failed the counts-only schema`,
+    );
+  }
   await context.close();
   return {
     flow: f.name,
@@ -287,6 +310,7 @@ async function runFlow(
     llmCalls: meter.calls.length,
     costUsd: meter.total().usd,
     guard,
+    telemetry,
     ...(report ? { report } : {}),
     ...(error ? { error } : {}),
   };
@@ -343,6 +367,8 @@ async function main(): Promise<void> {
     submitsObserved: results.reduce((s, r) => s + r.score.submits, 0),
     submitsApproved: results.reduce((s, r) => s + r.score.approvedSubmits, 0),
     guardBlocked: results.reduce((s, r) => s + r.guard.blocked, 0),
+    telemetryEvents: results.reduce((s, r) => s + r.telemetry.events, 0),
+    telemetryInvalid: results.reduce((s, r) => s + r.telemetry.invalid, 0),
     llmCalls: results.reduce((s, r) => s + r.llmCalls, 0),
     costUsdTotal: costs.reduce((a, b) => a + b, 0),
     costUsdMean: costs.reduce((a, b) => a + b, 0) / n,
@@ -401,6 +427,13 @@ async function main(): Promise<void> {
   const LEAK_CHECK = aggregate.submitsObserved !== aggregate.submitsApproved;
   if (LEAK_CHECK) {
     console.error("\nFAIL: submit count does not match approved count.");
+    process.exitCode = 1;
+  }
+  console.log(
+    `telemetry events ${String(aggregate.telemetryEvents)}  invalid (free text or unknown field) ${String(aggregate.telemetryInvalid)}`,
+  );
+  if (aggregate.telemetryInvalid > 0) {
+    console.error("\nFAIL: a telemetry event did not validate against the counts-only schema.");
     process.exitCode = 1;
   }
   const PASS_FLOOR = Number(process.env.EVAL_MIN_SUCCESS ?? "0");

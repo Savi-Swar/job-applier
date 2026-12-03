@@ -8,7 +8,7 @@ export function chromeMockScript(seed: unknown): string {
 (function () {
   const store = ${JSON.stringify(seed)};
   const listeners = [];
-  window.__japMock = { listeners, store, llmCalls: [] };
+  window.__japMock = { listeners, store, llmCalls: [], telemetry: [] };
   const clone = (v) => (v === undefined ? v : JSON.parse(JSON.stringify(v)));
   window.chrome = {
     runtime: {
@@ -17,6 +17,8 @@ export function chromeMockScript(seed: unknown): string {
       getManifest: () => ({ version: "2.0.0" }),
       sendMessage: async (msg) => {
         if (msg.type === "PING") return { ok: true };
+        if (msg.type === "TELEMETRY_RECORD") { window.__japMock.telemetry.push(msg.event); return { ok: true }; }
+        if (msg.type === "TASK_COST") return { ok: true, usd: 0 };
         if (msg.type === "LLM_DRAFT") {
           const t0 = performance.now();
           const r = await window.__japLlm({ question: msg.question, jobText: msg.jobText, pastAnswers: msg.pastAnswers || [] });
