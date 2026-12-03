@@ -1,0 +1,18 @@
+{
+  "board": "greenhouse",
+  "style": "greenhouse-react",
+  "host": "job-boards.greenhouse.io",
+  "slug": "work-history-react",
+  "title": "Software Engineer, Early Career at Keystone Capital",
+  "features": [
+    "work-history",
+    "number-inputs",
+    "ai-textarea"
+  ],
+  "steps": [
+    {
+      "action": "fill"
+    }
+  ],
+  "generated": "eval/gen/flows.ts"
+}

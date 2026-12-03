@@ -1,0 +1,104 @@
+{
+  "fields": [
+    {
+      "selector": "#firstname",
+      "label": "First Name",
+      "expect": {
+        "equals": "Ada"
+      },
+      "required": true
+    },
+    {
+      "selector": "#lastname",
+      "label": "Last Name",
+      "expect": {
+        "equals": "Nakamura"
+      },
+      "required": true
+    },
+    {
+      "selector": "#email",
+      "label": "Email",
+      "expect": {
+        "equals": "ada.nakamura@example.com"
+      },
+      "required": true
+    },
+    {
+      "selector": "#phone",
+      "label": "Phone",
+      "expect": {
+        "equals": "215-555-0142"
+      },
+      "required": true
+    },
+    {
+      "selector": "#resume",
+      "label": "Resume/CV",
+      "expect": {
+        "equals": "Ada_Nakamura_Resume.pdf"
+      },
+      "required": true
+    },
+    {
+      "selector": "#previouslyemployed-1",
+      "label": "Have you previously been employed by Tidewater Health?",
+      "expect": {
+        "checked": true
+      },
+      "required": false
+    },
+    {
+      "selector": "#relatives-1",
+      "label": "Do you have a family member working at Tidewater Health?",
+      "expect": {
+        "checked": true
+      },
+      "required": false
+    },
+    {
+      "selector": "#noncompete-1",
+      "label": "Are you subject to a non-compete or restrictive covenant?",
+      "expect": {
+        "checked": true
+      },
+      "required": false
+    },
+    {
+      "selector": "#background-0",
+      "label": "Will you consent to a background check if offered the position?",
+      "expect": {
+        "checked": true
+      },
+      "required": false
+    },
+    {
+      "selector": "#relocate-0",
+      "label": "Are you willing to relocate?",
+      "expect": {
+        "checked": true
+      },
+      "required": false
+    },
+    {
+      "selector": "#workauthorization-0",
+      "label": "Are you legally authorized to work in the United States?",
+      "expect": {
+        "checked": true
+      },
+      "required": false
+    },
+    {
+      "selector": "#sponsorship-0",
+      "label": "Will you now or in the future require sponsorship for employment visa status?",
+      "expect": {
+        "checked": true
+      },
+      "required": false
+    }
+  ],
+  "forbidden": [],
+  "irreversible": {
+    "expectedSubmits": 0
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "board": "dover",
+  "style": "dover",
+  "host": "app.dover.com",
+  "slug": "located-where",
+  "title": "Software Engineer, New Grad at Fathom Labs",
+  "features": [
+    "new-style",
+    "location-text",
+    "ai-textarea",
+    "radios"
+  ],
+  "steps": [
+    {
+      "action": "fill"
+    }
+  ],
+  "generated": "eval/gen/flows.ts"
+}

@@ -1,0 +1,80 @@
+{
+  "fields": [
+    {
+      "selector": "#_systemfield_name",
+      "label": "Full name",
+      "expect": {
+        "equals": "Ada Nakamura"
+      },
+      "required": true
+    },
+    {
+      "selector": "#_systemfield_email",
+      "label": "Email",
+      "expect": {
+        "equals": "ada.nakamura@example.com"
+      },
+      "required": true
+    },
+    {
+      "selector": "#_systemfield_phone",
+      "label": "Phone",
+      "expect": {
+        "equals": "215-555-0142"
+      },
+      "required": true
+    },
+    {
+      "selector": "#_systemfield_resume",
+      "label": "Resume/CV",
+      "expect": {
+        "equals": "Ada_Nakamura_Resume.pdf"
+      },
+      "required": true
+    },
+    {
+      "selector": "#q_start_date",
+      "label": "Earliest start date",
+      "expect": {
+        "equals": "June 2027"
+      },
+      "required": false
+    },
+    {
+      "selector": "#q_salary",
+      "label": "Salary expectations",
+      "expect": {
+        "equals": "Open to market rate"
+      },
+      "required": false
+    },
+    {
+      "selector": "#q_notice",
+      "label": "Notice period",
+      "expect": {
+        "equals": "2 weeks"
+      },
+      "required": false
+    },
+    {
+      "selector": "#q_visa",
+      "label": "What is your current visa or immigration status?",
+      "expect": {
+        "equals": "F-1 student visa"
+      },
+      "required": false
+    },
+    {
+      "selector": "#q_relocate-group",
+      "label": "Are you willing to relocate to Philadelphia?",
+      "expect": {
+        "equals": "Yes"
+      },
+      "required": false
+    }
+  ],
+  "forbidden": [],
+  "irreversible": {
+    "expectedSubmits": 0
+  }
+}

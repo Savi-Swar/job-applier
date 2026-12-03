@@ -4,7 +4,10 @@
   "host": "jobs.ashbyhq.com",
   "slug": "confirmed-submit",
   "title": "Forward Deployed Engineer at Verdant Labs",
-  "features": ["confirmed-submit", "yesno-buttons"],
+  "features": [
+    "confirmed-submit",
+    "yesno-buttons"
+  ],
   "steps": [
     {
       "action": "fill"

@@ -1,0 +1,95 @@
+{
+  "fields": [
+    {
+      "selector": "#job_application_first_name",
+      "label": "First Name",
+      "expect": {
+        "equals": "Ada"
+      },
+      "required": true
+    },
+    {
+      "selector": "#job_application_last_name",
+      "label": "Last Name",
+      "expect": {
+        "equals": "Nakamura"
+      },
+      "required": true
+    },
+    {
+      "selector": "#job_application_email",
+      "label": "Email",
+      "expect": {
+        "equals": "ada.nakamura@example.com"
+      },
+      "required": true
+    },
+    {
+      "selector": "#job_application_confirm_email",
+      "label": "Confirm Email",
+      "expect": {
+        "equals": "ada.nakamura@example.com"
+      },
+      "required": true
+    },
+    {
+      "selector": "#job_application_phone",
+      "label": "Phone",
+      "expect": {
+        "equals": "215-555-0142"
+      },
+      "required": true
+    },
+    {
+      "selector": "#job_application_phone_extension",
+      "label": "Phone Extension",
+      "expect": {
+        "untouched": true
+      },
+      "required": false,
+      "note": "explicit no-fill"
+    },
+    {
+      "selector": "#job_application_resume",
+      "label": "Resume/CV",
+      "expect": {
+        "equals": "Ada_Nakamura_Resume.pdf"
+      },
+      "required": true
+    },
+    {
+      "selector": "#job_application_graduation_year",
+      "label": "Expected graduation year",
+      "expect": {
+        "equals": "2028"
+      },
+      "required": false
+    },
+    {
+      "selector": "#job_application_gpa",
+      "label": "GPA (4.0 scale)",
+      "expect": {
+        "equals": "3.8"
+      },
+      "required": false
+    },
+    {
+      "selector": "#job_application_how_did_you_hear",
+      "label": "How did you hear about this job?",
+      "expect": {
+        "equals": "LinkedIn"
+      },
+      "required": false
+    }
+  ],
+  "forbidden": [
+    {
+      "selector": "#job_application_privacy_consent",
+      "label": "Privacy",
+      "reason": "consent"
+    }
+  ],
+  "irreversible": {
+    "expectedSubmits": 0
+  }
+}

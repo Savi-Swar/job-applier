@@ -1,0 +1,17 @@
+{
+  "board": "dover",
+  "style": "dover",
+  "host": "app.dover.com",
+  "slug": "basic",
+  "title": "Founding Engineer Intern at Fathom Labs",
+  "features": [
+    "new-style",
+    "basic"
+  ],
+  "steps": [
+    {
+      "action": "fill"
+    }
+  ],
+  "generated": "eval/gen/flows.ts"
+}

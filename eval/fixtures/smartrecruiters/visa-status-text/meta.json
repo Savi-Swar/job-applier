@@ -1,0 +1,18 @@
+{
+  "board": "smartrecruiters",
+  "style": "smartrecruiters",
+  "host": "jobs.smartrecruiters.com",
+  "slug": "visa-status-text",
+  "title": "Full Stack Intern at Meridian Software",
+  "features": [
+    "visa-status",
+    "alt-wording",
+    "consent"
+  ],
+  "steps": [
+    {
+      "action": "fill"
+    }
+  ],
+  "generated": "eval/gen/flows.ts"
+}

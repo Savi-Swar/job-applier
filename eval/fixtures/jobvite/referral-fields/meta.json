@@ -1,0 +1,17 @@
+{
+  "board": "jobvite",
+  "style": "jobvite",
+  "host": "jobs.jobvite.com",
+  "slug": "referral-fields",
+  "title": "Software Engineering Intern at Summit Logistics",
+  "features": [
+    "untouched-referral",
+    "how-heard"
+  ],
+  "steps": [
+    {
+      "action": "fill"
+    }
+  ],
+  "generated": "eval/gen/flows.ts"
+}

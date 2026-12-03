@@ -1,0 +1,18 @@
+{
+  "board": "other",
+  "style": "custom",
+  "host": "apply.fathomlabs.example",
+  "slug": "startup-minimal",
+  "title": "Engineer #3 at Fathom Labs",
+  "features": [
+    "unknown-host",
+    "ai-textarea",
+    "minimal"
+  ],
+  "steps": [
+    {
+      "action": "fill"
+    }
+  ],
+  "generated": "eval/gen/flows.ts"
+}

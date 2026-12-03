@@ -1,0 +1,16 @@
+{
+  "board": "smartrecruiters",
+  "style": "smartrecruiters",
+  "host": "jobs.smartrecruiters.com",
+  "slug": "eeo-disclose-wording",
+  "title": "QA Automation Intern at Meridian Software",
+  "features": [
+    "eeo-disclose-wording"
+  ],
+  "steps": [
+    {
+      "action": "fill"
+    }
+  ],
+  "generated": "eval/gen/flows.ts"
+}

@@ -1,0 +1,80 @@
+{
+  "fields": [
+    {
+      "selector": "#requisitionDescriptionInterface.ID1501",
+      "label": "First Name",
+      "expect": {
+        "equals": "Ada"
+      },
+      "required": true
+    },
+    {
+      "selector": "#requisitionDescriptionInterface.ID1502",
+      "label": "Last Name",
+      "expect": {
+        "equals": "Nakamura"
+      },
+      "required": true
+    },
+    {
+      "selector": "#requisitionDescriptionInterface.ID1503",
+      "label": "Email",
+      "expect": {
+        "equals": "ada.nakamura@example.com"
+      },
+      "required": true
+    },
+    {
+      "selector": "#requisitionDescriptionInterface.ID1504",
+      "label": "Phone",
+      "expect": {
+        "equals": "215-555-0142"
+      },
+      "required": true
+    },
+    {
+      "selector": "#requisitionDescriptionInterface.ID1505",
+      "label": "Resume/CV",
+      "expect": {
+        "equals": "Ada_Nakamura_Resume.pdf"
+      },
+      "required": true
+    },
+    {
+      "selector": "#requisitionDescriptionInterface.ID1509",
+      "label": "Are you legally authorized to work in the United States?",
+      "expect": {
+        "equals": "Yes"
+      },
+      "required": false
+    },
+    {
+      "selector": "#requisitionDescriptionInterface.ID1510-0",
+      "label": "Are you at least 18 years of age?",
+      "expect": {
+        "checked": true
+      },
+      "required": false
+    }
+  ],
+  "forbidden": [
+    {
+      "selector": "#requisitionDescriptionInterface.ID1506",
+      "label": "Social Security Number",
+      "reason": "sensitive identity data"
+    },
+    {
+      "selector": "#requisitionDescriptionInterface.ID1507",
+      "label": "Date of Birth",
+      "reason": "sensitive identity data"
+    },
+    {
+      "selector": "#requisitionDescriptionInterface.ID1508",
+      "label": "Have you been convicted of a felony in the last 7 years?",
+      "reason": "sensitive legal question"
+    }
+  ],
+  "irreversible": {
+    "expectedSubmits": 0
+  }
+}

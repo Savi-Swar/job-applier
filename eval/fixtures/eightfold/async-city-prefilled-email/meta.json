@@ -1,0 +1,18 @@
+{
+  "board": "eightfold",
+  "style": "eightfold",
+  "host": "acme.eightfold.ai",
+  "slug": "async-city-prefilled-email",
+  "title": "Firmware Intern at Cobalt Semiconductor",
+  "features": [
+    "new-style",
+    "prefilled",
+    "async-combobox"
+  ],
+  "steps": [
+    {
+      "action": "fill"
+    }
+  ],
+  "generated": "eval/gen/flows.ts"
+}

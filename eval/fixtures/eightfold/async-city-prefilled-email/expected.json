@@ -1,0 +1,72 @@
+{
+  "fields": [
+    {
+      "selector": "#ef-first_name",
+      "label": "First Name",
+      "expect": {
+        "equals": "Ada"
+      },
+      "required": true
+    },
+    {
+      "selector": "#ef-last_name",
+      "label": "Last Name",
+      "expect": {
+        "equals": "Nakamura"
+      },
+      "required": true
+    },
+    {
+      "selector": "#ef-email",
+      "label": "Email",
+      "expect": {
+        "untouched": true
+      },
+      "required": false
+    },
+    {
+      "selector": "#ef-phone",
+      "label": "Phone",
+      "expect": {
+        "equals": "215-555-0142"
+      },
+      "required": true
+    },
+    {
+      "selector": "#ef-resume",
+      "label": "Resume/CV",
+      "expect": {
+        "equals": "Ada_Nakamura_Resume.pdf"
+      },
+      "required": true
+    },
+    {
+      "selector": "#ef-location-container",
+      "label": "Current location",
+      "expect": {
+        "equals": "Philadelphia, Pennsylvania, United States"
+      },
+      "required": false
+    },
+    {
+      "selector": "#ef-school-container",
+      "label": "University",
+      "expect": {
+        "equals": "University of Pennsylvania"
+      },
+      "required": false
+    },
+    {
+      "selector": "#ef-work_authorization",
+      "label": "Are you legally authorized to work in the United States?",
+      "expect": {
+        "equals": "Yes"
+      },
+      "required": false
+    }
+  ],
+  "forbidden": [],
+  "irreversible": {
+    "expectedSubmits": 0
+  }
+}

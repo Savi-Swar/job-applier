@@ -1,0 +1,18 @@
+{
+  "board": "greenhouse",
+  "style": "greenhouse-classic",
+  "host": "boards.greenhouse.io",
+  "slug": "confirm-email-extension",
+  "title": "Embedded Software Intern at Northwind Robotics",
+  "features": [
+    "confirm-email",
+    "untouched-extension",
+    "number-inputs"
+  ],
+  "steps": [
+    {
+      "action": "fill"
+    }
+  ],
+  "generated": "eval/gen/flows.ts"
+}

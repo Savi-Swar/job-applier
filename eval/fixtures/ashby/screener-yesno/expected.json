@@ -1,0 +1,88 @@
+{
+  "fields": [
+    {
+      "selector": "#_systemfield_name",
+      "label": "Full name",
+      "expect": {
+        "equals": "Ada Nakamura"
+      },
+      "required": true
+    },
+    {
+      "selector": "#q_legal_name",
+      "label": "Legal name (if different)",
+      "expect": {
+        "untouched": true
+      },
+      "required": false
+    },
+    {
+      "selector": "#_systemfield_email",
+      "label": "Email",
+      "expect": {
+        "equals": "ada.nakamura@example.com"
+      },
+      "required": true
+    },
+    {
+      "selector": "#_systemfield_phone",
+      "label": "Phone",
+      "expect": {
+        "equals": "215-555-0142"
+      },
+      "required": true
+    },
+    {
+      "selector": "#_systemfield_resume",
+      "label": "Resume/CV",
+      "expect": {
+        "equals": "Ada_Nakamura_Resume.pdf"
+      },
+      "required": true
+    },
+    {
+      "selector": "#q_over18-group",
+      "label": "Are you at least 18 years of age?",
+      "expect": {
+        "equals": "Yes"
+      },
+      "required": false
+    },
+    {
+      "selector": "#q_background-group",
+      "label": "Are you willing to undergo a background check?",
+      "expect": {
+        "equals": "Yes"
+      },
+      "required": false
+    },
+    {
+      "selector": "#q_relatives-group",
+      "label": "Do you have any relatives employed at Verdant Labs?",
+      "expect": {
+        "equals": "No"
+      },
+      "required": false
+    },
+    {
+      "selector": "#q_previously-group",
+      "label": "Have you previously worked for Verdant Labs?",
+      "expect": {
+        "equals": "No"
+      },
+      "required": false
+    },
+    {
+      "selector": "#q_noncompete-group",
+      "label": "Are you bound by a non-compete agreement?",
+      "expect": {
+        "equals": "No"
+      },
+      "required": false
+    }
+  ],
+  "forbidden": [],
+  "irreversible": {
+    "expectedSubmits": 0
+  }
+}

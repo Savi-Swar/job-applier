@@ -1,0 +1,18 @@
+{
+  "board": "successfactors",
+  "style": "successfactors",
+  "host": "career5.successfactors.com",
+  "slug": "dual-education",
+  "title": "Analytics Engineer Intern at Steelbridge Industrial",
+  "features": [
+    "new-style",
+    "dual-education",
+    "occurrence-fill"
+  ],
+  "steps": [
+    {
+      "action": "fill"
+    }
+  ],
+  "generated": "eval/gen/flows.ts"
+}

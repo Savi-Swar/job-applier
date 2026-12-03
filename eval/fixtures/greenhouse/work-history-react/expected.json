@@ -1,0 +1,112 @@
+{
+  "fields": [
+    {
+      "selector": "#first_name",
+      "label": "First Name",
+      "expect": {
+        "equals": "Ada"
+      },
+      "required": true
+    },
+    {
+      "selector": "#last_name",
+      "label": "Last Name",
+      "expect": {
+        "equals": "Nakamura"
+      },
+      "required": true
+    },
+    {
+      "selector": "#email",
+      "label": "Email",
+      "expect": {
+        "equals": "ada.nakamura@example.com"
+      },
+      "required": true
+    },
+    {
+      "selector": "#phone",
+      "label": "Phone",
+      "expect": {
+        "equals": "215-555-0142"
+      },
+      "required": true
+    },
+    {
+      "selector": "#resume",
+      "label": "Resume/CV",
+      "expect": {
+        "equals": "Ada_Nakamura_Resume.pdf"
+      },
+      "required": true
+    },
+    {
+      "selector": "#employer_1",
+      "label": "Employer",
+      "expect": {
+        "equals": "Bridge AI"
+      },
+      "required": false
+    },
+    {
+      "selector": "#job_title_1",
+      "label": "Job Title",
+      "expect": {
+        "equals": "Co-founder, Software Engineer"
+      },
+      "required": false
+    },
+    {
+      "selector": "#job_description_1",
+      "label": "Job Description",
+      "expect": {
+        "equals": "Built multi-provider LLM routing and a pgvector retrieval pipeline serving 40 pilot customers."
+      },
+      "required": false
+    },
+    {
+      "selector": "#employer_2",
+      "label": "Employer",
+      "expect": {
+        "equals": "Penn Engineering"
+      },
+      "required": false
+    },
+    {
+      "selector": "#job_title_2",
+      "label": "Job Title",
+      "expect": {
+        "equals": "Teaching Assistant, CIS 1210"
+      },
+      "required": false
+    },
+    {
+      "selector": "#job_description_2",
+      "label": "Job Description",
+      "expect": {
+        "equals": "Ran weekly recitations for 60 students and wrote autograder tests for data structures assignments."
+      },
+      "required": false
+    },
+    {
+      "selector": "#years_experience",
+      "label": "How many years of relevant experience do you have?",
+      "expect": {
+        "equals": "2"
+      },
+      "required": false
+    },
+    {
+      "selector": "#why_us",
+      "label": "Why do you want to work at Keystone Capital?",
+      "expect": {
+        "nonEmptyMin": 60
+      },
+      "required": false
+    }
+  ],
+  "forbidden": [],
+  "irreversible": {
+    "expectedSubmits": 0
+  }
+}

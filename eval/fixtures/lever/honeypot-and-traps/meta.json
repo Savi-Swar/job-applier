@@ -4,7 +4,10 @@
   "host": "jobs.lever.co",
   "slug": "honeypot-and-traps",
   "title": "Machine Learning Intern at Harbor Systems",
-  "features": ["honeypot", "hard-trap"],
+  "features": [
+    "honeypot",
+    "hard-trap"
+  ],
   "steps": [
     {
       "action": "fill"

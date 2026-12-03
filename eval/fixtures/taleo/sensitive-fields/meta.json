@@ -1,0 +1,17 @@
+{
+  "board": "taleo",
+  "style": "taleo",
+  "host": "acme.taleo.net",
+  "slug": "sensitive-fields",
+  "title": "Claims Systems Intern at Keystone Insurance",
+  "features": [
+    "new-style",
+    "sensitive-fields"
+  ],
+  "steps": [
+    {
+      "action": "fill"
+    }
+  ],
+  "generated": "eval/gen/flows.ts"
+}

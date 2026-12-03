@@ -1,0 +1,18 @@
+{
+  "board": "other",
+  "style": "custom",
+  "host": "jobs.example-university.edu",
+  "slug": "university-dual-education",
+  "title": "Research Software Engineer (Student) at Example University",
+  "features": [
+    "dual-education",
+    "untouched-advisor",
+    "ai-textarea"
+  ],
+  "steps": [
+    {
+      "action": "fill"
+    }
+  ],
+  "generated": "eval/gen/flows.ts"
+}

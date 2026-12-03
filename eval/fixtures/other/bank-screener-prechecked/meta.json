@@ -1,0 +1,19 @@
+{
+  "board": "other",
+  "style": "custom",
+  "host": "careers.example-bank.com",
+  "slug": "bank-screener-prechecked",
+  "title": "Technology Analyst Intern at Example Bank",
+  "features": [
+    "prechecked",
+    "radios",
+    "eeo-radio",
+    "consent"
+  ],
+  "steps": [
+    {
+      "action": "fill"
+    }
+  ],
+  "generated": "eval/gen/flows.ts"
+}

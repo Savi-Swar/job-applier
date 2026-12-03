@@ -1,0 +1,18 @@
+{
+  "board": "dover",
+  "style": "dover",
+  "host": "app.dover.com",
+  "slug": "pronouns-rselect",
+  "title": "Platform Intern at Fathom Labs",
+  "features": [
+    "new-style",
+    "pronouns",
+    "react-select"
+  ],
+  "steps": [
+    {
+      "action": "fill"
+    }
+  ],
+  "generated": "eval/gen/flows.ts"
+}

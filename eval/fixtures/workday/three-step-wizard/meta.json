@@ -4,7 +4,12 @@
   "host": "acme.wd5.myworkdayjobs.com",
   "slug": "three-step-wizard",
   "title": "Software Engineer Intern at Acme Financial",
-  "features": ["wizard", "listbox-buttons", "tags", "work-history"],
+  "features": [
+    "wizard",
+    "listbox-buttons",
+    "tags",
+    "work-history"
+  ],
   "steps": [
     {
       "action": "fill"

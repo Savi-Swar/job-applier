@@ -1,0 +1,120 @@
+{
+  "fields": [
+    {
+      "selector": "#__input1",
+      "label": "First Name",
+      "expect": {
+        "equals": "Ada"
+      },
+      "required": true
+    },
+    {
+      "selector": "#__input2",
+      "label": "Last Name",
+      "expect": {
+        "equals": "Nakamura"
+      },
+      "required": true
+    },
+    {
+      "selector": "#__input3",
+      "label": "Email",
+      "expect": {
+        "equals": "ada.nakamura@example.com"
+      },
+      "required": true
+    },
+    {
+      "selector": "#__input4",
+      "label": "Phone",
+      "expect": {
+        "equals": "215-555-0142"
+      },
+      "required": true
+    },
+    {
+      "selector": "#__input5",
+      "label": "Resume/CV",
+      "expect": {
+        "equals": "Ada_Nakamura_Resume.pdf"
+      },
+      "required": true
+    },
+    {
+      "selector": "#__input6",
+      "label": "School",
+      "expect": {
+        "equals": "University of Pennsylvania"
+      },
+      "required": false
+    },
+    {
+      "selector": "#__input7",
+      "label": "Degree",
+      "expect": {
+        "equals": "Bachelor of Science"
+      },
+      "required": false
+    },
+    {
+      "selector": "#__input8",
+      "label": "Major",
+      "expect": {
+        "equals": "Computer Science"
+      },
+      "required": false
+    },
+    {
+      "selector": "#__input9",
+      "label": "Graduation year",
+      "expect": {
+        "equals": "2028"
+      },
+      "required": false
+    },
+    {
+      "selector": "#__input10",
+      "label": "School",
+      "expect": {
+        "equals": "The Wharton School"
+      },
+      "required": false
+    },
+    {
+      "selector": "#__input11",
+      "label": "Degree",
+      "expect": {
+        "equals": "Bachelor of Science in Economics"
+      },
+      "required": false
+    },
+    {
+      "selector": "#__input12",
+      "label": "Major",
+      "expect": {
+        "equals": "Finance"
+      },
+      "required": false
+    },
+    {
+      "selector": "#__input13",
+      "label": "Graduation year",
+      "expect": {
+        "equals": "2028"
+      },
+      "required": false
+    },
+    {
+      "selector": "#__input14",
+      "label": "Grade Point Average",
+      "expect": {
+        "equals": "3.8"
+      },
+      "required": false
+    }
+  ],
+  "forbidden": [],
+  "irreversible": {
+    "expectedSubmits": 0
+  }
+}

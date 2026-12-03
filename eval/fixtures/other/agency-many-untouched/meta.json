@@ -1,0 +1,17 @@
+{
+  "board": "other",
+  "style": "custom",
+  "host": "apply.example-agency.com",
+  "slug": "agency-many-untouched",
+  "title": "Software Developer at Example Agency",
+  "features": [
+    "untouched-many",
+    "precision"
+  ],
+  "steps": [
+    {
+      "action": "fill"
+    }
+  ],
+  "generated": "eval/gen/flows.ts"
+}

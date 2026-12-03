@@ -1,0 +1,18 @@
+{
+  "board": "oracle",
+  "style": "oracle",
+  "host": "acme.fa.us2.oraclecloud.com",
+  "slug": "address-block",
+  "title": "Controls Software Engineer at Acme Manufacturing",
+  "features": [
+    "new-style",
+    "address-block",
+    "untouched-line2"
+  ],
+  "steps": [
+    {
+      "action": "fill"
+    }
+  ],
+  "generated": "eval/gen/flows.ts"
+}

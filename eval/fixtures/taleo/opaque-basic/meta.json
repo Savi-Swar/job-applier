@@ -1,0 +1,18 @@
+{
+  "board": "taleo",
+  "style": "taleo",
+  "host": "acme.taleo.net",
+  "slug": "opaque-basic",
+  "title": "Software Engineer Intern at Keystone Insurance",
+  "features": [
+    "new-style",
+    "opaque-ids",
+    "address-block"
+  ],
+  "steps": [
+    {
+      "action": "fill"
+    }
+  ],
+  "generated": "eval/gen/flows.ts"
+}

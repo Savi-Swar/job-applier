@@ -1,0 +1,56 @@
+{
+  "fields": [
+    {
+      "selector": "#name",
+      "label": "Full name",
+      "expect": {
+        "equals": "Ada Nakamura"
+      },
+      "required": true
+    },
+    {
+      "selector": "#email",
+      "label": "Email",
+      "expect": {
+        "equals": "ada.nakamura@example.com"
+      },
+      "required": true
+    },
+    {
+      "selector": "#links",
+      "label": "GitHub",
+      "expect": {
+        "equals": "https://github.com/adanakamura"
+      },
+      "required": false
+    },
+    {
+      "selector": "#resume",
+      "label": "Resume/CV",
+      "expect": {
+        "equals": "Ada_Nakamura_Resume.pdf"
+      },
+      "required": true
+    },
+    {
+      "selector": "#pitch",
+      "label": "Tell us about something you shipped. What was hard about it?",
+      "expect": {
+        "nonEmptyMin": 60
+      },
+      "required": false
+    },
+    {
+      "selector": "#salary",
+      "label": "Compensation expectations",
+      "expect": {
+        "equals": "Open to market rate"
+      },
+      "required": false
+    }
+  ],
+  "forbidden": [],
+  "irreversible": {
+    "expectedSubmits": 0
+  }
+}

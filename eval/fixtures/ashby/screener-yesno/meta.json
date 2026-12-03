@@ -1,0 +1,18 @@
+{
+  "board": "ashby",
+  "style": "ashby",
+  "host": "jobs.ashbyhq.com",
+  "slug": "screener-yesno",
+  "title": "Security Engineering Intern at Verdant Labs",
+  "features": [
+    "screener-wall",
+    "yesno-buttons",
+    "untouched-legal-name"
+  ],
+  "steps": [
+    {
+      "action": "fill"
+    }
+  ],
+  "generated": "eval/gen/flows.ts"
+}

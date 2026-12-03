@@ -4,7 +4,10 @@
   "host": "apply.cityofexample.gov",
   "slug": "government-sensitive",
   "title": "IT Intern at City of Example",
-  "features": ["sensitive-fields", "consent"],
+  "features": [
+    "sensitive-fields",
+    "consent"
+  ],
   "steps": [
     {
       "action": "fill"

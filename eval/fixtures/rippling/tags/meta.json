@@ -1,0 +1,17 @@
+{
+  "board": "rippling",
+  "style": "rippling",
+  "host": "ats.rippling.com",
+  "slug": "tags",
+  "title": "Software Engineer Intern at Brightline Energy",
+  "features": [
+    "tags",
+    "ai-textarea"
+  ],
+  "steps": [
+    {
+      "action": "fill"
+    }
+  ],
+  "generated": "eval/gen/flows.ts"
+}

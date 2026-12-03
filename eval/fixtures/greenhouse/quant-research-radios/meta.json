@@ -4,7 +4,12 @@
   "host": "boards.greenhouse.io",
   "slug": "quant-research-radios",
   "title": "Quantitative Research Intern at Keystone Capital",
-  "features": ["radios", "school-select", "ai-textarea", "consent"],
+  "features": [
+    "radios",
+    "school-select",
+    "ai-textarea",
+    "consent"
+  ],
   "steps": [
     {
       "action": "fill"

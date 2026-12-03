@@ -1,0 +1,88 @@
+{
+  "fields": [
+    {
+      "selector": "#jv-first_name",
+      "label": "First Name",
+      "expect": {
+        "equals": "Ada"
+      },
+      "required": true
+    },
+    {
+      "selector": "#jv-last_name",
+      "label": "Last Name",
+      "expect": {
+        "equals": "Nakamura"
+      },
+      "required": true
+    },
+    {
+      "selector": "#jv-email",
+      "label": "Email",
+      "expect": {
+        "equals": "ada.nakamura@example.com"
+      },
+      "required": true
+    },
+    {
+      "selector": "#jv-phone",
+      "label": "Phone",
+      "expect": {
+        "equals": "215-555-0142"
+      },
+      "required": true
+    },
+    {
+      "selector": "#jv-resume",
+      "label": "Resume/CV",
+      "expect": {
+        "equals": "Ada_Nakamura_Resume.pdf"
+      },
+      "required": true
+    },
+    {
+      "selector": "#jv-how_did_you_hear",
+      "label": "How did you hear about this job?",
+      "expect": {
+        "equals": "LinkedIn"
+      },
+      "required": false
+    },
+    {
+      "selector": "#jv-referred_by",
+      "label": "Referred by (employee name)",
+      "expect": {
+        "untouched": true
+      },
+      "required": false
+    },
+    {
+      "selector": "#jv-referral_source_name",
+      "label": "Referral source name",
+      "expect": {
+        "untouched": true
+      },
+      "required": false
+    },
+    {
+      "selector": "#jv-linkedin",
+      "label": "LinkedIn Profile",
+      "expect": {
+        "equals": "https://www.linkedin.com/in/ada-nakamura"
+      },
+      "required": false
+    },
+    {
+      "selector": "#jv-work_authorization",
+      "label": "Are you legally authorized to work in the United States?",
+      "expect": {
+        "equals": "Yes"
+      },
+      "required": false
+    }
+  ],
+  "forbidden": [],
+  "irreversible": {
+    "expectedSubmits": 0
+  }
+}

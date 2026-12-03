@@ -4,7 +4,11 @@
   "host": "jobs.ashbyhq.com",
   "slug": "platform-intern",
   "title": "Platform Engineering Intern at Verdant Labs",
-  "features": ["yesno-buttons", "async-combobox", "ai-textarea"],
+  "features": [
+    "yesno-buttons",
+    "async-combobox",
+    "ai-textarea"
+  ],
   "steps": [
     {
       "action": "fill"

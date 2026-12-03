@@ -4,7 +4,11 @@
   "host": "apply.workable.com",
   "slug": "fieldsets",
   "title": "Full Stack Engineering Intern at Cobalt Health",
-  "features": ["fieldsets", "ai-textarea", "consent"],
+  "features": [
+    "fieldsets",
+    "ai-textarea",
+    "consent"
+  ],
   "steps": [
     {
       "action": "fill"

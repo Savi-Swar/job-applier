@@ -4,7 +4,9 @@
   "host": "job-boards.greenhouse.io",
   "slug": "prefilled-no-clobber",
   "title": "Infrastructure Intern at Lumen Analytics",
-  "features": ["prefilled"],
+  "features": [
+    "prefilled"
+  ],
   "steps": [
     {
       "action": "fill"

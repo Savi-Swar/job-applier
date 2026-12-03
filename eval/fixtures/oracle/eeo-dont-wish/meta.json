@@ -1,0 +1,17 @@
+{
+  "board": "oracle",
+  "style": "oracle",
+  "host": "acme.fa.us2.oraclecloud.com",
+  "slug": "eeo-dont-wish",
+  "title": "Test Engineer Intern at Acme Manufacturing",
+  "features": [
+    "new-style",
+    "eeo-selects"
+  ],
+  "steps": [
+    {
+      "action": "fill"
+    }
+  ],
+  "generated": "eval/gen/flows.ts"
+}

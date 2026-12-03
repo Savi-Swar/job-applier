@@ -4,7 +4,12 @@
   "host": "boards.greenhouse.io",
   "slug": "swe-intern-basic",
   "title": "Software Engineering Intern (Summer 2027) at Northwind Robotics",
-  "features": ["eeo-selects", "consent", "honeypot", "resume"],
+  "features": [
+    "eeo-selects",
+    "consent",
+    "honeypot",
+    "resume"
+  ],
   "steps": [
     {
       "action": "fill"

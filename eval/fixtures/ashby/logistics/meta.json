@@ -1,0 +1,18 @@
+{
+  "board": "ashby",
+  "style": "ashby",
+  "host": "jobs.ashbyhq.com",
+  "slug": "logistics",
+  "title": "Infrastructure Intern at Verdant Labs",
+  "features": [
+    "logistics",
+    "visa-status",
+    "yesno-buttons"
+  ],
+  "steps": [
+    {
+      "action": "fill"
+    }
+  ],
+  "generated": "eval/gen/flows.ts"
+}

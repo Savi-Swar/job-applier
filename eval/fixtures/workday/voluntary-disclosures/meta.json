@@ -1,0 +1,18 @@
+{
+  "board": "workday",
+  "style": "workday",
+  "host": "acme.wd5.myworkdayjobs.com",
+  "slug": "voluntary-disclosures",
+  "title": "Software Engineer I at Acme Financial",
+  "features": [
+    "workday-eeo",
+    "listbox-buttons",
+    "consent"
+  ],
+  "steps": [
+    {
+      "action": "fill"
+    }
+  ],
+  "generated": "eval/gen/flows.ts"
+}

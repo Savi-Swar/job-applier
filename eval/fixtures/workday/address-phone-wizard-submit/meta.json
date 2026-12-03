@@ -1,0 +1,29 @@
+{
+  "board": "workday",
+  "style": "workday",
+  "host": "acme.wd5.myworkdayjobs.com",
+  "slug": "address-phone-wizard-submit",
+  "title": "Data Engineer Intern at Acme Financial",
+  "features": [
+    "wizard",
+    "address-block",
+    "phone-code",
+    "confirmed-submit"
+  ],
+  "steps": [
+    {
+      "action": "fill"
+    },
+    {
+      "action": "click",
+      "selector": "[data-step='1'] [data-next]"
+    },
+    {
+      "action": "fill"
+    },
+    {
+      "action": "confirm_submit"
+    }
+  ],
+  "generated": "eval/gen/flows.ts"
+}

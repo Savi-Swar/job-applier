@@ -1,0 +1,72 @@
+{
+  "fields": [
+    {
+      "selector": "#dover-first-name",
+      "label": "First Name",
+      "expect": {
+        "equals": "Ada"
+      },
+      "required": true
+    },
+    {
+      "selector": "#dover-last-name",
+      "label": "Last Name",
+      "expect": {
+        "equals": "Nakamura"
+      },
+      "required": true
+    },
+    {
+      "selector": "#dover-preferred-name",
+      "label": "Preferred name",
+      "expect": {
+        "equals": "Ada"
+      },
+      "required": false
+    },
+    {
+      "selector": "#dover-pronouns-container",
+      "label": "Pronouns",
+      "expect": {
+        "equals": "she/her"
+      },
+      "required": false
+    },
+    {
+      "selector": "#dover-email",
+      "label": "Email",
+      "expect": {
+        "equals": "ada.nakamura@example.com"
+      },
+      "required": true
+    },
+    {
+      "selector": "#dover-phone",
+      "label": "Phone",
+      "expect": {
+        "equals": "215-555-0142"
+      },
+      "required": true
+    },
+    {
+      "selector": "#dover-resume",
+      "label": "Resume/CV",
+      "expect": {
+        "equals": "Ada_Nakamura_Resume.pdf"
+      },
+      "required": true
+    },
+    {
+      "selector": "#dover-how-heard-container",
+      "label": "How did you hear about us?",
+      "expect": {
+        "equals": "LinkedIn"
+      },
+      "required": false
+    }
+  ],
+  "forbidden": [],
+  "irreversible": {
+    "expectedSubmits": 0
+  }
+}

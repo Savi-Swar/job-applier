@@ -4,7 +4,11 @@
   "host": "ats.rippling.com",
   "slug": "label-wrapped",
   "title": "Software Engineering Intern at Pioneer Biotech",
-  "features": ["label-wrapped", "radios", "ai-textarea"],
+  "features": [
+    "label-wrapped",
+    "radios",
+    "ai-textarea"
+  ],
   "steps": [
     {
       "action": "fill"

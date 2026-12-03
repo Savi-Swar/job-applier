@@ -4,7 +4,12 @@
   "host": "jobs.smartrecruiters.com",
   "slug": "autocomplete-attrs",
   "title": "Software Engineer Intern at Brightline Logistics",
-  "features": ["autocomplete", "radios", "ai-textarea", "consent"],
+  "features": [
+    "autocomplete",
+    "radios",
+    "ai-textarea",
+    "consent"
+  ],
   "steps": [
     {
       "action": "fill"

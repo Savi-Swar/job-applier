@@ -1,0 +1,25 @@
+{
+  "board": "taleo",
+  "style": "taleo",
+  "host": "acme.taleo.net",
+  "slug": "two-step-wizard",
+  "title": "Actuarial Systems Intern at Keystone Insurance",
+  "features": [
+    "new-style",
+    "wizard",
+    "screener-selects"
+  ],
+  "steps": [
+    {
+      "action": "fill"
+    },
+    {
+      "action": "click",
+      "selector": "[data-step='1'] [data-next]"
+    },
+    {
+      "action": "fill"
+    }
+  ],
+  "generated": "eval/gen/flows.ts"
+}

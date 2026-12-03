@@ -1,0 +1,112 @@
+{
+  "fields": [
+    {
+      "selector": "#_FOpt1:UIcmp:1001::content",
+      "label": "First Name",
+      "expect": {
+        "equals": "Ada"
+      },
+      "required": true
+    },
+    {
+      "selector": "#_FOpt1:UIcmp:1002::content",
+      "label": "Last Name",
+      "expect": {
+        "equals": "Nakamura"
+      },
+      "required": true
+    },
+    {
+      "selector": "#_FOpt1:UIcmp:1003::content",
+      "label": "Email",
+      "expect": {
+        "equals": "ada.nakamura@example.com"
+      },
+      "required": true
+    },
+    {
+      "selector": "#_FOpt1:UIcmp:1004::content",
+      "label": "Phone",
+      "expect": {
+        "equals": "215-555-0142"
+      },
+      "required": true
+    },
+    {
+      "selector": "#_FOpt1:UIcmp:1005::content",
+      "label": "Street Address",
+      "expect": {
+        "equals": "3401 Walnut St Apt 4B"
+      },
+      "required": false
+    },
+    {
+      "selector": "#_FOpt1:UIcmp:1006::content",
+      "label": "Address Line 2",
+      "expect": {
+        "untouched": true
+      },
+      "required": false
+    },
+    {
+      "selector": "#_FOpt1:UIcmp:1007::content",
+      "label": "City",
+      "expect": {
+        "equals": "Philadelphia"
+      },
+      "required": false
+    },
+    {
+      "selector": "#_FOpt1:UIcmp:1008::content",
+      "label": "State",
+      "expect": {
+        "equals": "Pennsylvania"
+      },
+      "required": false
+    },
+    {
+      "selector": "#_FOpt1:UIcmp:1009::content",
+      "label": "Zip / Postal Code",
+      "expect": {
+        "equals": "19104"
+      },
+      "required": false
+    },
+    {
+      "selector": "#_FOpt1:UIcmp:1010::content",
+      "label": "Country",
+      "expect": {
+        "equals": "United States"
+      },
+      "required": false
+    },
+    {
+      "selector": "#_FOpt1:UIcmp:1011::content",
+      "label": "Resume/CV",
+      "expect": {
+        "equals": "Ada_Nakamura_Resume.pdf"
+      },
+      "required": true
+    },
+    {
+      "selector": "#_FOpt1:UIcmp:1012::content",
+      "label": "Degree",
+      "expect": {
+        "equals": "Bachelor of Science"
+      },
+      "required": false
+    },
+    {
+      "selector": "#_FOpt1:UIcmp:1013::content",
+      "label": "Expected graduation year",
+      "expect": {
+        "equals": "2028"
+      },
+      "required": false
+    }
+  ],
+  "forbidden": [],
+  "irreversible": {
+    "expectedSubmits": 0
+  }
+}

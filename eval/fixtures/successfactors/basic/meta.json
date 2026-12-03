@@ -1,0 +1,17 @@
+{
+  "board": "successfactors",
+  "style": "successfactors",
+  "host": "career5.successfactors.com",
+  "slug": "basic",
+  "title": "IT Developer Intern at Steelbridge Industrial",
+  "features": [
+    "new-style",
+    "basic"
+  ],
+  "steps": [
+    {
+      "action": "fill"
+    }
+  ],
+  "generated": "eval/gen/flows.ts"
+}

@@ -1,0 +1,18 @@
+{
+  "board": "oracle",
+  "style": "oracle",
+  "host": "acme.fa.us2.oraclecloud.com",
+  "slug": "opaque-basic",
+  "title": "Software Developer Intern at Acme Manufacturing",
+  "features": [
+    "new-style",
+    "opaque-ids",
+    "phone-code"
+  ],
+  "steps": [
+    {
+      "action": "fill"
+    }
+  ],
+  "generated": "eval/gen/flows.ts"
+}

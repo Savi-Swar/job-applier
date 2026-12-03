@@ -4,7 +4,10 @@
   "host": "acme.bamboohr.com",
   "slug": "data-testid",
   "title": "Software Engineering Intern at Acme Studios",
-  "features": ["abbreviated-state", "logistics"],
+  "features": [
+    "abbreviated-state",
+    "logistics"
+  ],
   "steps": [
     {
       "action": "fill"

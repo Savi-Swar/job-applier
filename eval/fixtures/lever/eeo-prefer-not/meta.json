@@ -1,0 +1,16 @@
+{
+  "board": "lever",
+  "style": "lever",
+  "host": "jobs.lever.co",
+  "slug": "eeo-prefer-not",
+  "title": "Platform Engineer, New Grad at Orbital Systems",
+  "features": [
+    "eeo-prefer-not-to-say"
+  ],
+  "steps": [
+    {
+      "action": "fill"
+    }
+  ],
+  "generated": "eval/gen/flows.ts"
+}

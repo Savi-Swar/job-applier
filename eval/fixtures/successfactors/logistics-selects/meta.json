@@ -1,0 +1,18 @@
+{
+  "board": "successfactors",
+  "style": "successfactors",
+  "host": "career5.successfactors.com",
+  "slug": "logistics-selects",
+  "title": "Software Engineer I at Steelbridge Industrial",
+  "features": [
+    "new-style",
+    "logistics",
+    "screener-selects"
+  ],
+  "steps": [
+    {
+      "action": "fill"
+    }
+  ],
+  "generated": "eval/gen/flows.ts"
+}

@@ -1,0 +1,19 @@
+{
+  "board": "greenhouse",
+  "style": "greenhouse-classic",
+  "host": "boards.greenhouse.io",
+  "slug": "preferred-name-pronouns",
+  "title": "Data Platform Intern at Lumen Analytics",
+  "features": [
+    "preferred-name",
+    "pronouns",
+    "languages",
+    "eeo-selects"
+  ],
+  "steps": [
+    {
+      "action": "fill"
+    }
+  ],
+  "generated": "eval/gen/flows.ts"
+}

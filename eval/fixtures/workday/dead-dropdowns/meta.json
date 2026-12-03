@@ -4,7 +4,10 @@
   "host": "acme.wd5.myworkdayjobs.com",
   "slug": "dead-dropdowns",
   "title": "Quantitative Developer Intern at Acme Financial",
-  "features": ["dead-dropdowns", "circuit-breaker"],
+  "features": [
+    "dead-dropdowns",
+    "circuit-breaker"
+  ],
   "steps": [
     {
       "action": "fill"

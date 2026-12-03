@@ -1,0 +1,128 @@
+{
+  "fields": [
+    {
+      "selector": "#first_name",
+      "label": "First Name",
+      "expect": {
+        "equals": "Ada"
+      },
+      "required": true
+    },
+    {
+      "selector": "#last_name",
+      "label": "Last Name",
+      "expect": {
+        "equals": "Nakamura"
+      },
+      "required": true
+    },
+    {
+      "selector": "#email",
+      "label": "Email",
+      "expect": {
+        "equals": "ada.nakamura@example.com"
+      },
+      "required": true
+    },
+    {
+      "selector": "#phone",
+      "label": "Phone",
+      "expect": {
+        "equals": "215-555-0142"
+      },
+      "required": true
+    },
+    {
+      "selector": "#resume",
+      "label": "Resume/CV",
+      "expect": {
+        "equals": "Ada_Nakamura_Resume.pdf"
+      },
+      "required": true
+    },
+    {
+      "selector": "#school",
+      "label": "School",
+      "expect": {
+        "equals": "University of Pennsylvania"
+      },
+      "required": false
+    },
+    {
+      "selector": "#degree",
+      "label": "Degree",
+      "expect": {
+        "equals": "Bachelor of Science"
+      },
+      "required": false
+    },
+    {
+      "selector": "#major",
+      "label": "Major",
+      "expect": {
+        "equals": "Computer Science"
+      },
+      "required": false
+    },
+    {
+      "selector": "#grad_year",
+      "label": "Graduation year",
+      "expect": {
+        "equals": "2028"
+      },
+      "required": false
+    },
+    {
+      "selector": "#school_2",
+      "label": "School",
+      "expect": {
+        "equals": "The Wharton School"
+      },
+      "required": false
+    },
+    {
+      "selector": "#degree_2",
+      "label": "Degree",
+      "expect": {
+        "equals": "Bachelor of Science in Economics"
+      },
+      "required": false
+    },
+    {
+      "selector": "#major_2",
+      "label": "Major",
+      "expect": {
+        "equals": "Finance"
+      },
+      "required": false
+    },
+    {
+      "selector": "#grad_year_2",
+      "label": "Graduation year",
+      "expect": {
+        "equals": "2028"
+      },
+      "required": false
+    },
+    {
+      "selector": "#advisor",
+      "label": "Faculty advisor name",
+      "expect": {
+        "untouched": true
+      },
+      "required": false
+    },
+    {
+      "selector": "#research",
+      "label": "Describe your research interests",
+      "expect": {
+        "nonEmptyMin": 60
+      },
+      "required": false
+    }
+  ],
+  "forbidden": [],
+  "irreversible": {
+    "expectedSubmits": 0
+  }
+}

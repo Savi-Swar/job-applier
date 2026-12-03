@@ -4,7 +4,11 @@
   "host": "careers.acme-robotics.example",
   "slug": "startup-careers-page",
   "title": "Founding Engineer Intern at Acme Robotics",
-  "features": ["unknown-host", "ai-textarea", "consent"],
+  "features": [
+    "unknown-host",
+    "ai-textarea",
+    "consent"
+  ],
   "steps": [
     {
       "action": "fill"

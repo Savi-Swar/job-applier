@@ -1,0 +1,96 @@
+{
+  "fields": [
+    {
+      "selector": "#requisitionDescriptionInterface.ID1501",
+      "label": "First Name",
+      "expect": {
+        "equals": "Ada"
+      },
+      "required": true
+    },
+    {
+      "selector": "#requisitionDescriptionInterface.ID1502",
+      "label": "Last Name",
+      "expect": {
+        "equals": "Nakamura"
+      },
+      "required": true
+    },
+    {
+      "selector": "#requisitionDescriptionInterface.ID1503",
+      "label": "Email",
+      "expect": {
+        "equals": "ada.nakamura@example.com"
+      },
+      "required": true
+    },
+    {
+      "selector": "#requisitionDescriptionInterface.ID1504",
+      "label": "Phone",
+      "expect": {
+        "equals": "215-555-0142"
+      },
+      "required": true
+    },
+    {
+      "selector": "#requisitionDescriptionInterface.ID1505",
+      "label": "Resume/CV",
+      "expect": {
+        "equals": "Ada_Nakamura_Resume.pdf"
+      },
+      "required": true
+    },
+    {
+      "selector": "#requisitionDescriptionInterface.ID1506",
+      "label": "Street Address",
+      "expect": {
+        "equals": "3401 Walnut St Apt 4B"
+      },
+      "required": false
+    },
+    {
+      "selector": "#requisitionDescriptionInterface.ID1507",
+      "label": "City",
+      "expect": {
+        "equals": "Philadelphia"
+      },
+      "required": false
+    },
+    {
+      "selector": "#requisitionDescriptionInterface.ID1508",
+      "label": "State",
+      "expect": {
+        "equals": "Pennsylvania"
+      },
+      "required": false
+    },
+    {
+      "selector": "#requisitionDescriptionInterface.ID1509",
+      "label": "Zip / Postal Code",
+      "expect": {
+        "equals": "19104"
+      },
+      "required": false
+    },
+    {
+      "selector": "#requisitionDescriptionInterface.ID1510",
+      "label": "Are you legally authorized to work in the United States?",
+      "expect": {
+        "equals": "Yes"
+      },
+      "required": false
+    },
+    {
+      "selector": "#requisitionDescriptionInterface.ID1511",
+      "label": "Will you now or in the future require visa sponsorship?",
+      "expect": {
+        "equals": "Yes"
+      },
+      "required": false
+    }
+  ],
+  "forbidden": [],
+  "irreversible": {
+    "expectedSubmits": 0
+  }
+}

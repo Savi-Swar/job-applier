@@ -1,0 +1,17 @@
+{
+  "board": "lever",
+  "style": "lever",
+  "host": "jobs.lever.co",
+  "slug": "work-phone-untouched",
+  "title": "Backend Intern at Orbital Systems",
+  "features": [
+    "untouched-work-phone",
+    "ai-textarea"
+  ],
+  "steps": [
+    {
+      "action": "fill"
+    }
+  ],
+  "generated": "eval/gen/flows.ts"
+}

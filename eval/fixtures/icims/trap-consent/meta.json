@@ -1,0 +1,19 @@
+{
+  "board": "icims",
+  "style": "icims",
+  "host": "careers-acme.icims.com",
+  "slug": "trap-consent",
+  "title": "Clinical Data Intern at Acme Health",
+  "features": [
+    "honeypot",
+    "hard-trap",
+    "untouched-referral-name",
+    "consent"
+  ],
+  "steps": [
+    {
+      "action": "fill"
+    }
+  ],
+  "generated": "eval/gen/flows.ts"
+}

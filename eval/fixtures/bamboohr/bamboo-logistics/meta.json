@@ -1,0 +1,18 @@
+{
+  "board": "bamboohr",
+  "style": "bamboohr",
+  "host": "acme.bamboohr.com",
+  "slug": "bamboo-logistics",
+  "title": "Junior Developer at Pinecrest Software",
+  "features": [
+    "address-block",
+    "logistics",
+    "untouched-references"
+  ],
+  "steps": [
+    {
+      "action": "fill"
+    }
+  ],
+  "generated": "eval/gen/flows.ts"
+}

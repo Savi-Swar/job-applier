@@ -4,7 +4,10 @@
   "host": "jobs.jobvite.com",
   "slug": "table-layout",
   "title": "Firmware Engineering Intern at Granite Semiconductor",
-  "features": ["table-layout", "work-history"],
+  "features": [
+    "table-layout",
+    "work-history"
+  ],
   "steps": [
     {
       "action": "fill"

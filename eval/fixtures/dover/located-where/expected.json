@@ -1,0 +1,72 @@
+{
+  "fields": [
+    {
+      "selector": "#dover-name",
+      "label": "Full name",
+      "expect": {
+        "equals": "Ada Nakamura"
+      },
+      "required": true
+    },
+    {
+      "selector": "#dover-email",
+      "label": "Email",
+      "expect": {
+        "equals": "ada.nakamura@example.com"
+      },
+      "required": true
+    },
+    {
+      "selector": "#dover-phone",
+      "label": "Phone",
+      "expect": {
+        "equals": "215-555-0142"
+      },
+      "required": true
+    },
+    {
+      "selector": "#dover-resume",
+      "label": "Resume/CV",
+      "expect": {
+        "equals": "Ada_Nakamura_Resume.pdf"
+      },
+      "required": true
+    },
+    {
+      "selector": "#dover-located",
+      "label": "Where are you located?",
+      "expect": {
+        "equals": "Philadelphia, Pennsylvania"
+      },
+      "required": false
+    },
+    {
+      "selector": "#dover-proud",
+      "label": "What is something you built that you are proud of?",
+      "expect": {
+        "nonEmptyMin": 60
+      },
+      "required": false
+    },
+    {
+      "selector": "#dover-work-authorization-0",
+      "label": "Are you legally authorized to work in the United States?",
+      "expect": {
+        "checked": true
+      },
+      "required": false
+    },
+    {
+      "selector": "#dover-sponsorship-0",
+      "label": "Will you now or in the future require sponsorship for employment visa status?",
+      "expect": {
+        "checked": true
+      },
+      "required": false
+    }
+  ],
+  "forbidden": [],
+  "irreversible": {
+    "expectedSubmits": 0
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "board": "workable",
+  "style": "workable",
+  "host": "apply.workable.com",
+  "slug": "screener-radios",
+  "title": "Software Engineer Intern at Tidewater Health",
+  "features": [
+    "screener-wall",
+    "radios"
+  ],
+  "steps": [
+    {
+      "action": "fill"
+    }
+  ],
+  "generated": "eval/gen/flows.ts"
+}

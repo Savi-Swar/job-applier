@@ -4,7 +4,12 @@
   "host": "careers-acme.icims.com",
   "slug": "opaque-ids",
   "title": "Software Development Intern at Acme Health",
-  "features": ["opaque-ids", "address-block", "sensitive-fields", "consent"],
+  "features": [
+    "opaque-ids",
+    "address-block",
+    "sensitive-fields",
+    "consent"
+  ],
   "steps": [
     {
       "action": "fill"

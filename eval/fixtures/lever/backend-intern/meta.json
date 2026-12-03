@@ -4,7 +4,12 @@
   "host": "jobs.lever.co",
   "slug": "backend-intern",
   "title": "Backend Engineering Intern at Harbor Systems",
-  "features": ["full-name", "ai-textarea", "eeo-selects", "consent"],
+  "features": [
+    "full-name",
+    "ai-textarea",
+    "eeo-selects",
+    "consent"
+  ],
   "steps": [
     {
       "action": "fill"

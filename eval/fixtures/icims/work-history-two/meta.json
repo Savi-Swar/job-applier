@@ -1,0 +1,17 @@
+{
+  "board": "icims",
+  "style": "icims",
+  "host": "careers-acme.icims.com",
+  "slug": "work-history-two",
+  "title": "Software Engineer, Associate at Acme Health",
+  "features": [
+    "work-history",
+    "job-description-textarea"
+  ],
+  "steps": [
+    {
+      "action": "fill"
+    }
+  ],
+  "generated": "eval/gen/flows.ts"
+}

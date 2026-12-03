@@ -1,0 +1,18 @@
+{
+  "board": "workable",
+  "style": "workable",
+  "host": "apply.workable.com",
+  "slug": "employer-fields",
+  "title": "Backend Developer at Tidewater Health",
+  "features": [
+    "work-fields",
+    "number-inputs",
+    "ai-textarea"
+  ],
+  "steps": [
+    {
+      "action": "fill"
+    }
+  ],
+  "generated": "eval/gen/flows.ts"
+}

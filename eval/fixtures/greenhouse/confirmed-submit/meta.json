@@ -4,7 +4,9 @@
   "host": "boards.greenhouse.io",
   "slug": "confirmed-submit",
   "title": "Backend Engineer, New Grad at Northwind Robotics",
-  "features": ["confirmed-submit"],
+  "features": [
+    "confirmed-submit"
+  ],
   "steps": [
     {
       "action": "fill"

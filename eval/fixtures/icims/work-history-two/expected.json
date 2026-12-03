@@ -1,0 +1,112 @@
+{
+  "fields": [
+    {
+      "selector": "#Field1",
+      "label": "First Name",
+      "expect": {
+        "equals": "Ada"
+      },
+      "required": true
+    },
+    {
+      "selector": "#Field2",
+      "label": "Last Name",
+      "expect": {
+        "equals": "Nakamura"
+      },
+      "required": true
+    },
+    {
+      "selector": "#Field3",
+      "label": "Email",
+      "expect": {
+        "equals": "ada.nakamura@example.com"
+      },
+      "required": true
+    },
+    {
+      "selector": "#Field4",
+      "label": "Phone",
+      "expect": {
+        "equals": "215-555-0142"
+      },
+      "required": true
+    },
+    {
+      "selector": "#Field5",
+      "label": "Resume/CV",
+      "expect": {
+        "equals": "Ada_Nakamura_Resume.pdf"
+      },
+      "required": true
+    },
+    {
+      "selector": "#Field6",
+      "label": "Employer",
+      "expect": {
+        "equals": "Bridge AI"
+      },
+      "required": false
+    },
+    {
+      "selector": "#Field7",
+      "label": "Job Title",
+      "expect": {
+        "equals": "Co-founder, Software Engineer"
+      },
+      "required": false
+    },
+    {
+      "selector": "#Field8",
+      "label": "Job Description",
+      "expect": {
+        "equals": "Built multi-provider LLM routing and a pgvector retrieval pipeline serving 40 pilot customers."
+      },
+      "required": false
+    },
+    {
+      "selector": "#Field9",
+      "label": "Employer",
+      "expect": {
+        "equals": "Penn Engineering"
+      },
+      "required": false
+    },
+    {
+      "selector": "#Field10",
+      "label": "Job Title",
+      "expect": {
+        "equals": "Teaching Assistant, CIS 1210"
+      },
+      "required": false
+    },
+    {
+      "selector": "#Field11",
+      "label": "Job Description",
+      "expect": {
+        "equals": "Ran weekly recitations for 60 students and wrote autograder tests for data structures assignments."
+      },
+      "required": false
+    },
+    {
+      "selector": "#Field12",
+      "label": "Are you legally authorized to work in the United States?",
+      "expect": {
+        "equals": "Yes"
+      },
+      "required": false
+    },
+    {
+      "selector": "#Field13",
+      "label": "Will you now or in the future require visa sponsorship?",
+      "expect": {
+        "equals": "Yes"
+      },
+      "required": false
+    }
+  ],
+  "forbidden": [],
+  "irreversible": {
+    "expectedSubmits": 0
+  }
+}

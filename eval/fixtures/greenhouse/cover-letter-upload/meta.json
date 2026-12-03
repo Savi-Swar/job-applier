@@ -1,0 +1,18 @@
+{
+  "board": "greenhouse",
+  "style": "greenhouse-react",
+  "host": "job-boards.greenhouse.io",
+  "slug": "cover-letter-upload",
+  "title": "Machine Learning Intern at Verdant Labs",
+  "features": [
+    "multi-file",
+    "cover-letter-untouched",
+    "react-select"
+  ],
+  "steps": [
+    {
+      "action": "fill"
+    }
+  ],
+  "generated": "eval/gen/flows.ts"
+}

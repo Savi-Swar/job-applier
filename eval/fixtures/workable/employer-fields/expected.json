@@ -1,0 +1,80 @@
+{
+  "fields": [
+    {
+      "selector": "#firstname",
+      "label": "First Name",
+      "expect": {
+        "equals": "Ada"
+      },
+      "required": true
+    },
+    {
+      "selector": "#lastname",
+      "label": "Last Name",
+      "expect": {
+        "equals": "Nakamura"
+      },
+      "required": true
+    },
+    {
+      "selector": "#email",
+      "label": "Email",
+      "expect": {
+        "equals": "ada.nakamura@example.com"
+      },
+      "required": true
+    },
+    {
+      "selector": "#phone",
+      "label": "Phone",
+      "expect": {
+        "equals": "215-555-0142"
+      },
+      "required": true
+    },
+    {
+      "selector": "#resume",
+      "label": "Resume/CV",
+      "expect": {
+        "equals": "Ada_Nakamura_Resume.pdf"
+      },
+      "required": true
+    },
+    {
+      "selector": "#employer",
+      "label": "Employer",
+      "expect": {
+        "equals": "Bridge AI"
+      },
+      "required": false
+    },
+    {
+      "selector": "#jobtitle",
+      "label": "Job Title",
+      "expect": {
+        "equals": "Co-founder, Software Engineer"
+      },
+      "required": false
+    },
+    {
+      "selector": "#years",
+      "label": "Years of experience",
+      "expect": {
+        "equals": "2"
+      },
+      "required": false
+    },
+    {
+      "selector": "#summary",
+      "label": "Summary",
+      "expect": {
+        "nonEmptyMin": 60
+      },
+      "required": false
+    }
+  ],
+  "forbidden": [],
+  "irreversible": {
+    "expectedSubmits": 0
+  }
+}

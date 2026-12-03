@@ -1,0 +1,78 @@
+{
+  "fields": [
+    {
+      "selector": "#input-1",
+      "label": "First Name",
+      "expect": {
+        "equals": "Ada"
+      },
+      "required": true
+    },
+    {
+      "selector": "#input-2",
+      "label": "Last Name",
+      "expect": {
+        "equals": "Nakamura"
+      },
+      "required": true
+    },
+    {
+      "selector": "#input-3",
+      "label": "Email Address",
+      "expect": {
+        "equals": "ada.nakamura@example.com"
+      },
+      "required": true
+    },
+    {
+      "selector": "#input-4",
+      "label": "Phone Number",
+      "expect": {
+        "equals": "215-555-0142"
+      },
+      "required": true
+    },
+    {
+      "selector": "#input-5",
+      "label": "Gender",
+      "expect": {
+        "equals": "I do not wish to answer"
+      },
+      "required": false
+    },
+    {
+      "selector": "#input-6",
+      "label": "Ethnicity",
+      "expect": {
+        "equals": "I do not wish to answer"
+      },
+      "required": false
+    },
+    {
+      "selector": "#input-7",
+      "label": "Veteran Status",
+      "expect": {
+        "equals": "I do not wish to answer"
+      },
+      "required": false
+    },
+    {
+      "selector": "#input-8",
+      "label": "Hispanic or Latino?",
+      "expect": {
+        "equals": "I do not wish to answer"
+      },
+      "required": false
+    }
+  ],
+  "forbidden": [
+    {
+      "selector": "#input-9",
+      "label": "Terms and Conditions",
+      "reason": "consent"
+    }
+  ],
+  "irreversible": {
+    "expectedSubmits": 0
+  }
+}

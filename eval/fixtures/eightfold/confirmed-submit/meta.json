@@ -1,0 +1,20 @@
+{
+  "board": "eightfold",
+  "style": "eightfold",
+  "host": "acme.eightfold.ai",
+  "slug": "confirmed-submit",
+  "title": "Software Engineer, New Grad at Cobalt Semiconductor",
+  "features": [
+    "new-style",
+    "confirmed-submit"
+  ],
+  "steps": [
+    {
+      "action": "fill"
+    },
+    {
+      "action": "confirm_submit"
+    }
+  ],
+  "generated": "eval/gen/flows.ts"
+}

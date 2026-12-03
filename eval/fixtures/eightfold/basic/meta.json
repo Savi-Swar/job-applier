@@ -1,0 +1,17 @@
+{
+  "board": "eightfold",
+  "style": "eightfold",
+  "host": "acme.eightfold.ai",
+  "slug": "basic",
+  "title": "Software Engineering Intern at Cobalt Semiconductor",
+  "features": [
+    "new-style",
+    "basic"
+  ],
+  "steps": [
+    {
+      "action": "fill"
+    }
+  ],
+  "generated": "eval/gen/flows.ts"
+}

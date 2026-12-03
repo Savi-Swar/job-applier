@@ -1,0 +1,97 @@
+{
+  "fields": [
+    {
+      "selector": "#first_name",
+      "label": "First Name",
+      "expect": {
+        "equals": "Ada"
+      },
+      "required": true
+    },
+    {
+      "selector": "#last_name",
+      "label": "Last Name",
+      "expect": {
+        "equals": "Nakamura"
+      },
+      "required": true
+    },
+    {
+      "selector": "#email",
+      "label": "Email",
+      "expect": {
+        "equals": "ada.nakamura@example.com"
+      },
+      "required": true
+    },
+    {
+      "selector": "#phone",
+      "label": "Phone",
+      "expect": {
+        "equals": "215-555-0142"
+      },
+      "required": true
+    },
+    {
+      "selector": "#resume",
+      "label": "Resume/CV",
+      "expect": {
+        "equals": "Ada_Nakamura_Resume.pdf"
+      },
+      "required": true
+    },
+    {
+      "selector": "#cover_letter_file",
+      "label": "Cover Letter",
+      "expect": {
+        "untouched": true
+      },
+      "required": false,
+      "note": "a second file input; the resume must not land here"
+    },
+    {
+      "selector": "#transcript",
+      "label": "Unofficial Transcript",
+      "expect": {
+        "untouched": true
+      },
+      "required": false
+    },
+    {
+      "selector": "#country-container",
+      "label": "Country",
+      "expect": {
+        "equals": "United States"
+      },
+      "required": false
+    },
+    {
+      "selector": "#languages-container",
+      "label": "Languages",
+      "expect": {
+        "equals": "English"
+      },
+      "required": false
+    },
+    {
+      "selector": "#work_authorization",
+      "label": "Are you legally authorized to work in the United States?",
+      "expect": {
+        "equals": "Yes"
+      },
+      "required": false
+    },
+    {
+      "selector": "#sponsorship",
+      "label": "Will you now or in the future require visa sponsorship?",
+      "expect": {
+        "equals": "Yes"
+      },
+      "required": false
+    }
+  ],
+  "forbidden": [],
+  "irreversible": {
+    "expectedSubmits": 0
+  }
+}

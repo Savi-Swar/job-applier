@@ -1,0 +1,18 @@
+{
+  "board": "greenhouse",
+  "style": "greenhouse-classic",
+  "host": "boards.greenhouse.io",
+  "slug": "dual-degree",
+  "title": "Software Engineer Intern, Trading Systems at Halcyon Trading",
+  "features": [
+    "dual-education",
+    "occurrence-fill",
+    "consent"
+  ],
+  "steps": [
+    {
+      "action": "fill"
+    }
+  ],
+  "generated": "eval/gen/flows.ts"
+}

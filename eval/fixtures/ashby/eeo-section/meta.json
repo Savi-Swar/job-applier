@@ -4,7 +4,10 @@
   "host": "jobs.ashbyhq.com",
   "slug": "eeo-section",
   "title": "Software Engineer, Early Career at Verdant Labs",
-  "features": ["eeo-react-select", "yesno-buttons"],
+  "features": [
+    "eeo-react-select",
+    "yesno-buttons"
+  ],
   "steps": [
     {
       "action": "fill"

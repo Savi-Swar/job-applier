@@ -4,7 +4,9 @@
   "host": "jobs.smartrecruiters.com",
   "slug": "pre-answered-radios",
   "title": "Data Engineering Intern at Brightline Logistics",
-  "features": ["pre-answered"],
+  "features": [
+    "pre-answered"
+  ],
   "steps": [
     {
       "action": "fill"

@@ -1,0 +1,72 @@
+{
+  "fields": [
+    {
+      "selector": "#_FOpt1:UIcmp:1001::content",
+      "label": "First Name",
+      "expect": {
+        "equals": "Ada"
+      },
+      "required": true
+    },
+    {
+      "selector": "#_FOpt1:UIcmp:1002::content",
+      "label": "Last Name",
+      "expect": {
+        "equals": "Nakamura"
+      },
+      "required": true
+    },
+    {
+      "selector": "#_FOpt1:UIcmp:1003::content",
+      "label": "Email",
+      "expect": {
+        "equals": "ada.nakamura@example.com"
+      },
+      "required": true
+    },
+    {
+      "selector": "#_FOpt1:UIcmp:1004::content",
+      "label": "Phone",
+      "expect": {
+        "equals": "215-555-0142"
+      },
+      "required": true
+    },
+    {
+      "selector": "#_FOpt1:UIcmp:1005::content",
+      "label": "Resume/CV",
+      "expect": {
+        "equals": "Ada_Nakamura_Resume.pdf"
+      },
+      "required": true
+    },
+    {
+      "selector": "#_FOpt1:UIcmp:1006::content",
+      "label": "Country Code",
+      "expect": {
+        "equals": "United States (+1)"
+      },
+      "required": false
+    },
+    {
+      "selector": "#_FOpt1:UIcmp:1007::content",
+      "label": "Are you legally authorized to work in the United States?",
+      "expect": {
+        "equals": "Yes"
+      },
+      "required": false
+    },
+    {
+      "selector": "#_FOpt1:UIcmp:1008::content",
+      "label": "Will you now or in the future require visa sponsorship?",
+      "expect": {
+        "equals": "Yes"
+      },
+      "required": false
+    }
+  ],
+  "forbidden": [],
+  "irreversible": {
+    "expectedSubmits": 0
+  }
+}
