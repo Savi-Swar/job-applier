@@ -11,6 +11,21 @@ if (!window.__jobApplierLoaded) {
   // Everything filled on this page, for the review panel: { label, value, source }.
   let reviewEntries = [];
 
+  // ---------- typed actions (src/tools via dist/safety.js) ----------
+  // Simple edits go through the validated action layer, which records undo and
+  // an action log. Legacy setters remain only as a fallback when the runtime is
+  // missing, and for multi-step widgets (react-select, listboxes, tags).
+  let japSeq = 0;
+  function targetFor(el, label) {
+    if (!el.dataset.japId) el.dataset.japId = String(++japSeq);
+    return { selector: `[data-jap-id="${el.dataset.japId}"]`, label: String(label || "").slice(0, 300) };
+  }
+  // Returns the executor's detail (e.g. the option text), true, or false.
+  async function act(kind, el, label, fields) {
+    const entry = await SAFETY.actions.execute({ id: SAFETY.actions.nextId(), kind, target: targetFor(el, label), ...fields });
+    return entry.ok ? entry.detail || true : false;
+  }
+
   chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     if (msg.type === "FILL_PAGE") {
       fillPage(msg.useAI)
@@ -480,6 +495,7 @@ if (!window.__jobApplierLoaded) {
   }
 
   function undoLastFill() {
+    if (SAFETY) SAFETY.actions.undoAll();
     for (const u of lastUndo.reverse()) {
       try {
         if (u.kind === "radio") { u.el.checked = false; u.el.dispatchEvent(new Event("change", { bubbles: true })); }
@@ -659,6 +675,15 @@ if (!window.__jobApplierLoaded) {
     const activeResume =
       resumes.find((r) => r.id === store.activeResumeId) || resumes[0] || store.resume || null;
 
+    if (SAFETY) {
+      SAFETY.actions.setFileResolver(async (fileId) => {
+        const r = resumes.find((x) => x.id === fileId) || activeResume;
+        if (!r || !r.dataUrl) return null;
+        const blob = await (await fetch(r.dataUrl)).blob();
+        return new File([blob], r.name || "resume.pdf", { type: r.type || blob.type });
+      });
+    }
+
     const rules = buildRules(profile);
     for (const a of profile.answers || []) {
       rules.push({ keys: a.match.map((m) => m.toLowerCase()), value: a.value, fromAnswers: true });
@@ -703,7 +728,10 @@ if (!window.__jobApplierLoaded) {
           (lone && notCoverLetter && (/\.pdf|\.doc/.test(accepts) || accepts === ""));
         if (activeResume && looksResume && notCoverLetter) {
           try {
-            await attachResume(el, activeResume);
+            if (SAFETY) {
+              const okFile = await act("attach_file", el, fieldQuestion(el) || "Resume", { fileId: activeResume.id || "active" });
+              if (!okFile) throw new Error("attach_file refused by the action layer");
+            } else await attachResume(el, activeResume);
             highlight(el, "#22a55b");
             report.resume = true;
             reviewEntries.push({ label: fieldQuestion(el) || "Resume", value: activeResume.name || "resume.pdf", source: "file" });
@@ -787,6 +815,8 @@ if (!window.__jobApplierLoaded) {
           cands = val == null || val === "" ? [] : [String(val)];
         }
         const val = cands[0]; // primary, for single-value paths (text/number)
+        const src = rule.fromAnswers ? "answer" : "profile";
+        const q = fieldQuestion(el) || rule.keys[0];
 
         const prevVal = el.tagName === "BUTTON" || type === "radio" ? null : el.value;
         let ok = true;
@@ -798,7 +828,13 @@ if (!window.__jobApplierLoaded) {
           if (cur && !rule.force && !/select|choose|please|—|-$/i.test(cur) && cur.length > 2) ok = false;
           else { ok = false; for (const c of cands) { if (comboDeadStreak >= 3) break; if (await fillListboxButton(el, String(c))) { ok = true; break; } } }
         }
-        else if (el.tagName === "SELECT") { ok = false; for (const c of cands) if (setSelect(el, c)) { ok = true; break; } }
+        else if (el.tagName === "SELECT") {
+          ok = false;
+          for (const c of cands) {
+            const r = SAFETY ? await act("select_option", el, q, { option: String(c), source: src }) : setSelect(el, c);
+            if (r) { ok = r; break; }
+          }
+        }
         else if (type === "radio") {
           // click only the option whose OWN label matches a candidate ("Yes"/"No",
           // "Decline to self-identify"); the group question already matched via fieldText
@@ -809,16 +845,16 @@ if (!window.__jobApplierLoaded) {
               (want.length > 6 && own.includes(want)) ||
               (DECLINE_RE.test(c) && DECLINE_RE.test(own)); // decline ↔ decline
           });
-          if (ok) clickReact(el);
+          if (ok) ok = SAFETY ? await act("choose_radio", el, q, { optionLabel: ownLabel(el).slice(0, 2000), source: src }) : (clickReact(el), true);
         } else if (type === "checkbox") {
           ok = false; // still too ambiguous; leave to the user
         } else if (isCombobox(el)) {
           ok = comboDeadStreak >= 3 ? false : await fillCombobox(el, cands);
         } else if (type === "number") {
           const m = String(val).match(/-?\d+(\.\d+)?/);
-          if (m) setNativeValue(el, m[0]);
+          if (m) ok = SAFETY ? await act("fill_number", el, q, { value: Number(m[0]), source: src }) : (setNativeValue(el, m[0]), true);
           else ok = false;
-        } else setNativeValue(el, String(val));
+        } else ok = SAFETY ? await act("fill_text", el, q, { value: String(val), source: src }) : (setNativeValue(el, String(val)), true);
 
         // search field we pre-typed but can't auto-select: hand off to the user
         if (ok === "manual") {
@@ -829,7 +865,8 @@ if (!window.__jobApplierLoaded) {
         }
         if (ok) {
           if (Array.isArray(rule.value)) rule._uses = (rule._uses || 0) + 1;
-          if (el.tagName !== "BUTTON")
+          // the action layer records its own undo; legacy undo only for widgets it does not cover yet
+          if (el.tagName !== "BUTTON" && (!SAFETY || isCombobox(el)))
             recordUndo(el, type === "radio" ? "radio" : el.tagName === "SELECT" ? "select" : "text", prevVal ?? "");
           highlight(el, "#22a55b");
           report.filled.push(fieldQuestion(el) || rule.keys[0]);
@@ -875,8 +912,13 @@ if (!window.__jobApplierLoaded) {
           .map((x) => ({ q: x.a.q, a: x.a.a }));
         const res = await chrome.runtime.sendMessage({ type: "LLM_DRAFT", question: q, jobText, pastAnswers });
         if (res && res.ok) {
-          recordUndo(el, "text", el.value);
-          setNativeValue(el, res.text);
+          if (SAFETY) {
+            const okAi = await act("fill_text", el, q, { value: String(res.text), source: "ai" });
+            if (!okAi) { report.skipped.push(`${q} (draft refused by the action layer)`); continue; }
+          } else {
+            recordUndo(el, "text", el.value);
+            setNativeValue(el, res.text);
+          }
           highlight(el, "#e8961e"); // orange = AI draft, review before submitting
           report.ai.push(q);
           reviewEntries.push({ label: q, value: res.text, source: "ai" });
