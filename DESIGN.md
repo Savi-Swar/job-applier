@@ -341,7 +341,20 @@ application cost $0.0031". In the harness, the mock backend reports estimated to
 the exact prompt the engine would send, so cost is a real function of prompt size even when
 no provider is called. The README states which mode produced each number.
 
-### 5.5 What the harness does not do
+### 5.5 Public leaderboard
+
+`docs/benchmark.html` (GitHub Pages) reads the committed `eval/results/latest.json`,
+`matrix-latest.json` and `eval/results/submissions/index.json` straight from the repository
+and renders the headline numbers, the per-board table and a leaderboard. Entries are one
+object per agent and version with counts, a GitHub login, an https link and the harness
+commit; `src/bench/submission.ts` validates them (no free text, no impossible counts, no
+duplicates) and `submission.test.ts` runs that validator over the committed index, so a
+malformed PR fails CI. `pnpm bench:submit` builds an entry from the two results files.
+Ranking: zero unconfirmed irreversible actions first, then success rate on the larger set,
+then field accuracy, then cost. Reviewers re-run a submitted agent before merging; the page
+says that every entry so far is ours.
+
+### 5.6 What the harness does not do
 
 It never loads a real employer page, never submits to a real endpoint, never calls a paid
 provider unless `--llm gemini` is passed with a key in `.env`. It is a benchmark of the

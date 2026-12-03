@@ -16,7 +16,8 @@ pnpm eval:gen                   # regenerate eval/fixtures from eval/gen/flows.t
 pnpm eval:matrix                # generate + run the 1,024-flow matrix (eval/fixtures-matrix, gitignored) -> eval/results/matrix-latest.json
 pnpm eval:record -- <url> --board lever --slug acme   # record a page's STRUCTURE into eval/recorded/
 pnpm eval:record -- --self-test # recorder must recover 95% of the curated fixtures' labels
-pnpm store:screens / store:pack # store assets
+pnpm store:screens / store:pack # store assets; store:pack:all adds the Firefox zip, store:lint:firefox runs addons-linter on it
+pnpm bench:submit -- --agent <name> --by <login> --link <https://…>   # leaderboard entry -> eval/results/submissions/index.json
 pnpm format                     # prettier (legacy extension/*.js|html are excluded on purpose)
 ```
 
@@ -42,6 +43,11 @@ the review panel, one `SubmitGuard` on the document, and `actions` (the typed to
   harness validates every emitted event; `pnpm eval` fails on an invalid one.
 - Matrix numbers (`eval/results/matrix-latest.json`) are reported next to curated numbers,
   never instead of them.
+- Leaderboard entries (`eval/results/submissions/index.json`) are counts plus a login, a link
+  and a commit; the validator rejects anything else. Re-run an outside agent before merging.
+- `background.js` runs as a service worker in Chrome and as an event page in the Firefox
+  build; anything it imports goes in the `importScripts(...)` call, which `scripts/pack.ts`
+  reads to build the Firefox `background.scripts` list.
 - Fixtures never contain real employer content. Expected values come from `eval/profile.ts`.
 - Secrets: `.env` is gitignored; a Gemini key once lived in commit f30fd7c and must stay revoked.
 

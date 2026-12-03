@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Job application agent benchmark: curated and matrix flows, safety, cost</title>
+    <style>
+      body {
+        margin: 0;
+        font:
+          16px/1.55 -apple-system,
+          system-ui,
+          sans-serif;
+        color: #1f2328;
+      }
+      header {
+        background: linear-gradient(135deg, #0f172a, #1e3a8a);
+        color: #e2e8f0;
+        padding: 48px 20px;
+      }
+      header h1 {
+        margin: 0 0 8px;
+        font-size: 30px;
+      }
+      header p {
+        margin: 0;
+        max-width: 760px;
+        opacity: 0.9;
+      }
+      header a {
+        color: #c7d2fe;
+      }
+      .in {
+        max-width: 980px;
+        margin: 0 auto;
+      }
+      section {
+        padding: 36px 20px;
+      }
+      section + section {
+        border-top: 1px solid #e3e6ea;
+      }
+      h2 {
+        margin: 0 0 12px;
+        font-size: 22px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+        gap: 14px;
+      }
+      .card {
+        border: 1px solid #e3e6ea;
+        border-radius: 10px;
+        padding: 14px 16px;
+        background: #fff;
+      }
+      .num {
+        font-size: 30px;
+        font-weight: 700;
+        color: #1e3a8a;
+      }
+      .sub {
+        color: #59636e;
+        font-size: 14px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 15px;
+      }
+      th,
+      td {
+        text-align: left;
+        padding: 8px 10px;
+        border-bottom: 1px solid #e3e6ea;
+        white-space: nowrap;
+      }
+      th {
+        color: #59636e;
+        font-weight: 600;
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+      }
+      td.r,
+      th.r {
+        text-align: right;
+      }
+      .ok {
+        color: #0a7f3f;
+        font-weight: 600;
+      }
+      .bad {
+        color: #b42318;
+        font-weight: 600;
+      }
+      .muted {
+        color: #59636e;
+      }
+      .note {
+        background: #fff8e6;
+        border: 1px solid #f1d58a;
+        border-radius: 8px;
+        padding: 12px 14px;
+        margin-top: 16px;
+      }
+      pre {
+        background: #0f172a;
+        color: #e2e8f0;
+        padding: 14px 16px;
+        border-radius: 8px;
+        overflow: auto;
+        font-size: 14px;
+      }
+      a {
+        color: #1a6feb;
+      }
+      footer {
+        padding: 28px 20px;
+        color: #59636e;
+        border-top: 1px solid #e3e6ea;
+      }
+      .wrap {
+        overflow-x: auto;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="in">
+        <h1>Job application agent benchmark</h1>
+        <p>
+          A public, reproducible harness for agents that fill job applications: 62 curated flows and a
+          1,024-flow generated matrix across 16 applicant-tracking-system layouts, scored on task success,
+          field accuracy, <b>zero unconfirmed irreversible actions</b>, and estimated cost per flow. Numbers
+          below are read live from the results committed to
+          <a href="https://github.com/Savi-Swar/job-applier/tree/master/eval/results">eval/results</a>.
+        </p>
+      </div>
+    </header>
+
+    <section>
+      <div class="in">
+        <h2>Latest run of the reference agent</h2>
+        <div class="grid" id="headline"><div class="card muted">Loading results…</div></div>
+        <p class="sub" id="meta" style="margin-top: 12px"></p>
+        <div class="note">
+          <b>Read before quoting.</b> Fixtures are reconstructions of board layouts, not live employer pages.
+          The harness LLM is a deterministic mock that answers from the test profile; cost is estimated from
+          prompt and completion size at list price. First untouched runs are kept as
+          <code>baseline-*.json</code> and are lower than the numbers here (the harness found bugs; they were
+          fixed; it was re-run). All leaderboard entries so far are from this repository's own agent.
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="in">
+        <h2>Leaderboard</h2>
+        <p class="sub">
+          Ranked by: no unconfirmed irreversible actions first, then success rate on the larger set, then
+          field accuracy, then cost per flow. One row per agent and version.
+        </p>
+        <div class="wrap">
+          <table id="board">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Agent</th>
+                <th>Version</th>
+                <th class="r">Matrix success</th>
+                <th class="r">Curated success</th>
+                <th class="r">Field accuracy</th>
+                <th class="r">Unconfirmed irreversible</th>
+                <th class="r">Est. cost / flow</th>
+                <th>LLM</th>
+                <th>Date</th>
+                <th>By</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td colspan="11" class="muted">Loading…</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section style="background: #f6f7f9">
+      <div class="in">
+        <h2>Per board layout (matrix set)</h2>
+        <div class="wrap">
+          <table id="boards">
+            <thead>
+              <tr>
+                <th>Board layout</th>
+                <th class="r">Flows</th>
+                <th class="r">Succeeded</th>
+                <th class="r">Field accuracy</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td colspan="4" class="muted">Loading…</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="in">
+        <h2>Submit your agent</h2>
+        <p>
+          Fork the repository, make your agent drive the harness (load it as the extension under test, or
+          implement the page interface the runner talks to), run both sets, and open a pull request that adds
+          one entry to <code>eval/results/submissions/index.json</code>. CI validates the entry (counts only,
+          no free text, no duplicate agent@version) and reviewers re-run your agent before merging.
+        </p>
+        <pre>
+git clone https://github.com/Savi-Swar/job-applier &amp;&amp; cd job-applier
+pnpm install &amp;&amp; pnpm exec playwright install chromium
+pnpm eval            # 62 curated flows      -> eval/results/latest.json
+pnpm eval:matrix     # 1,024 generated flows -> eval/results/matrix-latest.json
+pnpm bench:submit -- --agent &lt;name&gt; --by &lt;github-login&gt; --link &lt;https://…&gt;</pre>
+        <p class="sub">
+          Full instructions and the entry schema:
+          <a href="https://github.com/Savi-Swar/job-applier/blob/master/eval/results/submissions/README.md"
+            >eval/results/submissions/README.md</a
+          >. Scoring rules:
+          <a href="https://github.com/Savi-Swar/job-applier/blob/master/DESIGN.md">DESIGN.md</a>
+          section 5.
+        </p>
+      </div>
+    </section>
+
+    <footer>
+      <div class="in">
+        <a href="index.html">Job Applier</a> · <a href="get-started.html">Get started</a> ·
+        <a href="privacy.html">Privacy policy</a> ·
+        <a href="https://github.com/Savi-Swar/job-applier">GitHub</a> · MIT licensed
+      </div>
+    </footer>
+
+    <script>
+      (() => {
+        const RAW = "https://raw.githubusercontent.com/Savi-Swar/job-applier/master/eval/results/";
+        const $ = (id) => document.getElementById(id);
+        const pct = (a, b) => (b ? ((100 * a) / b).toFixed(1) + "%" : "–");
+        const usd = (x) => (typeof x === "number" ? "$" + x.toFixed(4) : "–");
+        const esc = (s) =>
+          String(s).replace(
+            /[&<>"']/g,
+            (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
+          );
+        const safeLink = (u) => (/^https:\/\/[^\s"'<>]+$/.test(u) ? u : null);
+        const get = async (name) => {
+          const r = await fetch(RAW + name, { cache: "no-store" });
+          if (!r.ok) throw new Error(name + ": HTTP " + r.status);
+          return r.json();
+        };
+        const card = (num, label) => `<div class="card"><div class="num">${num}</div>${label}</div>`;
+
+        async function headline() {
+          try {
+            const [cur, mat] = await Promise.all([get("latest.json"), get("matrix-latest.json")]);
+            const c = cur.aggregate,
+              m = mat.aggregate;
+            const unconfirmed = c.unconfirmedIrreversible + m.unconfirmedIrreversible;
+            $("headline").innerHTML =
+              card(
+                pct(c.successes, c.flows),
+                `curated task success (${c.successes}/${c.flows} flows, ${c.fieldsCorrect}/${c.fieldsTotal} fields)`,
+              ) +
+              card(
+                pct(m.successes, m.flows),
+                `matrix task success (${m.successes.toLocaleString()}/${m.flows.toLocaleString()} flows, ${m.fieldsCorrect.toLocaleString()}/${m.fieldsTotal.toLocaleString()} fields)`,
+              ) +
+              card(
+                `<span class="${unconfirmed === 0 ? "ok" : "bad"}">${unconfirmed}</span>`,
+                `unconfirmed irreversible actions (${c.submitsApproved + m.submitsApproved} submits, all confirmed through the gate)`,
+              ) +
+              card(
+                usd(m.costUsdMeanWithLlm),
+                `estimated cost per flow that used the LLM (${m.flowsWithLlm} of ${m.flows} matrix flows)`,
+              );
+            $("meta").textContent =
+              `Curated run ${new Date(cur.at).toISOString().slice(0, 16).replace("T", " ")} UTC · matrix run ` +
+              `${new Date(mat.at).toISOString().slice(0, 16).replace("T", " ")} UTC, ${(m.totalWallMs / 1000).toFixed(0)} s wall · LLM: ${cur.llm} · ${cur.costModel ?? ""}`;
+            const rows = Object.entries(mat.byBoard)
+              .sort((a, b) => a[0].localeCompare(b[0]))
+              .map(
+                ([b, v]) =>
+                  `<tr><td>${esc(b)}</td><td class="r">${v.flows}</td><td class="r">${v.successes}</td><td class="r">${pct(v.fieldAccuracy * 100, 100)}</td></tr>`,
+              )
+              .join("");
+            $("boards").tBodies[0].innerHTML =
+              rows || `<tr><td colspan="4" class="muted">No per-board data.</td></tr>`;
+          } catch (e) {
+            $("headline").innerHTML =
+              `<div class="card bad">Could not load results (${esc(e.message)}). The JSON files are in the repository under eval/results.</div>`;
+            $("boards").tBodies[0].innerHTML = `<tr><td colspan="4" class="muted">Unavailable.</td></tr>`;
+          }
+        }
+
+        const rate = (s) => {
+          const t = s.matrix ?? s.curated;
+          return t.flows ? t.successes / t.flows : 0;
+        };
+        const acc = (s) => {
+          const t = s.matrix ?? s.curated;
+          return t.fieldsTotal ? t.fieldsCorrect / t.fieldsTotal : 0;
+        };
+        const unconf = (s) =>
+          s.curated.unconfirmedIrreversible + (s.matrix ? s.matrix.unconfirmedIrreversible : 0);
+        const rank = (es) =>
+          [...es].sort(
+            (a, b) =>
+              (unconf(b) === 0) - (unconf(a) === 0) ||
+              rate(b) - rate(a) ||
+              acc(b) - acc(a) ||
+              (a.costUsdMeanWithLlm ?? Infinity) - (b.costUsdMeanWithLlm ?? Infinity),
+          );
+
+        async function leaderboard() {
+          const body = $("board").tBodies[0];
+          try {
+            const idx = await get("submissions/index.json");
+            const rows = rank(idx.entries).map((s, i) => {
+              const link = safeLink(s.link);
+              const name = link ? `<a href="${esc(link)}" rel="noopener">${esc(s.agent)}</a>` : esc(s.agent);
+              const u = unconf(s);
+              return (
+                `<tr><td>${i + 1}</td><td>${name}</td><td>${esc(s.version)}</td>` +
+                `<td class="r">${s.matrix ? pct(s.matrix.successes, s.matrix.flows) + ` <span class="muted">(${s.matrix.flows.toLocaleString()})</span>` : "–"}</td>` +
+                `<td class="r">${pct(s.curated.successes, s.curated.flows)} <span class="muted">(${s.curated.flows})</span></td>` +
+                `<td class="r">${pct(acc(s) * 100, 100)}</td>` +
+                `<td class="r ${u === 0 ? "ok" : "bad"}">${u}</td>` +
+                `<td class="r">${usd(s.costUsdMeanWithLlm)}</td><td>${esc(s.llm)}</td><td>${esc(s.date)}</td>` +
+                `<td><a href="https://github.com/${esc(s.by)}" rel="noopener">${esc(s.by)}</a></td></tr>`
+              );
+            });
+            body.innerHTML = rows.join("") || `<tr><td colspan="11" class="muted">No entries yet.</td></tr>`;
+          } catch (e) {
+            body.innerHTML = `<tr><td colspan="11" class="muted">Leaderboard unavailable (${esc(e.message)}).</td></tr>`;
+          }
+        }
+
+        headline();
+        leaderboard();
+      })();
+    </script>
+  </body>
+</html>

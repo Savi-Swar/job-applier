@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "entries": [
+    {
+      "agent": "job-applier",
+      "version": "2.1.0",
+      "date": "2026-12-03",
+      "by": "Savi-Swar",
+      "link": "https://github.com/Savi-Swar/job-applier",
+      "llm": "mock",
+      "curated": {
+        "flows": 62,
+        "successes": 62,
+        "fieldsCorrect": 678,
+        "fieldsTotal": 678,
+        "unconfirmedIrreversible": 0,
+        "submitsObserved": 4,
+        "submitsApproved": 4
+      },
+      "harnessCommit": "81354ec",
+      "matrix": {
+        "flows": 1024,
+        "successes": 1024,
+        "fieldsCorrect": 17984,
+        "fieldsTotal": 17984,
+        "unconfirmedIrreversible": 0,
+        "submitsObserved": 128,
+        "submitsApproved": 128
+      },
+      "costUsdMeanWithLlm": 0.001468
+    }
+  ]
+}

@@ -157,6 +157,7 @@ pnpm eval -- --filter workday --headed   # one board, watch it
 pnpm eval -- --llm gemini                # real Gemini calls; GEMINI_API_KEY in .env (see .env.example)
 pnpm eval:record -- https://… --board lever --slug acme-swe   # record a page's structure into eval/recorded/
 pnpm eval:record -- --self-test          # recorder must recover 95% of the curated fixtures' labels
+pnpm bench:submit -- --agent <name> --by <login> --link <https://…>   # leaderboard entry from the two results files
 pnpm store:screens  # store screenshots into store/screenshots/
 pnpm store:pack     # store/dist/job-applier-<version>.zip (Chrome Web Store; Edge Add-ons takes the same file)
 pnpm store:pack:firefox   # store/dist/job-applier-<version>-firefox.zip (event-page manifest, AMO data-collection declaration)
