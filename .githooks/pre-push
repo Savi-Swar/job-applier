@@ -1,0 +1,9 @@
+#!/bin/sh
+# Runs the same set as the CI "check" job before anything leaves this machine:
+# typecheck, lint, format:check, unit tests, build. A red push emails the owner,
+# so the push is refused unless all of it passes. Skip once with --no-verify.
+set -e
+echo "pre-push: running pnpm check (typecheck, lint, format:check, test) and build"
+pnpm check
+pnpm build >/dev/null
+echo "pre-push: all green"

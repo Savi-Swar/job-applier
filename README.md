@@ -150,7 +150,7 @@ wrapping every irreversible executor, and the DOM guard blocking synthetic click
 
 ```bash
 pnpm install
-pnpm check          # typecheck, lint, format check, unit tests
+pnpm check          # typecheck, lint, format check, unit tests (the pre-push hook runs this; pnpm install sets core.hooksPath=.githooks)
 pnpm eval           # builds extension/dist, runs the 62 curated flows, writes eval/results/latest.json
 pnpm eval:matrix    # generates and runs the 1,024-flow matrix, writes eval/results/matrix-latest.json
 pnpm eval -- --filter workday --headed   # one board, watch it

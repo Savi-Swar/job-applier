@@ -1,0 +1,10 @@
+#!/bin/sh
+# Formats the staged files in place and re-stages them, so `pnpm format:check`
+# cannot fail in CI for a commit made here. Installed by `pnpm install`
+# (package.json "prepare" sets core.hooksPath). Skip once with --no-verify.
+# Note: a file that is only partly staged gets its unstaged hunks staged too.
+set -e
+files=$(git diff --cached --name-only --diff-filter=ACMR)
+[ -z "$files" ] && exit 0
+printf '%s\n' "$files" | xargs pnpm exec prettier --ignore-unknown --log-level warn --write
+printf '%s\n' "$files" | xargs git add --
