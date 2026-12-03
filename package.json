@@ -24,6 +24,9 @@
     "eval:record": "tsx eval/record.ts",
     "store:screens": "pnpm build && tsx scripts/screenshots.ts",
     "store:pack": "pnpm build && tsx scripts/pack.ts",
+    "store:pack:firefox": "pnpm build && tsx scripts/pack.ts --firefox",
+    "store:pack:all": "pnpm build && tsx scripts/pack.ts --all",
+    "store:lint:firefox": "pnpm dlx web-ext lint --source-dir store/dist/firefox --no-config-discovery",
     "check": "pnpm typecheck && pnpm lint && pnpm format:check && pnpm test"
   },
   "devDependencies": {

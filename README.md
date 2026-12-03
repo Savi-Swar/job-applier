@@ -158,11 +158,15 @@ pnpm eval -- --llm gemini                # real Gemini calls; GEMINI_API_KEY in 
 pnpm eval:record -- https://… --board lever --slug acme-swe   # record a page's structure into eval/recorded/
 pnpm eval:record -- --self-test          # recorder must recover 95% of the curated fixtures' labels
 pnpm store:screens  # store screenshots into store/screenshots/
-pnpm store:pack     # store/dist/job-applier-<version>.zip
+pnpm store:pack     # store/dist/job-applier-<version>.zip (Chrome Web Store; Edge Add-ons takes the same file)
+pnpm store:pack:firefox   # store/dist/job-applier-<version>-firefox.zip (event-page manifest, AMO data-collection declaration)
+pnpm store:lint:firefox   # Mozilla's addons-linter on the Firefox build (CI fails on errors)
 ```
 
-Install the extension from source: `pnpm build`, then `chrome://extensions` → Developer
-mode → Load unpacked → the `extension/` folder. Set up your profile in Options, upload a
+Install the extension from source: `pnpm build`, then `chrome://extensions` (or
+`edge://extensions`) → Developer mode → Load unpacked → the `extension/` folder. Firefox:
+`pnpm store:pack:firefox`, then `about:debugging` → Load Temporary Add-on →
+`store/dist/firefox/manifest.json`. Set up your profile in Options, upload a
 resume in the dashboard's Profile tab, open a job application, and use **Fill this page**,
 then **Review & submit**.
 
@@ -198,6 +202,9 @@ success, 100 weekly active users, under 5 cents per completed application, 40% w
 retention. Done this quarter so far: confirm-and-undo on every irreversible action, the typed
 action layer, 62 curated + 1,024 matrix flows at 100%, opt-in counts-only telemetry with
 export, cost per task in the popup, landing page, onboarding guide, privacy policy, store
-assets. Waiting on the owner: Web Store listing (HANDOFF.md). Next: recorded structures from
-live boards toward the 1,000-flow benchmark, react-select/listbox/tag fills through the
-action layer, model routing for cost. See DESIGN.md sections 9 and 10.
+assets. Waiting on the owner: Web Store listing (HANDOFF.md). Started early from the Mar–May
+column: cost-aware model routing (cheap model first for short structured calls, strong
+model for essays; "best quality" switch in Options), Firefox and Edge packages built and
+linted in CI, the public benchmark page. Next: recorded structures from live boards toward
+the 1,000-flow benchmark, react-select/listbox/tag fills through the action layer. See
+DESIGN.md sections 9 and 10.

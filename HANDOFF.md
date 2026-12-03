@@ -1,6 +1,6 @@
 # HANDOFF: the things only Savi can do
 
-Everything else in this repo is done by the agent sessions and verified by CI. These three
+Everything else in this repo is done by the agent sessions and verified by CI. These
 need your own accounts or your money, so they are written here as exact steps and left
 alone. Nothing below has been started; no account, upload or payment has been made.
 
@@ -89,6 +89,38 @@ Check after a minute:
 curl -sI https://savi-swar.github.io/job-applier/privacy.html | head -1
 ```
 
+## 4. Firefox Add-ons (free) and Microsoft Edge Add-ons (free): register, upload
+
+Both stores take the packages CI builds (`store-packages` artifact on every green run, or
+`pnpm store:pack:all` locally). Neither charges a fee. Both need an account in your name.
+
+**Firefox** (`store/dist/job-applier-2.1.0-firefox.zip`, passes `web-ext lint` with 0 errors):
+
+1. Open https://addons.mozilla.org/developers/ and sign in with a Firefox Account (free).
+2. **Submit a New Add-on** → **On this site** → upload the `-firefox.zip`.
+3. The form asks for the **data collection** declaration. The manifest already declares:
+   required **none**; optional **personally identifying info**, **website content**
+   (both only when the user adds their own Gemini key and asks for a draft) and
+   **technical and interaction data** (only when the usage-statistics toggle is on). Confirm
+   that this matches your reading of the privacy policy, or edit the lists in
+   `scripts/pack.ts` (`data_collection_permissions`) and rebuild.
+4. Listing text: reuse `store/listing.md`; screenshots from `store/screenshots/`. Privacy
+   policy URL as for Chrome.
+5. Submit. AMO reviews source for minified files: if asked for sources, point at the GitHub
+   repo (everything in `dist/` is built by `pnpm build` from `src/`).
+
+**Edge** (uses the Chrome zip, `store/dist/job-applier-2.1.0.zip`):
+
+1. Open https://partner.microsoft.com/dashboard/microsoftedge/overview, sign in with a
+   Microsoft account, register as an Edge Add-ons developer (free; company or individual).
+2. **Create new extension** → upload the Chrome zip → fill the listing from
+   `store/listing.md` → **Publish**. Review usually takes up to 7 business days.
+
+The Firefox build differs from Chrome only in its manifest (event-page background, `options_ui`,
+`browser_specific_settings`); the code is identical. One caveat: Firefox asks the user to grant
+host permissions after install (MV3 host permissions are optional there), so the onboarding
+guide tells Firefox users to allow the job-board sites when prompted.
+
 ## Things that were NOT done because they cost money or need an account
 
 | Roadmap item                       | Why it is here                             | Free path taken instead                                             |
@@ -96,6 +128,7 @@ curl -sI https://savi-swar.github.io/job-applier/privacy.html | head -1
 | Telemetry endpoint                 | needs hosting with an HTTPS endpoint       | events queue locally; Options has Export and Delete; policy says so |
 | Real-site eval recordings          | would load employer pages during a session | structure recorder (`pnpm eval:record`) runs against pages you open |
 | Billing / paid tier (Mar–May)      | Stripe account, tax identity               | code behind a flag, account steps will be added here when reached   |
+| Firefox / Edge store accounts      | accounts in your name (both free)          | packages built and linted in CI; steps in section 4                 |
 | Custom domain for the landing page | domain registration                        | GitHub Pages default URL                                            |
 
 ## Agent prompts that still need a click (bypass permissions on)

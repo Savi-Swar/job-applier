@@ -1,7 +1,9 @@
 // Service worker: Gemini API calls (content scripts can't cross CORS) + the
 // morning briefing alarm.
 
-importScripts("parser.js", "sources.js", "dist/telemetry.js", "dist/routing.js");
+// Chrome runs this file as a service worker; the Firefox build (scripts/pack.ts)
+// runs it as an event page with these files listed before it in the manifest.
+if (typeof importScripts === "function") importScripts("parser.js", "sources.js", "dist/telemetry.js", "dist/routing.js");
 
 // ---------- opt-in telemetry (single writer; see src/telemetry/service.ts) ----------
 // Off until the user turns it on in Options. Events carry counts and enums only.

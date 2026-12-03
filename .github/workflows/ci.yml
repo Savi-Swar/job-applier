@@ -83,3 +83,23 @@ jobs:
         with:
           name: matrix-results
           path: eval/results/matrix-latest.json
+
+  package:
+    name: store packages (Chrome/Edge zip, Firefox zip + Mozilla linter)
+    runs-on: ubuntu-latest
+    needs: check
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm store:pack:all
+      - name: Mozilla add-on linter (errors fail the job; warnings are listed)
+        run: pnpm store:lint:firefox
+      - uses: actions/upload-artifact@v4
+        with:
+          name: store-packages
+          path: store/dist/*.zip

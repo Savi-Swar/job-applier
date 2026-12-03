@@ -408,6 +408,15 @@ Requirements, each with where it lives in the repo:
 
 Not done by the agent: creating the developer account, paying, uploading, publishing.
 
+Firefox and Edge (Mar–May column, built early because it costs nothing): `scripts/pack.ts`
+emits the Chrome zip, which Edge Add-ons accepts unchanged, and a Firefox zip whose manifest
+swaps the service worker for an event page (`background.scripts` lists the files
+`background.js` would `importScripts`), uses `options_ui`, and carries
+`browser_specific_settings.gecko` with the add-on id, minimum version and Mozilla's
+data-collection declaration (required: none; optional: the Gemini drafts and the usage
+toggle). CI runs Mozilla's `addons-linter` on it and fails on errors. The code is identical
+across the three browsers; every `chrome.*` API used is in Firefox's supported set.
+
 ---
 
 ## 8. Repo layout after this quarter

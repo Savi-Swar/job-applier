@@ -115,6 +115,12 @@ pnpm install &amp;&amp; pnpm build</pre>
           <b>Load unpacked</b> and pick the <code>extension/</code> folder. The Options page opens on its own
           the first time.
         </p>
+        <p>
+          <b>Edge:</b> same steps at <code>edge://extensions</code>. <b>Firefox:</b> run
+          <code>pnpm store:pack:firefox</code>, open <code>about:debugging#/runtime/this-firefox</code>,
+          <b>Load Temporary Add-on</b>, pick <code>store/dist/firefox/manifest.json</code>. Firefox asks you
+          to allow the job-board sites after install; say yes, or the fill button does nothing there.
+        </p>
 
         <h2>2. Write your profile once</h2>
         <ol class="steps">
