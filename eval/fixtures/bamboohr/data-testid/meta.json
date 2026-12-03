@@ -1,0 +1,14 @@
+{
+  "board": "bamboohr",
+  "style": "bamboohr",
+  "host": "acme.bamboohr.com",
+  "slug": "data-testid",
+  "title": "Software Engineering Intern at Acme Studios",
+  "features": ["abbreviated-state", "logistics"],
+  "steps": [
+    {
+      "action": "fill"
+    }
+  ],
+  "generated": "eval/gen/flows.ts"
+}

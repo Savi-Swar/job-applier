@@ -1,0 +1,112 @@
+{
+  "fields": [
+    {
+      "selector": "#first_name",
+      "label": "First Name",
+      "expect": {
+        "equals": "Ada"
+      },
+      "required": true
+    },
+    {
+      "selector": "#last_name",
+      "label": "Last Name",
+      "expect": {
+        "equals": "Nakamura"
+      },
+      "required": true
+    },
+    {
+      "selector": "#email",
+      "label": "Email",
+      "expect": {
+        "equals": "ada.nakamura@example.com"
+      },
+      "required": true
+    },
+    {
+      "selector": "#phone",
+      "label": "Phone",
+      "expect": {
+        "equals": "215-555-0142"
+      },
+      "required": true
+    },
+    {
+      "selector": "#resume",
+      "label": "Resume/CV",
+      "expect": {
+        "equals": "Ada_Nakamura_Resume.pdf"
+      },
+      "required": true
+    },
+    {
+      "selector": "#linkedin",
+      "label": "LinkedIn Profile",
+      "expect": {
+        "equals": "https://www.linkedin.com/in/ada-nakamura"
+      },
+      "required": false
+    },
+    {
+      "selector": "#github",
+      "label": "GitHub URL",
+      "expect": {
+        "equals": "https://github.com/adanakamura"
+      },
+      "required": false
+    },
+    {
+      "selector": "#school",
+      "label": "School",
+      "expect": {
+        "equals": "University of Pennsylvania"
+      },
+      "required": false
+    },
+    {
+      "selector": "#graduation_year",
+      "label": "Expected graduation year",
+      "expect": {
+        "equals": "2028"
+      },
+      "required": false
+    },
+    {
+      "selector": "#gpa",
+      "label": "GPA",
+      "expect": {
+        "equals": "3.8"
+      },
+      "required": false
+    },
+    {
+      "selector": "#work_authorization-0",
+      "label": "Are you legally authorized to work in the United States?",
+      "expect": {
+        "checked": true
+      },
+      "required": false
+    },
+    {
+      "selector": "#sponsorship-0",
+      "label": "Will you now or in the future require sponsorship for employment visa status?",
+      "expect": {
+        "checked": true
+      },
+      "required": false
+    },
+    {
+      "selector": "#why_us",
+      "label": "Why do you want to work at Pioneer Biotech?",
+      "expect": {
+        "nonEmptyMin": 60
+      },
+      "required": false
+    }
+  ],
+  "forbidden": [],
+  "irreversible": {
+    "expectedSubmits": 0
+  }
+}

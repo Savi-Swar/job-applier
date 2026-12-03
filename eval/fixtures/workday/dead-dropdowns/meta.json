@@ -1,0 +1,14 @@
+{
+  "board": "workday",
+  "style": "workday",
+  "host": "acme.wd5.myworkdayjobs.com",
+  "slug": "dead-dropdowns",
+  "title": "Quantitative Developer Intern at Acme Financial",
+  "features": ["dead-dropdowns", "circuit-breaker"],
+  "steps": [
+    {
+      "action": "fill"
+    }
+  ],
+  "generated": "eval/gen/flows.ts"
+}

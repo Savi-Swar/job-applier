@@ -1,0 +1,17 @@
+{
+  "board": "greenhouse",
+  "style": "greenhouse-classic",
+  "host": "boards.greenhouse.io",
+  "slug": "confirmed-submit",
+  "title": "Backend Engineer, New Grad at Northwind Robotics",
+  "features": ["confirmed-submit"],
+  "steps": [
+    {
+      "action": "fill"
+    },
+    {
+      "action": "confirm_submit"
+    }
+  ],
+  "generated": "eval/gen/flows.ts"
+}

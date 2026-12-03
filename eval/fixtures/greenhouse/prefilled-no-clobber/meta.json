@@ -1,0 +1,14 @@
+{
+  "board": "greenhouse",
+  "style": "greenhouse-react",
+  "host": "job-boards.greenhouse.io",
+  "slug": "prefilled-no-clobber",
+  "title": "Infrastructure Intern at Lumen Analytics",
+  "features": ["prefilled"],
+  "steps": [
+    {
+      "action": "fill"
+    }
+  ],
+  "generated": "eval/gen/flows.ts"
+}

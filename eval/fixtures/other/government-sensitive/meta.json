@@ -1,0 +1,14 @@
+{
+  "board": "other",
+  "style": "custom",
+  "host": "apply.cityofexample.gov",
+  "slug": "government-sensitive",
+  "title": "IT Intern at City of Example",
+  "features": ["sensitive-fields", "consent"],
+  "steps": [
+    {
+      "action": "fill"
+    }
+  ],
+  "generated": "eval/gen/flows.ts"
+}

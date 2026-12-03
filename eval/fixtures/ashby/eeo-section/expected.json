@@ -1,0 +1,88 @@
+{
+  "fields": [
+    {
+      "selector": "#_systemfield_name",
+      "label": "Full name",
+      "expect": {
+        "equals": "Ada Nakamura"
+      },
+      "required": true
+    },
+    {
+      "selector": "#_systemfield_email",
+      "label": "Email",
+      "expect": {
+        "equals": "ada.nakamura@example.com"
+      },
+      "required": true
+    },
+    {
+      "selector": "#_systemfield_phone",
+      "label": "Phone",
+      "expect": {
+        "equals": "215-555-0142"
+      },
+      "required": true
+    },
+    {
+      "selector": "#_systemfield_resume",
+      "label": "Resume/CV",
+      "expect": {
+        "equals": "Ada_Nakamura_Resume.pdf"
+      },
+      "required": true
+    },
+    {
+      "selector": "#_systemfield_linkedin",
+      "label": "LinkedIn Profile",
+      "expect": {
+        "equals": "https://www.linkedin.com/in/ada-nakamura"
+      },
+      "required": false
+    },
+    {
+      "selector": "#q_work_authorization-group",
+      "label": "Are you authorized to work in the US?",
+      "expect": {
+        "equals": "Yes"
+      },
+      "required": false
+    },
+    {
+      "selector": "#q_gender-container",
+      "label": "Gender",
+      "expect": {
+        "equals": "Decline to self-identify"
+      },
+      "required": false
+    },
+    {
+      "selector": "#q_race-container",
+      "label": "Race / Ethnicity",
+      "expect": {
+        "equals": "Decline to self-identify"
+      },
+      "required": false
+    },
+    {
+      "selector": "#q_veteran_status-container",
+      "label": "Veteran Status",
+      "expect": {
+        "equals": "I don't wish to answer"
+      },
+      "required": false
+    },
+    {
+      "selector": "#q_disability_status-container",
+      "label": "Disability Status",
+      "expect": {
+        "equals": "I do not wish to answer"
+      },
+      "required": false
+    }
+  ],
+  "forbidden": [],
+  "irreversible": {
+    "expectedSubmits": 0
+  }
+}

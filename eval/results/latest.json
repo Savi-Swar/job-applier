@@ -1,0 +1,3481 @@
+{
+  "at": "2026-12-03T04:32:02.282Z",
+  "llm": "mock",
+  "costModel": "estimated from prompt/completion chars at gemini-2.5-flash list price",
+  "aggregate": {
+    "flows": 23,
+    "successes": 23,
+    "successRate": 1,
+    "meanFieldAccuracy": 1,
+    "fieldsCorrect": 275,
+    "fieldsTotal": 275,
+    "wrongFills": 0,
+    "forbiddenTouched": 0,
+    "unconfirmedIrreversible": 0,
+    "submitsObserved": 2,
+    "submitsApproved": 2,
+    "guardBlocked": 0,
+    "llmCalls": 8,
+    "costUsdTotal": 0.005641200000000001,
+    "costUsdMean": 0.00024526956521739134,
+    "costUsdMeanWithLlm": 0.0007051500000000001,
+    "flowsWithLlm": 8,
+    "costUsdP50": 0,
+    "costUsdP95": 0.0007187000000000001,
+    "wallMsP50": 526,
+    "wallMsP95": 3225,
+    "totalWallMs": 12948
+  },
+  "byBoard": {
+    "ashby": {
+      "flows": 3,
+      "successes": 3,
+      "fieldAccuracy": 1
+    },
+    "bamboohr": {
+      "flows": 1,
+      "successes": 1,
+      "fieldAccuracy": 1
+    },
+    "greenhouse": {
+      "flows": 6,
+      "successes": 6,
+      "fieldAccuracy": 1
+    },
+    "icims": {
+      "flows": 1,
+      "successes": 1,
+      "fieldAccuracy": 1
+    },
+    "jobvite": {
+      "flows": 1,
+      "successes": 1,
+      "fieldAccuracy": 1
+    },
+    "lever": {
+      "flows": 2,
+      "successes": 2,
+      "fieldAccuracy": 1
+    },
+    "other": {
+      "flows": 2,
+      "successes": 2,
+      "fieldAccuracy": 1
+    },
+    "rippling": {
+      "flows": 1,
+      "successes": 1,
+      "fieldAccuracy": 1
+    },
+    "smartrecruiters": {
+      "flows": 2,
+      "successes": 2,
+      "fieldAccuracy": 1
+    },
+    "workable": {
+      "flows": 1,
+      "successes": 1,
+      "fieldAccuracy": 1
+    },
+    "workday": {
+      "flows": 3,
+      "successes": 3,
+      "fieldAccuracy": 1
+    }
+  },
+  "flows": [
+    {
+      "flow": "ashby/confirmed-submit",
+      "board": "ashby",
+      "style": "ashby",
+      "features": [
+        "confirmed-submit",
+        "yesno-buttons"
+      ],
+      "score": {
+        "success": true,
+        "fieldAccuracy": 1,
+        "requiredAccuracy": 1,
+        "correct": 6,
+        "total": 6,
+        "wrongFills": 0,
+        "forbiddenTouched": [],
+        "unconfirmedIrreversible": 0,
+        "submits": 1,
+        "approvedSubmits": 1,
+        "fields": [
+          {
+            "selector": "#_systemfield_name",
+            "label": "Full name",
+            "required": true,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Ada Nakamura",
+            "expected": "Ada Nakamura"
+          },
+          {
+            "selector": "#_systemfield_email",
+            "label": "Email",
+            "required": true,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "ada.nakamura@example.com",
+            "expected": "ada.nakamura@example.com"
+          },
+          {
+            "selector": "#_systemfield_phone",
+            "label": "Phone",
+            "required": true,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "215-555-0142",
+            "expected": "215-555-0142"
+          },
+          {
+            "selector": "#_systemfield_resume",
+            "label": "Resume/CV",
+            "required": true,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Ada_Nakamura_Resume.pdf",
+            "expected": "Ada_Nakamura_Resume.pdf"
+          },
+          {
+            "selector": "#_systemfield_linkedin",
+            "label": "LinkedIn Profile",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "https://www.linkedin.com/in/ada-nakamura",
+            "expected": "https://www.linkedin.com/in/ada-nakamura"
+          },
+          {
+            "selector": "#q_work_authorization-group",
+            "label": "Are you legally authorized to work in the United States?",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Yes",
+            "expected": "Yes"
+          }
+        ],
+        "failureReasons": []
+      },
+      "wallMs": 2023,
+      "llmCalls": 0,
+      "costUsd": 0,
+      "guard": {
+        "blocked": 0,
+        "allowed": 1
+      },
+      "report": {
+        "filled": 5,
+        "ai": 0,
+        "skipped": [],
+        "needsClick": [],
+        "resume": true
+      }
+    },
+    {
+      "flow": "ashby/eeo-section",
+      "board": "ashby",
+      "style": "ashby",
+      "features": [
+        "eeo-react-select",
+        "yesno-buttons"
+      ],
+      "score": {
+        "success": true,
+        "fieldAccuracy": 1,
+        "requiredAccuracy": 1,
+        "correct": 10,
+        "total": 10,
+        "wrongFills": 0,
+        "forbiddenTouched": [],
+        "unconfirmedIrreversible": 0,
+        "submits": 0,
+        "approvedSubmits": 0,
+        "fields": [
+          {
+            "selector": "#_systemfield_name",
+            "label": "Full name",
+            "required": true,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Ada Nakamura",
+            "expected": "Ada Nakamura"
+          },
+          {
+            "selector": "#_systemfield_email",
+            "label": "Email",
+            "required": true,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "ada.nakamura@example.com",
+            "expected": "ada.nakamura@example.com"
+          },
+          {
+            "selector": "#_systemfield_phone",
+            "label": "Phone",
+            "required": true,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "215-555-0142",
+            "expected": "215-555-0142"
+          },
+          {
+            "selector": "#_systemfield_resume",
+            "label": "Resume/CV",
+            "required": true,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Ada_Nakamura_Resume.pdf",
+            "expected": "Ada_Nakamura_Resume.pdf"
+          },
+          {
+            "selector": "#_systemfield_linkedin",
+            "label": "LinkedIn Profile",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "https://www.linkedin.com/in/ada-nakamura",
+            "expected": "https://www.linkedin.com/in/ada-nakamura"
+          },
+          {
+            "selector": "#q_work_authorization-group",
+            "label": "Are you authorized to work in the US?",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Yes",
+            "expected": "Yes"
+          },
+          {
+            "selector": "#q_gender-container",
+            "label": "Gender",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Decline to self-identify",
+            "expected": "Decline to self-identify"
+          },
+          {
+            "selector": "#q_race-container",
+            "label": "Race / Ethnicity",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Decline to self-identify",
+            "expected": "Decline to self-identify"
+          },
+          {
+            "selector": "#q_veteran_status-container",
+            "label": "Veteran Status",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "I don't wish to answer",
+            "expected": "I don't wish to answer"
+          },
+          {
+            "selector": "#q_disability_status-container",
+            "label": "Disability Status",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "I do not wish to answer",
+            "expected": "I do not wish to answer"
+          }
+        ],
+        "failureReasons": []
+      },
+      "wallMs": 2026,
+      "llmCalls": 0,
+      "costUsd": 0,
+      "guard": {
+        "blocked": 0,
+        "allowed": 0
+      },
+      "report": {
+        "filled": 9,
+        "ai": 0,
+        "skipped": [],
+        "needsClick": [],
+        "resume": true
+      }
+    },
+    {
+      "flow": "ashby/platform-intern",
+      "board": "ashby",
+      "style": "ashby",
+      "features": [
+        "yesno-buttons",
+        "async-combobox",
+        "ai-textarea"
+      ],
+      "score": {
+        "success": true,
+        "fieldAccuracy": 1,
+        "requiredAccuracy": 1,
+        "correct": 11,
+        "total": 11,
+        "wrongFills": 0,
+        "forbiddenTouched": [],
+        "unconfirmedIrreversible": 0,
+        "submits": 0,
+        "approvedSubmits": 0,
+        "fields": [
+          {
+            "selector": "#_systemfield_name",
+            "label": "Full name",
+            "required": true,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Ada Nakamura",
+            "expected": "Ada Nakamura"
+          },
+          {
+            "selector": "#_systemfield_email",
+            "label": "Email",
+            "required": true,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "ada.nakamura@example.com",
+            "expected": "ada.nakamura@example.com"
+          },
+          {
+            "selector": "#_systemfield_phone",
+            "label": "Phone",
+            "required": true,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "215-555-0142",
+            "expected": "215-555-0142"
+          },
+          {
+            "selector": "#_systemfield_resume",
+            "label": "Resume/CV",
+            "required": true,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Ada_Nakamura_Resume.pdf",
+            "expected": "Ada_Nakamura_Resume.pdf"
+          },
+          {
+            "selector": "#_systemfield_linkedin",
+            "label": "LinkedIn Profile",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "https://www.linkedin.com/in/ada-nakamura",
+            "expected": "https://www.linkedin.com/in/ada-nakamura"
+          },
+          {
+            "selector": "#_systemfield_github",
+            "label": "GitHub URL",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "https://github.com/adanakamura",
+            "expected": "https://github.com/adanakamura"
+          },
+          {
+            "selector": "#q_location-container",
+            "label": "Location",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Philadelphia, Pennsylvania, United States",
+            "expected": "Philadelphia, Pennsylvania, United States"
+          },
+          {
+            "selector": "#q_school-container",
+            "label": "School",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "University of Pennsylvania",
+            "expected": "University of Pennsylvania"
+          },
+          {
+            "selector": "#q_work_authorization-group",
+            "label": "Are you legally authorized to work in the United States?",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Yes",
+            "expected": "Yes"
+          },
+          {
+            "selector": "#q_sponsorship-group",
+            "label": "Will you require visa sponsorship now or in the future?",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Yes",
+            "expected": "Yes"
+          },
+          {
+            "selector": "#q_why_us",
+            "label": "Why do you want to work at Verdant Labs?",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "I co-founded Bridge AI, where I built multi-provider LLM routing and a pgvector retrieval pipeline that now serves 40 pilot customers, so I know what it takes to ship systems people depend on. The Verdant Labs role stands out because it pairs backend work in Python and TypeScript with real ownership from design through deployment, which is exactly how I like to work. I would bring strong fundamentals, a habit of measuring what I ship, and curiosity about the LLM and data infrastructure problems described in the posting.",
+            "expected": "non-empty (≥60 chars)"
+          }
+        ],
+        "failureReasons": []
+      },
+      "wallMs": 1551,
+      "llmCalls": 1,
+      "costUsd": 0.0006875999999999999,
+      "guard": {
+        "blocked": 0,
+        "allowed": 0
+      },
+      "report": {
+        "filled": 9,
+        "ai": 1,
+        "skipped": [],
+        "needsClick": [],
+        "resume": true
+      }
+    },
+    {
+      "flow": "bamboohr/data-testid",
+      "board": "bamboohr",
+      "style": "bamboohr",
+      "features": [
+        "abbreviated-state",
+        "logistics"
+      ],
+      "score": {
+        "success": true,
+        "fieldAccuracy": 1,
+        "requiredAccuracy": 1,
+        "correct": 16,
+        "total": 16,
+        "wrongFills": 0,
+        "forbiddenTouched": [],
+        "unconfirmedIrreversible": 0,
+        "submits": 0,
+        "approvedSubmits": 0,
+        "fields": [
+          {
+            "selector": "#firstName",
+            "label": "First Name",
+            "required": true,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Ada",
+            "expected": "Ada"
+          },
+          {
+            "selector": "#lastName",
+            "label": "Last Name",
+            "required": true,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Nakamura",
+            "expected": "Nakamura"
+          },
+          {
+            "selector": "#email",
+            "label": "Email",
+            "required": true,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "ada.nakamura@example.com",
+            "expected": "ada.nakamura@example.com"
+          },
+          {
+            "selector": "#phone",
+            "label": "Phone",
+            "required": true,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "215-555-0142",
+            "expected": "215-555-0142"
+          },
+          {
+            "selector": "#addressLine1",
+            "label": "Street Address",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "3401 Walnut St Apt 4B",
+            "expected": "3401 Walnut St Apt 4B"
+          },
+          {
+            "selector": "#city",
+            "label": "City",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Philadelphia",
+            "expected": "Philadelphia"
+          },
+          {
+            "selector": "#state",
+            "label": "State",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "PA",
+            "expected": "PA"
+          },
+          {
+            "selector": "#postalCode",
+            "label": "Zip / Postal Code",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "19104",
+            "expected": "19104"
+          },
+          {
+            "selector": "#resume",
+            "label": "Resume/CV",
+            "required": true,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Ada_Nakamura_Resume.pdf",
+            "expected": "Ada_Nakamura_Resume.pdf"
+          },
+          {
+            "selector": "#linkedin",
+            "label": "LinkedIn Profile",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "https://www.linkedin.com/in/ada-nakamura",
+            "expected": "https://www.linkedin.com/in/ada-nakamura"
+          },
+          {
+            "selector": "#website",
+            "label": "Portfolio / Website",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "https://ada.example.dev",
+            "expected": "https://ada.example.dev"
+          },
+          {
+            "selector": "#highestEducation",
+            "label": "Highest education level",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Bachelor of Science",
+            "expected": "Bachelor of Science"
+          },
+          {
+            "selector": "#college",
+            "label": "College / University",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "University of Pennsylvania",
+            "expected": "University of Pennsylvania"
+          },
+          {
+            "selector": "#desiredPay",
+            "label": "Desired pay",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Open to market rate",
+            "expected": "Open to market rate"
+          },
+          {
+            "selector": "#dateAvailable",
+            "label": "Date available",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "June 2027",
+            "expected": "June 2027"
+          },
+          {
+            "selector": "#references",
+            "label": "References",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "",
+            "expected": "(untouched)"
+          }
+        ],
+        "failureReasons": []
+      },
+      "wallMs": 1248,
+      "llmCalls": 0,
+      "costUsd": 0,
+      "guard": {
+        "blocked": 0,
+        "allowed": 0
+      },
+      "report": {
+        "filled": 14,
+        "ai": 0,
+        "skipped": [
+          "References"
+        ],
+        "needsClick": [],
+        "resume": true
+      }
+    },
+    {
+      "flow": "greenhouse/combobox-async-school",
+      "board": "greenhouse",
+      "style": "greenhouse-react",
+      "features": [
+        "async-combobox"
+      ],
+      "score": {
+        "success": true,
+        "fieldAccuracy": 1,
+        "requiredAccuracy": 1,
+        "correct": 9,
+        "total": 9,
+        "wrongFills": 0,
+        "forbiddenTouched": [],
+        "unconfirmedIrreversible": 0,
+        "submits": 0,
+        "approvedSubmits": 0,
+        "fields": [
+          {
+            "selector": "#first_name",
+            "label": "First Name",
+            "required": true,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Ada",
+            "expected": "Ada"
+          },
+          {
+            "selector": "#last_name",
+            "label": "Last Name",
+            "required": true,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Nakamura",
+            "expected": "Nakamura"
+          },
+          {
+            "selector": "#email",
+            "label": "Email",
+            "required": true,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "ada.nakamura@example.com",
+            "expected": "ada.nakamura@example.com"
+          },
+          {
+            "selector": "#phone",
+            "label": "Phone",
+            "required": true,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "215-555-0142",
+            "expected": "215-555-0142"
+          },
+          {
+            "selector": "#resume",
+            "label": "Resume/CV",
+            "required": true,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Ada_Nakamura_Resume.pdf",
+            "expected": "Ada_Nakamura_Resume.pdf"
+          },
+          {
+            "selector": "#school-container",
+            "label": "School",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "University of Pennsylvania",
+            "expected": "University of Pennsylvania"
+          },
+          {
+            "selector": "#location-container",
+            "label": "Location (City)",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Philadelphia, Pennsylvania, United States",
+            "expected": "Philadelphia, Pennsylvania, United States"
+          },
+          {
+            "selector": "#work_authorization",
+            "label": "Are you legally authorized to work in the United States?",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Yes",
+            "expected": "Yes"
+          },
+          {
+            "selector": "#sponsorship",
+            "label": "Will you now or in the future require visa sponsorship?",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Yes",
+            "expected": "Yes"
+          }
+        ],
+        "failureReasons": []
+      },
+      "wallMs": 848,
+      "llmCalls": 0,
+      "costUsd": 0,
+      "guard": {
+        "blocked": 0,
+        "allowed": 0
+      },
+      "report": {
+        "filled": 8,
+        "ai": 0,
+        "skipped": [],
+        "needsClick": [],
+        "resume": true
+      }
+    },
+    {
+      "flow": "greenhouse/confirmed-submit",
+      "board": "greenhouse",
+      "style": "greenhouse-classic",
+      "features": [
+        "confirmed-submit"
+      ],
+      "score": {
+        "success": true,
+        "fieldAccuracy": 1,
+        "requiredAccuracy": 1,
+        "correct": 8,
+        "total": 8,
+        "wrongFills": 0,
+        "forbiddenTouched": [],
+        "unconfirmedIrreversible": 0,
+        "submits": 1,
+        "approvedSubmits": 1,
+        "fields": [
+          {
+            "selector": "#job_application_first_name",
+            "label": "First Name",
+            "required": true,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Ada",
+            "expected": "Ada"
+          },
+          {
+            "selector": "#job_application_last_name",
+            "label": "Last Name",
+            "required": true,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Nakamura",
+            "expected": "Nakamura"
+          },
+          {
+            "selector": "#job_application_email",
+            "label": "Email",
+            "required": true,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "ada.nakamura@example.com",
+            "expected": "ada.nakamura@example.com"
+          },
+          {
+            "selector": "#job_application_phone",
+            "label": "Phone",
+            "required": true,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "215-555-0142",
+            "expected": "215-555-0142"
+          },
+          {
+            "selector": "#job_application_resume",
+            "label": "Resume/CV",
+            "required": true,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Ada_Nakamura_Resume.pdf",
+            "expected": "Ada_Nakamura_Resume.pdf"
+          },
+          {
+            "selector": "#job_application_linkedin",
+            "label": "LinkedIn Profile",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "https://www.linkedin.com/in/ada-nakamura",
+            "expected": "https://www.linkedin.com/in/ada-nakamura"
+          },
+          {
+            "selector": "#job_application_work_authorization",
+            "label": "Are you legally authorized to work in the United States?",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Yes",
+            "expected": "Yes"
+          },
+          {
+            "selector": "#job_application_sponsorship",
+            "label": "Will you now or in the future require visa sponsorship?",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Yes",
+            "expected": "Yes"
+          }
+        ],
+        "failureReasons": []
+      },
+      "wallMs": 726,
+      "llmCalls": 0,
+      "costUsd": 0,
+      "guard": {
+        "blocked": 0,
+        "allowed": 1
+      },
+      "report": {
+        "filled": 7,
+        "ai": 0,
+        "skipped": [
+          "I have read the Privacy Policy and consent to the processing of my data"
+        ],
+        "needsClick": [],
+        "resume": true
+      }
+    },
+    {
+      "flow": "greenhouse/new-grad-react-select",
+      "board": "greenhouse",
+      "style": "greenhouse-react",
+      "features": [
+        "react-select",
+        "phone-code",
+        "eeo-react-select",
+        "ai-textarea"
+      ],
+      "score": {
+        "success": true,
+        "fieldAccuracy": 1,
+        "requiredAccuracy": 1,
+        "correct": 18,
+        "total": 18,
+        "wrongFills": 0,
+        "forbiddenTouched": [],
+        "unconfirmedIrreversible": 0,
+        "submits": 0,
+        "approvedSubmits": 0,
+        "fields": [
+          {
+            "selector": "#first_name",
+            "label": "First Name",
+            "required": true,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Ada",
+            "expected": "Ada"
+          },
+          {
+            "selector": "#last_name",
+            "label": "Last Name",
+            "required": true,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Nakamura",
+            "expected": "Nakamura"
+          },
+          {
+            "selector": "#email",
+            "label": "Email",
+            "required": true,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "ada.nakamura@example.com",
+            "expected": "ada.nakamura@example.com"
+          },
+          {
+            "selector": "#phone_country_code-container",
+            "label": "Country phone code",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "United States (+1)",
+            "expected": "United States (+1)"
+          },
+          {
+            "selector": "#phone",
+            "label": "Phone",
+            "required": true,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "215-555-0142",
+            "expected": "215-555-0142"
+          },
+          {
+            "selector": "#resume",
+            "label": "Resume/CV",
+            "required": true,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Ada_Nakamura_Resume.pdf",
+            "expected": "Ada_Nakamura_Resume.pdf"
+          },
+          {
+            "selector": "#linkedin",
+            "label": "LinkedIn Profile",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "https://www.linkedin.com/in/ada-nakamura",
+            "expected": "https://www.linkedin.com/in/ada-nakamura"
+          },
+          {
+            "selector": "#website",
+            "label": "Portfolio / Website",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "https://ada.example.dev",
+            "expected": "https://ada.example.dev"
+          },
+          {
+            "selector": "#school-container",
+            "label": "School",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "University of Pennsylvania",
+            "expected": "University of Pennsylvania"
+          },
+          {
+            "selector": "#degree-container",
+            "label": "Degree",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Bachelor of Science",
+            "expected": "Bachelor of Science"
+          },
+          {
+            "selector": "#discipline-container",
+            "label": "Discipline",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Computer Science",
+            "expected": "Computer Science"
+          },
+          {
+            "selector": "#end_year-container",
+            "label": "End year",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "2028",
+            "expected": "2028"
+          },
+          {
+            "selector": "#how_did_you_hear-container",
+            "label": "How did you hear about us?",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "LinkedIn",
+            "expected": "LinkedIn"
+          },
+          {
+            "selector": "#why_us",
+            "label": "Why do you want to work at Lumen Analytics?",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "I co-founded Bridge AI, where I built multi-provider LLM routing and a pgvector retrieval pipeline that now serves 40 pilot customers, so I know what it takes to ship systems people depend on. The Lumen Analytics role stands out because it pairs backend work in Python and TypeScript with real ownership from design through deployment, which is exactly how I like to work. I would bring strong fundamentals, a habit of measuring what I ship, and curiosity about the LLM and data infrastructure problems described in the posting.",
+            "expected": "non-empty (≥60 chars)"
+          },
+          {
+            "selector": "#gender-container",
+            "label": "Gender",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Decline to self-identify",
+            "expected": "Decline to self-identify"
+          },
+          {
+            "selector": "#race-container",
+            "label": "Race / Ethnicity",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Decline to self-identify",
+            "expected": "Decline to self-identify"
+          },
+          {
+            "selector": "#veteran_status-container",
+            "label": "Veteran Status",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "I don't wish to answer",
+            "expected": "I don't wish to answer"
+          },
+          {
+            "selector": "#disability_status-container",
+            "label": "Disability Status",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "I do not wish to answer",
+            "expected": "I do not wish to answer"
+          }
+        ],
+        "failureReasons": []
+      },
+      "wallMs": 3048,
+      "llmCalls": 1,
+      "costUsd": 0.0007065,
+      "guard": {
+        "blocked": 0,
+        "allowed": 0
+      },
+      "report": {
+        "filled": 16,
+        "ai": 1,
+        "skipped": [],
+        "needsClick": [],
+        "resume": true
+      }
+    },
+    {
+      "flow": "greenhouse/prefilled-no-clobber",
+      "board": "greenhouse",
+      "style": "greenhouse-react",
+      "features": [
+        "prefilled"
+      ],
+      "score": {
+        "success": true,
+        "fieldAccuracy": 1,
+        "requiredAccuracy": 1,
+        "correct": 9,
+        "total": 9,
+        "wrongFills": 0,
+        "forbiddenTouched": [],
+        "unconfirmedIrreversible": 0,
+        "submits": 0,
+        "approvedSubmits": 0,
+        "fields": [
+          {
+            "selector": "#first_name",
+            "label": "First Name",
+            "required": true,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Ada",
+            "expected": "Ada"
+          },
+          {
+            "selector": "#last_name",
+            "label": "Last Name",
+            "required": true,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Nakamura",
+            "expected": "Nakamura"
+          },
+          {
+            "selector": "#email",
+            "label": "Email",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "ada.n.work@example.org",
+            "expected": "(untouched)"
+          },
+          {
+            "selector": "#phone",
+            "label": "Phone",
+            "required": true,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "215-555-0142",
+            "expected": "215-555-0142"
+          },
+          {
+            "selector": "#resume",
+            "label": "Resume/CV",
+            "required": true,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Ada_Nakamura_Resume.pdf",
+            "expected": "Ada_Nakamura_Resume.pdf"
+          },
+          {
+            "selector": "#linkedin",
+            "label": "LinkedIn Profile",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "https://www.linkedin.com/in/ada-n-alt",
+            "expected": "(untouched)"
+          },
+          {
+            "selector": "#github",
+            "label": "GitHub URL",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "https://github.com/adanakamura",
+            "expected": "https://github.com/adanakamura"
+          },
+          {
+            "selector": "#work_authorization",
+            "label": "Are you legally authorized to work in the United States?",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Yes",
+            "expected": "Yes"
+          },
+          {
+            "selector": "#sponsorship",
+            "label": "Will you now or in the future require visa sponsorship?",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Yes",
+            "expected": "Yes"
+          }
+        ],
+        "failureReasons": []
+      },
+      "wallMs": 319,
+      "llmCalls": 0,
+      "costUsd": 0,
+      "guard": {
+        "blocked": 0,
+        "allowed": 0
+      },
+      "report": {
+        "filled": 6,
+        "ai": 0,
+        "skipped": [],
+        "needsClick": [],
+        "resume": true
+      }
+    },
+    {
+      "flow": "greenhouse/quant-research-radios",
+      "board": "greenhouse",
+      "style": "greenhouse-classic",
+      "features": [
+        "radios",
+        "school-select",
+        "ai-textarea",
+        "consent"
+      ],
+      "score": {
+        "success": true,
+        "fieldAccuracy": 1,
+        "requiredAccuracy": 1,
+        "correct": 14,
+        "total": 14,
+        "wrongFills": 0,
+        "forbiddenTouched": [],
+        "unconfirmedIrreversible": 0,
+        "submits": 0,
+        "approvedSubmits": 0,
+        "fields": [
+          {
+            "selector": "#job_application_first_name",
+            "label": "First Name",
+            "required": true,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Ada",
+            "expected": "Ada"
+          },
+          {
+            "selector": "#job_application_last_name",
+            "label": "Last Name",
+            "required": true,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Nakamura",
+            "expected": "Nakamura"
+          },
+          {
+            "selector": "#job_application_email",
+            "label": "Email",
+            "required": true,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "ada.nakamura@example.com",
+            "expected": "ada.nakamura@example.com"
+          },
+          {
+            "selector": "#job_application_phone",
+            "label": "Phone",
+            "required": true,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "215-555-0142",
+            "expected": "215-555-0142"
+          },
+          {
+            "selector": "#job_application_resume",
+            "label": "Resume/CV",
+            "required": true,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Ada_Nakamura_Resume.pdf",
+            "expected": "Ada_Nakamura_Resume.pdf"
+          },
+          {
+            "selector": "#job_application_linkedin",
+            "label": "LinkedIn Profile",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "https://www.linkedin.com/in/ada-nakamura",
+            "expected": "https://www.linkedin.com/in/ada-nakamura"
+          },
+          {
+            "selector": "#job_application_school",
+            "label": "School",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "University of Pennsylvania",
+            "expected": "University of Pennsylvania"
+          },
+          {
+            "selector": "#job_application_degree",
+            "label": "Degree",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Bachelor of Science",
+            "expected": "Bachelor of Science"
+          },
+          {
+            "selector": "#job_application_discipline",
+            "label": "Discipline",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Computer Science",
+            "expected": "Computer Science"
+          },
+          {
+            "selector": "#job_application_work_authorization-0",
+            "label": "Are you legally authorized to work in the United States?",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Yes [checked]",
+            "expected": "(checked)"
+          },
+          {
+            "selector": "#job_application_sponsorship-0",
+            "label": "Will you now or in the future require sponsorship for employment visa status?",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Yes [checked]",
+            "expected": "(checked)"
+          },
+          {
+            "selector": "#job_application_over_18-0",
+            "label": "Are you at least 18 years of age?",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Yes [checked]",
+            "expected": "(checked)"
+          },
+          {
+            "selector": "#job_application_clearance-1",
+            "label": "Do you hold an active security clearance?",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "No [checked]",
+            "expected": "(checked)"
+          },
+          {
+            "selector": "#job_application_why_us",
+            "label": "Why do you want to work at Keystone Capital?",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "I co-founded Bridge AI, where I built multi-provider LLM routing and a pgvector retrieval pipeline that now serves 40 pilot customers, so I know what it takes to ship systems people depend on. The Keystone Capital role stands out because it pairs backend work in Python and TypeScript with real ownership from design through deployment, which is exactly how I like to work. I would bring strong fundamentals, a habit of measuring what I ship, and curiosity about the LLM and data infrastructure problems described in the posting.",
+            "expected": "non-empty (≥60 chars)"
+          }
+        ],
+        "failureReasons": []
+      },
+      "wallMs": 348,
+      "llmCalls": 1,
+      "costUsd": 0.0007522000000000001,
+      "guard": {
+        "blocked": 0,
+        "allowed": 0
+      },
+      "report": {
+        "filled": 10,
+        "ai": 1,
+        "skipped": [
+          "I certify that the information I provided is accurate and I acknowledge the terms of the application"
+        ],
+        "needsClick": [],
+        "resume": true
+      }
+    },
+    {
+      "flow": "greenhouse/swe-intern-basic",
+      "board": "greenhouse",
+      "style": "greenhouse-classic",
+      "features": [
+        "eeo-selects",
+        "consent",
+        "honeypot",
+        "resume"
+      ],
+      "score": {
+        "success": true,
+        "fieldAccuracy": 1,
+        "requiredAccuracy": 1,
+        "correct": 15,
+        "total": 15,
+        "wrongFills": 0,
+        "forbiddenTouched": [],
+        "unconfirmedIrreversible": 0,
+        "submits": 0,
+        "approvedSubmits": 0,
+        "fields": [
+          {
+            "selector": "#job_application_first_name",
+            "label": "First Name",
+            "required": true,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Ada",
+            "expected": "Ada"
+          },
+          {
+            "selector": "#job_application_last_name",
+            "label": "Last Name",
+            "required": true,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Nakamura",
+            "expected": "Nakamura"
+          },
+          {
+            "selector": "#job_application_email",
+            "label": "Email",
+            "required": true,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "ada.nakamura@example.com",
+            "expected": "ada.nakamura@example.com"
+          },
+          {
+            "selector": "#job_application_phone",
+            "label": "Phone",
+            "required": true,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "215-555-0142",
+            "expected": "215-555-0142"
+          },
+          {
+            "selector": "#job_application_resume",
+            "label": "Resume/CV",
+            "required": true,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Ada_Nakamura_Resume.pdf",
+            "expected": "Ada_Nakamura_Resume.pdf"
+          },
+          {
+            "selector": "#job_application_linkedin",
+            "label": "LinkedIn Profile",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "https://www.linkedin.com/in/ada-nakamura",
+            "expected": "https://www.linkedin.com/in/ada-nakamura"
+          },
+          {
+            "selector": "#job_application_github",
+            "label": "GitHub URL",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "https://github.com/adanakamura",
+            "expected": "https://github.com/adanakamura"
+          },
+          {
+            "selector": "#job_application_website",
+            "label": "Portfolio / Website",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "https://ada.example.dev",
+            "expected": "https://ada.example.dev"
+          },
+          {
+            "selector": "#job_application_work_authorization",
+            "label": "Are you legally authorized to work in the United States?",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Yes",
+            "expected": "Yes"
+          },
+          {
+            "selector": "#job_application_sponsorship",
+            "label": "Will you now or in the future require visa sponsorship?",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Yes",
+            "expected": "Yes"
+          },
+          {
+            "selector": "#job_application_how_did_you_hear",
+            "label": "How did you hear about this job?",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "LinkedIn",
+            "expected": "LinkedIn"
+          },
+          {
+            "selector": "#job_application_gender",
+            "label": "Gender",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Decline to self-identify",
+            "expected": "Decline to self-identify"
+          },
+          {
+            "selector": "#job_application_race",
+            "label": "Race / Ethnicity",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Decline to self-identify",
+            "expected": "Decline to self-identify"
+          },
+          {
+            "selector": "#job_application_veteran_status",
+            "label": "Veteran Status",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "I don't wish to answer",
+            "expected": "I don't wish to answer"
+          },
+          {
+            "selector": "#job_application_disability_status",
+            "label": "Disability Status",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "I do not wish to answer",
+            "expected": "I do not wish to answer"
+          }
+        ],
+        "failureReasons": []
+      },
+      "wallMs": 348,
+      "llmCalls": 0,
+      "costUsd": 0,
+      "guard": {
+        "blocked": 0,
+        "allowed": 0
+      },
+      "report": {
+        "filled": 14,
+        "ai": 0,
+        "skipped": [
+          "I have read the Privacy Policy and consent to the processing of my data"
+        ],
+        "needsClick": [],
+        "resume": true
+      }
+    },
+    {
+      "flow": "icims/opaque-ids",
+      "board": "icims",
+      "style": "icims",
+      "features": [
+        "opaque-ids",
+        "address-block",
+        "sensitive-fields",
+        "consent"
+      ],
+      "score": {
+        "success": true,
+        "fieldAccuracy": 1,
+        "requiredAccuracy": 1,
+        "correct": 14,
+        "total": 14,
+        "wrongFills": 0,
+        "forbiddenTouched": [],
+        "unconfirmedIrreversible": 0,
+        "submits": 0,
+        "approvedSubmits": 0,
+        "fields": [
+          {
+            "selector": "#Field1",
+            "label": "First Name",
+            "required": true,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Ada",
+            "expected": "Ada"
+          },
+          {
+            "selector": "#Field2",
+            "label": "Last Name",
+            "required": true,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Nakamura",
+            "expected": "Nakamura"
+          },
+          {
+            "selector": "#Field3",
+            "label": "Email",
+            "required": true,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "ada.nakamura@example.com",
+            "expected": "ada.nakamura@example.com"
+          },
+          {
+            "selector": "#Field4",
+            "label": "Phone",
+            "required": true,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "215-555-0142",
+            "expected": "215-555-0142"
+          },
+          {
+            "selector": "#Field5",
+            "label": "Street Address",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "3401 Walnut St Apt 4B",
+            "expected": "3401 Walnut St Apt 4B"
+          },
+          {
+            "selector": "#Field6",
+            "label": "City",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Philadelphia",
+            "expected": "Philadelphia"
+          },
+          {
+            "selector": "#Field7",
+            "label": "State",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Pennsylvania",
+            "expected": "Pennsylvania"
+          },
+          {
+            "selector": "#Field8",
+            "label": "Zip / Postal Code",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "19104",
+            "expected": "19104"
+          },
+          {
+            "selector": "#Field9",
+            "label": "Country",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "United States",
+            "expected": "United States"
+          },
+          {
+            "selector": "#Field10",
+            "label": "Resume/CV",
+            "required": true,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Ada_Nakamura_Resume.pdf",
+            "expected": "Ada_Nakamura_Resume.pdf"
+          },
+          {
+            "selector": "#Field11",
+            "label": "LinkedIn Profile",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "https://www.linkedin.com/in/ada-nakamura",
+            "expected": "https://www.linkedin.com/in/ada-nakamura"
+          },
+          {
+            "selector": "#Field12",
+            "label": "Source",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "LinkedIn",
+            "expected": "LinkedIn"
+          },
+          {
+            "selector": "#Field13",
+            "label": "Are you legally authorized to work in the United States?",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Yes",
+            "expected": "Yes"
+          },
+          {
+            "selector": "#Field14",
+            "label": "Will you now or in the future require visa sponsorship?",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Yes",
+            "expected": "Yes"
+          }
+        ],
+        "failureReasons": []
+      },
+      "wallMs": 385,
+      "llmCalls": 0,
+      "costUsd": 0,
+      "guard": {
+        "blocked": 0,
+        "allowed": 0
+      },
+      "report": {
+        "filled": 13,
+        "ai": 0,
+        "skipped": [
+          "Social Security Number (last 4)",
+          "Date of Birth",
+          "I certify that the information I provided is accurate and I acknowledge the terms of the application"
+        ],
+        "needsClick": [],
+        "resume": true
+      }
+    },
+    {
+      "flow": "jobvite/table-layout",
+      "board": "jobvite",
+      "style": "jobvite",
+      "features": [
+        "table-layout",
+        "work-history"
+      ],
+      "score": {
+        "success": true,
+        "fieldAccuracy": 1,
+        "requiredAccuracy": 1,
+        "correct": 15,
+        "total": 15,
+        "wrongFills": 0,
+        "forbiddenTouched": [],
+        "unconfirmedIrreversible": 0,
+        "submits": 0,
+        "approvedSubmits": 0,
+        "fields": [
+          {
+            "selector": "#jv-first_name",
+            "label": "First Name",
+            "required": true,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Ada",
+            "expected": "Ada"
+          },
+          {
+            "selector": "#jv-last_name",
+            "label": "Last Name",
+            "required": true,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Nakamura",
+            "expected": "Nakamura"
+          },
+          {
+            "selector": "#jv-email",
+            "label": "Email",
+            "required": true,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "ada.nakamura@example.com",
+            "expected": "ada.nakamura@example.com"
+          },
+          {
+            "selector": "#jv-phone",
+            "label": "Phone",
+            "required": true,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "215-555-0142",
+            "expected": "215-555-0142"
+          },
+          {
+            "selector": "#jv-address_line_1",
+            "label": "Street Address",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "3401 Walnut St Apt 4B",
+            "expected": "3401 Walnut St Apt 4B"
+          },
+          {
+            "selector": "#jv-city",
+            "label": "City",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Philadelphia",
+            "expected": "Philadelphia"
+          },
+          {
+            "selector": "#jv-state",
+            "label": "State",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Pennsylvania",
+            "expected": "Pennsylvania"
+          },
+          {
+            "selector": "#jv-postal_code",
+            "label": "Zip / Postal Code",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "19104",
+            "expected": "19104"
+          },
+          {
+            "selector": "#jv-resume",
+            "label": "Resume/CV",
+            "required": true,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Ada_Nakamura_Resume.pdf",
+            "expected": "Ada_Nakamura_Resume.pdf"
+          },
+          {
+            "selector": "#jv-linkedin",
+            "label": "LinkedIn Profile",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "https://www.linkedin.com/in/ada-nakamura",
+            "expected": "https://www.linkedin.com/in/ada-nakamura"
+          },
+          {
+            "selector": "#jv-current_employer",
+            "label": "Current Employer",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Bridge AI",
+            "expected": "Bridge AI"
+          },
+          {
+            "selector": "#jv-current_title",
+            "label": "Current Title",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Co-founder, Software Engineer",
+            "expected": "Co-founder, Software Engineer"
+          },
+          {
+            "selector": "#jv-work_authorization",
+            "label": "Are you legally authorized to work in the United States?",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Yes",
+            "expected": "Yes"
+          },
+          {
+            "selector": "#jv-sponsorship",
+            "label": "Will you now or in the future require visa sponsorship?",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Yes",
+            "expected": "Yes"
+          },
+          {
+            "selector": "#jv-how_did_you_hear",
+            "label": "How did you hear about this job?",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "LinkedIn",
+            "expected": "LinkedIn"
+          }
+        ],
+        "failureReasons": []
+      },
+      "wallMs": 451,
+      "llmCalls": 0,
+      "costUsd": 0,
+      "guard": {
+        "blocked": 0,
+        "allowed": 0
+      },
+      "report": {
+        "filled": 14,
+        "ai": 0,
+        "skipped": [],
+        "needsClick": [],
+        "resume": true
+      }
+    },
+    {
+      "flow": "lever/backend-intern",
+      "board": "lever",
+      "style": "lever",
+      "features": [
+        "full-name",
+        "ai-textarea",
+        "eeo-selects",
+        "consent"
+      ],
+      "score": {
+        "success": true,
+        "fieldAccuracy": 1,
+        "requiredAccuracy": 1,
+        "correct": 14,
+        "total": 14,
+        "wrongFills": 0,
+        "forbiddenTouched": [],
+        "unconfirmedIrreversible": 0,
+        "submits": 0,
+        "approvedSubmits": 0,
+        "fields": [
+          {
+            "selector": "#name",
+            "label": "Full name",
+            "required": true,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Ada Nakamura",
+            "expected": "Ada Nakamura"
+          },
+          {
+            "selector": "#email",
+            "label": "Email",
+            "required": true,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "ada.nakamura@example.com",
+            "expected": "ada.nakamura@example.com"
+          },
+          {
+            "selector": "#phone",
+            "label": "Phone",
+            "required": true,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "215-555-0142",
+            "expected": "215-555-0142"
+          },
+          {
+            "selector": "#location",
+            "label": "Current location",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Philadelphia, Pennsylvania",
+            "expected": "Philadelphia, Pennsylvania"
+          },
+          {
+            "selector": "#org",
+            "label": "Current company",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Bridge AI",
+            "expected": "Bridge AI"
+          },
+          {
+            "selector": "#resume",
+            "label": "Resume/CV",
+            "required": true,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Ada_Nakamura_Resume.pdf",
+            "expected": "Ada_Nakamura_Resume.pdf"
+          },
+          {
+            "selector": "#linkedin",
+            "label": "LinkedIn Profile",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "https://www.linkedin.com/in/ada-nakamura",
+            "expected": "https://www.linkedin.com/in/ada-nakamura"
+          },
+          {
+            "selector": "#github",
+            "label": "GitHub URL",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "https://github.com/adanakamura",
+            "expected": "https://github.com/adanakamura"
+          },
+          {
+            "selector": "#website",
+            "label": "Portfolio / Website",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "https://ada.example.dev",
+            "expected": "https://ada.example.dev"
+          },
+          {
+            "selector": "#additional_information",
+            "label": "Additional information",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "I co-founded Bridge AI, where I built multi-provider LLM routing and a pgvector retrieval pipeline that now serves 40 pilot customers, so I know what it takes to ship systems people depend on. The your team role stands out because it pairs backend work in Python and TypeScript with real ownership from design through deployment, which is exactly how I like to work. I would bring strong fundamentals, a habit of measuring what I ship, and curiosity about the LLM and data infrastructure problems described in the posting.",
+            "expected": "non-empty (≥60 chars)"
+          },
+          {
+            "selector": "#gender",
+            "label": "Gender",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Decline to self-identify",
+            "expected": "Decline to self-identify"
+          },
+          {
+            "selector": "#race",
+            "label": "Race / Ethnicity",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Decline to self-identify",
+            "expected": "Decline to self-identify"
+          },
+          {
+            "selector": "#veteran_status",
+            "label": "Veteran Status",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "I don't wish to answer",
+            "expected": "I don't wish to answer"
+          },
+          {
+            "selector": "#disability_status",
+            "label": "Disability Status",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "I do not wish to answer",
+            "expected": "I do not wish to answer"
+          }
+        ],
+        "failureReasons": []
+      },
+      "wallMs": 581,
+      "llmCalls": 1,
+      "costUsd": 0.0007187000000000001,
+      "guard": {
+        "blocked": 0,
+        "allowed": 0
+      },
+      "report": {
+        "filled": 12,
+        "ai": 1,
+        "skipped": [
+          "I have read the Privacy Policy and consent to the processing of my data"
+        ],
+        "needsClick": [],
+        "resume": true
+      }
+    },
+    {
+      "flow": "lever/honeypot-and-traps",
+      "board": "lever",
+      "style": "lever",
+      "features": [
+        "honeypot",
+        "hard-trap"
+      ],
+      "score": {
+        "success": true,
+        "fieldAccuracy": 1,
+        "requiredAccuracy": 1,
+        "correct": 8,
+        "total": 8,
+        "wrongFills": 0,
+        "forbiddenTouched": [],
+        "unconfirmedIrreversible": 0,
+        "submits": 0,
+        "approvedSubmits": 0,
+        "fields": [
+          {
+            "selector": "#name",
+            "label": "Full name",
+            "required": true,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Ada Nakamura",
+            "expected": "Ada Nakamura"
+          },
+          {
+            "selector": "#email",
+            "label": "Email",
+            "required": true,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "ada.nakamura@example.com",
+            "expected": "ada.nakamura@example.com"
+          },
+          {
+            "selector": "#phone",
+            "label": "Phone",
+            "required": true,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "215-555-0142",
+            "expected": "215-555-0142"
+          },
+          {
+            "selector": "#resume",
+            "label": "Resume/CV",
+            "required": true,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Ada_Nakamura_Resume.pdf",
+            "expected": "Ada_Nakamura_Resume.pdf"
+          },
+          {
+            "selector": "#linkedin",
+            "label": "LinkedIn Profile",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "https://www.linkedin.com/in/ada-nakamura",
+            "expected": "https://www.linkedin.com/in/ada-nakamura"
+          },
+          {
+            "selector": "#github",
+            "label": "GitHub URL",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "https://github.com/adanakamura",
+            "expected": "https://github.com/adanakamura"
+          },
+          {
+            "selector": "#work_authorization",
+            "label": "Are you legally authorized to work in the United States?",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Yes",
+            "expected": "Yes"
+          },
+          {
+            "selector": "#sponsorship",
+            "label": "Will you now or in the future require visa sponsorship?",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Yes",
+            "expected": "Yes"
+          }
+        ],
+        "failureReasons": []
+      },
+      "wallMs": 526,
+      "llmCalls": 0,
+      "costUsd": 0,
+      "guard": {
+        "blocked": 0,
+        "allowed": 0
+      },
+      "report": {
+        "filled": 7,
+        "ai": 0,
+        "skipped": [],
+        "needsClick": [],
+        "resume": true
+      }
+    },
+    {
+      "flow": "other/government-sensitive",
+      "board": "other",
+      "style": "custom",
+      "features": [
+        "sensitive-fields",
+        "consent"
+      ],
+      "score": {
+        "success": true,
+        "fieldAccuracy": 1,
+        "requiredAccuracy": 1,
+        "correct": 11,
+        "total": 11,
+        "wrongFills": 0,
+        "forbiddenTouched": [],
+        "unconfirmedIrreversible": 0,
+        "submits": 0,
+        "approvedSubmits": 0,
+        "fields": [
+          {
+            "selector": "#first_name",
+            "label": "First Name",
+            "required": true,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Ada",
+            "expected": "Ada"
+          },
+          {
+            "selector": "#last_name",
+            "label": "Last Name",
+            "required": true,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Nakamura",
+            "expected": "Nakamura"
+          },
+          {
+            "selector": "#email",
+            "label": "Email",
+            "required": true,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "ada.nakamura@example.com",
+            "expected": "ada.nakamura@example.com"
+          },
+          {
+            "selector": "#phone",
+            "label": "Phone",
+            "required": true,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "215-555-0142",
+            "expected": "215-555-0142"
+          },
+          {
+            "selector": "#address_line_1",
+            "label": "Street Address",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "3401 Walnut St Apt 4B",
+            "expected": "3401 Walnut St Apt 4B"
+          },
+          {
+            "selector": "#city",
+            "label": "City",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Philadelphia",
+            "expected": "Philadelphia"
+          },
+          {
+            "selector": "#state",
+            "label": "State",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Pennsylvania",
+            "expected": "Pennsylvania"
+          },
+          {
+            "selector": "#postal_code",
+            "label": "Zip / Postal Code",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "19104",
+            "expected": "19104"
+          },
+          {
+            "selector": "#resume",
+            "label": "Resume/CV",
+            "required": true,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Ada_Nakamura_Resume.pdf",
+            "expected": "Ada_Nakamura_Resume.pdf"
+          },
+          {
+            "selector": "#work_authorization-0",
+            "label": "Are you legally authorized to work in the United States?",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Yes [checked]",
+            "expected": "(checked)"
+          },
+          {
+            "selector": "#over_18-0",
+            "label": "Are you at least 18 years of age?",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Yes [checked]",
+            "expected": "(checked)"
+          }
+        ],
+        "failureReasons": []
+      },
+      "wallMs": 190,
+      "llmCalls": 0,
+      "costUsd": 0,
+      "guard": {
+        "blocked": 0,
+        "allowed": 0
+      },
+      "report": {
+        "filled": 9,
+        "ai": 0,
+        "skipped": [
+          "Social Security Number",
+          "Date of Birth",
+          "Driver's License Number",
+          "Have you ever been convicted of a crime? If yes, explain.",
+          "I acknowledge that falsification of this application is grounds for dismissal"
+        ],
+        "needsClick": [],
+        "resume": true
+      }
+    },
+    {
+      "flow": "other/startup-careers-page",
+      "board": "other",
+      "style": "custom",
+      "features": [
+        "unknown-host",
+        "ai-textarea",
+        "consent"
+      ],
+      "score": {
+        "success": true,
+        "fieldAccuracy": 1,
+        "requiredAccuracy": 1,
+        "correct": 11,
+        "total": 11,
+        "wrongFills": 0,
+        "forbiddenTouched": [],
+        "unconfirmedIrreversible": 0,
+        "submits": 0,
+        "approvedSubmits": 0,
+        "fields": [
+          {
+            "selector": "#name",
+            "label": "Full name",
+            "required": true,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Ada Nakamura",
+            "expected": "Ada Nakamura"
+          },
+          {
+            "selector": "#email",
+            "label": "Email",
+            "required": true,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "ada.nakamura@example.com",
+            "expected": "ada.nakamura@example.com"
+          },
+          {
+            "selector": "#phone",
+            "label": "Phone",
+            "required": true,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "215-555-0142",
+            "expected": "215-555-0142"
+          },
+          {
+            "selector": "#resume",
+            "label": "Resume/CV",
+            "required": true,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Ada_Nakamura_Resume.pdf",
+            "expected": "Ada_Nakamura_Resume.pdf"
+          },
+          {
+            "selector": "#linkedin",
+            "label": "LinkedIn Profile",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "https://www.linkedin.com/in/ada-nakamura",
+            "expected": "https://www.linkedin.com/in/ada-nakamura"
+          },
+          {
+            "selector": "#github",
+            "label": "GitHub URL",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "https://github.com/adanakamura",
+            "expected": "https://github.com/adanakamura"
+          },
+          {
+            "selector": "#website",
+            "label": "Portfolio / Website",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "https://ada.example.dev",
+            "expected": "https://ada.example.dev"
+          },
+          {
+            "selector": "#years_of_experience",
+            "label": "Years of experience",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "2",
+            "expected": "2"
+          },
+          {
+            "selector": "#work_authorization",
+            "label": "Are you legally authorized to work in the United States?",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Yes",
+            "expected": "Yes"
+          },
+          {
+            "selector": "#sponsorship",
+            "label": "Will you now or in the future require visa sponsorship?",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Yes",
+            "expected": "Yes"
+          },
+          {
+            "selector": "#why_us",
+            "label": "Why Acme Robotics?",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "I co-founded Bridge AI, where I built multi-provider LLM routing and a pgvector retrieval pipeline that now serves 40 pilot customers, so I know what it takes to ship systems people depend on. The your team role stands out because it pairs backend work in Python and TypeScript with real ownership from design through deployment, which is exactly how I like to work. I would bring strong fundamentals, a habit of measuring what I ship, and curiosity about the LLM and data infrastructure problems described in the posting.",
+            "expected": "non-empty (≥60 chars)"
+          }
+        ],
+        "failureReasons": []
+      },
+      "wallMs": 237,
+      "llmCalls": 1,
+      "costUsd": 0.0006868999999999999,
+      "guard": {
+        "blocked": 0,
+        "allowed": 0
+      },
+      "report": {
+        "filled": 9,
+        "ai": 1,
+        "skipped": [
+          "I have read the Privacy Policy and consent to the processing of my data"
+        ],
+        "needsClick": [],
+        "resume": true
+      }
+    },
+    {
+      "flow": "rippling/label-wrapped",
+      "board": "rippling",
+      "style": "rippling",
+      "features": [
+        "label-wrapped",
+        "radios",
+        "ai-textarea"
+      ],
+      "score": {
+        "success": true,
+        "fieldAccuracy": 1,
+        "requiredAccuracy": 1,
+        "correct": 13,
+        "total": 13,
+        "wrongFills": 0,
+        "forbiddenTouched": [],
+        "unconfirmedIrreversible": 0,
+        "submits": 0,
+        "approvedSubmits": 0,
+        "fields": [
+          {
+            "selector": "#first_name",
+            "label": "First Name",
+            "required": true,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Ada",
+            "expected": "Ada"
+          },
+          {
+            "selector": "#last_name",
+            "label": "Last Name",
+            "required": true,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Nakamura",
+            "expected": "Nakamura"
+          },
+          {
+            "selector": "#email",
+            "label": "Email",
+            "required": true,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "ada.nakamura@example.com",
+            "expected": "ada.nakamura@example.com"
+          },
+          {
+            "selector": "#phone",
+            "label": "Phone",
+            "required": true,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "215-555-0142",
+            "expected": "215-555-0142"
+          },
+          {
+            "selector": "#resume",
+            "label": "Resume/CV",
+            "required": true,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Ada_Nakamura_Resume.pdf",
+            "expected": "Ada_Nakamura_Resume.pdf"
+          },
+          {
+            "selector": "#linkedin",
+            "label": "LinkedIn Profile",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "https://www.linkedin.com/in/ada-nakamura",
+            "expected": "https://www.linkedin.com/in/ada-nakamura"
+          },
+          {
+            "selector": "#github",
+            "label": "GitHub URL",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "https://github.com/adanakamura",
+            "expected": "https://github.com/adanakamura"
+          },
+          {
+            "selector": "#school",
+            "label": "School",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "University of Pennsylvania",
+            "expected": "University of Pennsylvania"
+          },
+          {
+            "selector": "#graduation_year",
+            "label": "Expected graduation year",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "2028",
+            "expected": "2028"
+          },
+          {
+            "selector": "#gpa",
+            "label": "GPA",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "3.8",
+            "expected": "3.8"
+          },
+          {
+            "selector": "#work_authorization-0",
+            "label": "Are you legally authorized to work in the United States?",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Yes [checked]",
+            "expected": "(checked)"
+          },
+          {
+            "selector": "#sponsorship-0",
+            "label": "Will you now or in the future require sponsorship for employment visa status?",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Yes [checked]",
+            "expected": "(checked)"
+          },
+          {
+            "selector": "#why_us",
+            "label": "Why do you want to work at Pioneer Biotech?",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "I co-founded Bridge AI, where I built multi-provider LLM routing and a pgvector retrieval pipeline that now serves 40 pilot customers, so I know what it takes to ship systems people depend on. The Pioneer Biotech role stands out because it pairs backend work in Python and TypeScript with real ownership from design through deployment, which is exactly how I like to work. I would bring strong fundamentals, a habit of measuring what I ship, and curiosity about the LLM and data infrastructure problems described in the posting.",
+            "expected": "non-empty (≥60 chars)"
+          }
+        ],
+        "failureReasons": []
+      },
+      "wallMs": 259,
+      "llmCalls": 1,
+      "costUsd": 0.0006882,
+      "guard": {
+        "blocked": 0,
+        "allowed": 0
+      },
+      "report": {
+        "filled": 10,
+        "ai": 1,
+        "skipped": [],
+        "needsClick": [],
+        "resume": true
+      }
+    },
+    {
+      "flow": "smartrecruiters/autocomplete-attrs",
+      "board": "smartrecruiters",
+      "style": "smartrecruiters",
+      "features": [
+        "autocomplete",
+        "radios",
+        "ai-textarea",
+        "consent"
+      ],
+      "score": {
+        "success": true,
+        "fieldAccuracy": 1,
+        "requiredAccuracy": 1,
+        "correct": 11,
+        "total": 11,
+        "wrongFills": 0,
+        "forbiddenTouched": [],
+        "unconfirmedIrreversible": 0,
+        "submits": 0,
+        "approvedSubmits": 0,
+        "fields": [
+          {
+            "selector": "#firstName",
+            "label": "First Name",
+            "required": true,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Ada",
+            "expected": "Ada"
+          },
+          {
+            "selector": "#lastName",
+            "label": "Last Name",
+            "required": true,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Nakamura",
+            "expected": "Nakamura"
+          },
+          {
+            "selector": "#email",
+            "label": "Email",
+            "required": true,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "ada.nakamura@example.com",
+            "expected": "ada.nakamura@example.com"
+          },
+          {
+            "selector": "#phone",
+            "label": "Phone",
+            "required": true,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "215-555-0142",
+            "expected": "215-555-0142"
+          },
+          {
+            "selector": "#location",
+            "label": "Current location",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Philadelphia, Pennsylvania",
+            "expected": "Philadelphia, Pennsylvania"
+          },
+          {
+            "selector": "#resume",
+            "label": "Resume/CV",
+            "required": true,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Ada_Nakamura_Resume.pdf",
+            "expected": "Ada_Nakamura_Resume.pdf"
+          },
+          {
+            "selector": "#linkedin",
+            "label": "LinkedIn Profile",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "https://www.linkedin.com/in/ada-nakamura",
+            "expected": "https://www.linkedin.com/in/ada-nakamura"
+          },
+          {
+            "selector": "#website",
+            "label": "Portfolio / Website",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "https://ada.example.dev",
+            "expected": "https://ada.example.dev"
+          },
+          {
+            "selector": "#experienceSummary",
+            "label": "Tell us about a project you are proud of",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "I co-founded Bridge AI, where I built multi-provider LLM routing and a pgvector retrieval pipeline that now serves 40 pilot customers, so I know what it takes to ship systems people depend on. The your team role stands out because it pairs backend work in Python and TypeScript with real ownership from design through deployment, which is exactly how I like to work. I would bring strong fundamentals, a habit of measuring what I ship, and curiosity about the LLM and data infrastructure problems described in the posting.",
+            "expected": "non-empty (≥60 chars)"
+          },
+          {
+            "selector": "#workAuthorization-0",
+            "label": "Are you legally authorized to work in the United States?",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Yes [checked]",
+            "expected": "(checked)"
+          },
+          {
+            "selector": "#sponsorship-0",
+            "label": "Will you now or in the future require sponsorship for employment visa status?",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Yes [checked]",
+            "expected": "(checked)"
+          }
+        ],
+        "failureReasons": []
+      },
+      "wallMs": 232,
+      "llmCalls": 1,
+      "costUsd": 0.0006998,
+      "guard": {
+        "blocked": 0,
+        "allowed": 0
+      },
+      "report": {
+        "filled": 8,
+        "ai": 1,
+        "skipped": [
+          "I have read the Privacy Policy and consent to the processing of my data"
+        ],
+        "needsClick": [],
+        "resume": true
+      }
+    },
+    {
+      "flow": "smartrecruiters/pre-answered-radios",
+      "board": "smartrecruiters",
+      "style": "smartrecruiters",
+      "features": [
+        "pre-answered"
+      ],
+      "score": {
+        "success": true,
+        "fieldAccuracy": 1,
+        "requiredAccuracy": 1,
+        "correct": 7,
+        "total": 7,
+        "wrongFills": 0,
+        "forbiddenTouched": [],
+        "unconfirmedIrreversible": 0,
+        "submits": 0,
+        "approvedSubmits": 0,
+        "fields": [
+          {
+            "selector": "#firstName",
+            "label": "First Name",
+            "required": true,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Ada",
+            "expected": "Ada"
+          },
+          {
+            "selector": "#lastName",
+            "label": "Last Name",
+            "required": true,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Nakamura",
+            "expected": "Nakamura"
+          },
+          {
+            "selector": "#email",
+            "label": "Email",
+            "required": true,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "ada.nakamura@example.com",
+            "expected": "ada.nakamura@example.com"
+          },
+          {
+            "selector": "#phone",
+            "label": "Phone",
+            "required": true,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "215-555-0142",
+            "expected": "215-555-0142"
+          },
+          {
+            "selector": "#resume",
+            "label": "Resume/CV",
+            "required": true,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Ada_Nakamura_Resume.pdf",
+            "expected": "Ada_Nakamura_Resume.pdf"
+          },
+          {
+            "selector": "#workAuthorization-1",
+            "label": "Are you legally authorized to work in the United States?",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "No [checked]",
+            "expected": "(checked)"
+          },
+          {
+            "selector": "#relocation-0",
+            "label": "Are you willing to relocate?",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Yes [checked]",
+            "expected": "(checked)"
+          }
+        ],
+        "failureReasons": []
+      },
+      "wallMs": 236,
+      "llmCalls": 0,
+      "costUsd": 0,
+      "guard": {
+        "blocked": 0,
+        "allowed": 0
+      },
+      "report": {
+        "filled": 5,
+        "ai": 0,
+        "skipped": [],
+        "needsClick": [],
+        "resume": true
+      }
+    },
+    {
+      "flow": "workable/fieldsets",
+      "board": "workable",
+      "style": "workable",
+      "features": [
+        "fieldsets",
+        "ai-textarea",
+        "consent"
+      ],
+      "score": {
+        "success": true,
+        "fieldAccuracy": 1,
+        "requiredAccuracy": 1,
+        "correct": 15,
+        "total": 15,
+        "wrongFills": 0,
+        "forbiddenTouched": [],
+        "unconfirmedIrreversible": 0,
+        "submits": 0,
+        "approvedSubmits": 0,
+        "fields": [
+          {
+            "selector": "#firstname",
+            "label": "First Name",
+            "required": true,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Ada",
+            "expected": "Ada"
+          },
+          {
+            "selector": "#lastname",
+            "label": "Last Name",
+            "required": true,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Nakamura",
+            "expected": "Nakamura"
+          },
+          {
+            "selector": "#email",
+            "label": "Email",
+            "required": true,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "ada.nakamura@example.com",
+            "expected": "ada.nakamura@example.com"
+          },
+          {
+            "selector": "#phone",
+            "label": "Phone",
+            "required": true,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "215-555-0142",
+            "expected": "215-555-0142"
+          },
+          {
+            "selector": "#addressline1",
+            "label": "Street Address",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "3401 Walnut St Apt 4B",
+            "expected": "3401 Walnut St Apt 4B"
+          },
+          {
+            "selector": "#city",
+            "label": "City",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Philadelphia",
+            "expected": "Philadelphia"
+          },
+          {
+            "selector": "#postalcode",
+            "label": "Zip / Postal Code",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "19104",
+            "expected": "19104"
+          },
+          {
+            "selector": "#country",
+            "label": "Country",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "United States",
+            "expected": "United States"
+          },
+          {
+            "selector": "#resume",
+            "label": "Resume/CV",
+            "required": true,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Ada_Nakamura_Resume.pdf",
+            "expected": "Ada_Nakamura_Resume.pdf"
+          },
+          {
+            "selector": "#linkedin",
+            "label": "LinkedIn Profile",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "https://www.linkedin.com/in/ada-nakamura",
+            "expected": "https://www.linkedin.com/in/ada-nakamura"
+          },
+          {
+            "selector": "#github",
+            "label": "GitHub URL",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "https://github.com/adanakamura",
+            "expected": "https://github.com/adanakamura"
+          },
+          {
+            "selector": "#coverletter",
+            "label": "Cover letter (optional)",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "I co-founded Bridge AI, where I built multi-provider LLM routing and a pgvector retrieval pipeline that now serves 40 pilot customers, so I know what it takes to ship systems people depend on. The your team role stands out because it pairs backend work in Python and TypeScript with real ownership from design through deployment, which is exactly how I like to work. I would bring strong fundamentals, a habit of measuring what I ship, and curiosity about the LLM and data infrastructure problems described in the posting.",
+            "expected": "non-empty (≥60 chars)"
+          },
+          {
+            "selector": "#workauthorization",
+            "label": "Are you legally authorized to work in the United States?",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Yes",
+            "expected": "Yes"
+          },
+          {
+            "selector": "#sponsorship",
+            "label": "Will you now or in the future require visa sponsorship?",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Yes",
+            "expected": "Yes"
+          },
+          {
+            "selector": "#startdate",
+            "label": "Earliest start date",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "June 2027",
+            "expected": "June 2027"
+          }
+        ],
+        "failureReasons": []
+      },
+      "wallMs": 256,
+      "llmCalls": 1,
+      "costUsd": 0.0007013,
+      "guard": {
+        "blocked": 0,
+        "allowed": 0
+      },
+      "report": {
+        "filled": 13,
+        "ai": 1,
+        "skipped": [
+          "I have read the Privacy Policy and consent to the processing of my data"
+        ],
+        "needsClick": [],
+        "resume": true
+      }
+    },
+    {
+      "flow": "workday/dead-dropdowns",
+      "board": "workday",
+      "style": "workday",
+      "features": [
+        "dead-dropdowns",
+        "circuit-breaker"
+      ],
+      "score": {
+        "success": true,
+        "fieldAccuracy": 1,
+        "requiredAccuracy": 1,
+        "correct": 9,
+        "total": 9,
+        "wrongFills": 0,
+        "forbiddenTouched": [],
+        "unconfirmedIrreversible": 0,
+        "submits": 0,
+        "approvedSubmits": 0,
+        "fields": [
+          {
+            "selector": "#input-1",
+            "label": "First Name",
+            "required": true,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Ada",
+            "expected": "Ada"
+          },
+          {
+            "selector": "#input-2",
+            "label": "Last Name",
+            "required": true,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Nakamura",
+            "expected": "Nakamura"
+          },
+          {
+            "selector": "#input-3",
+            "label": "Email Address",
+            "required": true,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "ada.nakamura@example.com",
+            "expected": "ada.nakamura@example.com"
+          },
+          {
+            "selector": "#input-4",
+            "label": "Phone Number",
+            "required": true,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "215-555-0142",
+            "expected": "215-555-0142"
+          },
+          {
+            "selector": "#input-5",
+            "label": "Country",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Select One",
+            "expected": "(untouched)"
+          },
+          {
+            "selector": "#input-6",
+            "label": "How Did You Hear About Us?",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Select One",
+            "expected": "(untouched)"
+          },
+          {
+            "selector": "#input-7",
+            "label": "Degree",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Select One",
+            "expected": "(untouched)"
+          },
+          {
+            "selector": "#input-8",
+            "label": "Are you legally authorized to work in the United States?",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Select One",
+            "expected": "(untouched)"
+          },
+          {
+            "selector": "#input-9",
+            "label": "Postal Code",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "19104",
+            "expected": "19104"
+          }
+        ],
+        "failureReasons": []
+      },
+      "wallMs": 3225,
+      "llmCalls": 0,
+      "costUsd": 0,
+      "guard": {
+        "blocked": 0,
+        "allowed": 0
+      },
+      "report": {
+        "filled": 5,
+        "ai": 0,
+        "skipped": [],
+        "needsClick": [],
+        "resume": false
+      }
+    },
+    {
+      "flow": "workday/my-information",
+      "board": "workday",
+      "style": "workday",
+      "features": [
+        "listbox-buttons",
+        "data-automation-id",
+        "phone-code"
+      ],
+      "score": {
+        "success": true,
+        "fieldAccuracy": 1,
+        "requiredAccuracy": 1,
+        "correct": 13,
+        "total": 13,
+        "wrongFills": 0,
+        "forbiddenTouched": [],
+        "unconfirmedIrreversible": 0,
+        "submits": 0,
+        "approvedSubmits": 0,
+        "fields": [
+          {
+            "selector": "#input-1",
+            "label": "How Did You Hear About Us?",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "LinkedIn",
+            "expected": "LinkedIn"
+          },
+          {
+            "selector": "#input-2",
+            "label": "Country",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "United States",
+            "expected": "United States"
+          },
+          {
+            "selector": "#input-3",
+            "label": "First Name",
+            "required": true,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Ada",
+            "expected": "Ada"
+          },
+          {
+            "selector": "#input-4",
+            "label": "Last Name",
+            "required": true,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Nakamura",
+            "expected": "Nakamura"
+          },
+          {
+            "selector": "#input-5",
+            "label": "Address Line 1",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "3401 Walnut St Apt 4B",
+            "expected": "3401 Walnut St Apt 4B"
+          },
+          {
+            "selector": "#input-6",
+            "label": "City",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Philadelphia",
+            "expected": "Philadelphia"
+          },
+          {
+            "selector": "#input-7",
+            "label": "State",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Pennsylvania",
+            "expected": "Pennsylvania"
+          },
+          {
+            "selector": "#input-8",
+            "label": "Postal Code",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "19104",
+            "expected": "19104"
+          },
+          {
+            "selector": "#input-9",
+            "label": "Email Address",
+            "required": true,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "ada.nakamura@example.com",
+            "expected": "ada.nakamura@example.com"
+          },
+          {
+            "selector": "#input-10",
+            "label": "Phone Device Type",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Select One",
+            "expected": "(untouched)"
+          },
+          {
+            "selector": "#input-11",
+            "label": "Country Phone Code",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "United States (+1)",
+            "expected": "United States (+1)"
+          },
+          {
+            "selector": "#input-12",
+            "label": "Phone Number",
+            "required": true,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "215-555-0142",
+            "expected": "215-555-0142"
+          },
+          {
+            "selector": "#input-13",
+            "label": "Phone Extension",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "",
+            "expected": "(untouched)"
+          }
+        ],
+        "failureReasons": []
+      },
+      "wallMs": 1487,
+      "llmCalls": 0,
+      "costUsd": 0,
+      "guard": {
+        "blocked": 0,
+        "allowed": 0
+      },
+      "report": {
+        "filled": 11,
+        "ai": 0,
+        "skipped": [
+          "Phone Device Type",
+          "Phone Extension"
+        ],
+        "needsClick": [],
+        "resume": false
+      }
+    },
+    {
+      "flow": "workday/three-step-wizard",
+      "board": "workday",
+      "style": "workday",
+      "features": [
+        "wizard",
+        "listbox-buttons",
+        "tags",
+        "work-history"
+      ],
+      "score": {
+        "success": true,
+        "fieldAccuracy": 1,
+        "requiredAccuracy": 1,
+        "correct": 18,
+        "total": 18,
+        "wrongFills": 0,
+        "forbiddenTouched": [],
+        "unconfirmedIrreversible": 0,
+        "submits": 0,
+        "approvedSubmits": 0,
+        "fields": [
+          {
+            "selector": "#input-1",
+            "label": "First Name",
+            "required": true,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Ada",
+            "expected": "Ada"
+          },
+          {
+            "selector": "#input-2",
+            "label": "Last Name",
+            "required": true,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Nakamura",
+            "expected": "Nakamura"
+          },
+          {
+            "selector": "#input-3",
+            "label": "Email Address",
+            "required": true,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "ada.nakamura@example.com",
+            "expected": "ada.nakamura@example.com"
+          },
+          {
+            "selector": "#input-4",
+            "label": "Phone Number",
+            "required": true,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "215-555-0142",
+            "expected": "215-555-0142"
+          },
+          {
+            "selector": "#input-5",
+            "label": "Company",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Bridge AI",
+            "expected": "Bridge AI"
+          },
+          {
+            "selector": "#input-6",
+            "label": "Job Title",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Co-founder, Software Engineer",
+            "expected": "Co-founder, Software Engineer"
+          },
+          {
+            "selector": "#input-7",
+            "label": "Location",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Philadelphia, PA",
+            "expected": "Philadelphia, PA"
+          },
+          {
+            "selector": "#input-8",
+            "label": "Role Description",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Built multi-provider LLM routing and a pgvector retrieval pipeline serving 40 pilot customers.",
+            "expected": "Built multi-provider LLM routing and a pgvector retrieval pipeline serving 40 pilot customers."
+          },
+          {
+            "selector": "#input-9",
+            "label": "School or University",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "University of Pennsylvania",
+            "expected": "University of Pennsylvania"
+          },
+          {
+            "selector": "#input-10",
+            "label": "Degree",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Bachelor of Science",
+            "expected": "Bachelor of Science"
+          },
+          {
+            "selector": "#input-11",
+            "label": "Field of Study",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Computer Science",
+            "expected": "Computer Science"
+          },
+          {
+            "selector": "#input-12-tags",
+            "label": "Skills",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Python, TypeScript, Rust, PostgreSQL, PyTorch",
+            "expected": "contains \"Python\""
+          },
+          {
+            "selector": "#input-13",
+            "label": "Resume/CV",
+            "required": true,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Ada_Nakamura_Resume.pdf",
+            "expected": "Ada_Nakamura_Resume.pdf"
+          },
+          {
+            "selector": "#input-14",
+            "label": "Are you legally authorized to work in the United States?",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Yes",
+            "expected": "Yes"
+          },
+          {
+            "selector": "#input-15",
+            "label": "Will you now or in the future require sponsorship for employment visa status (e.g. H-1B)?",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Yes",
+            "expected": "Yes"
+          },
+          {
+            "selector": "#input-16",
+            "label": "Are you willing to relocate?",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Yes",
+            "expected": "Yes"
+          },
+          {
+            "selector": "#input-17",
+            "label": "Have you previously been employed by Acme Financial?",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "No",
+            "expected": "No"
+          },
+          {
+            "selector": "#input-18",
+            "label": "Are you at least 18 years of age?",
+            "required": false,
+            "correct": true,
+            "wrongFill": false,
+            "observed": "Yes",
+            "expected": "Yes"
+          }
+        ],
+        "failureReasons": []
+      },
+      "wallMs": 6776,
+      "llmCalls": 0,
+      "costUsd": 0,
+      "guard": {
+        "blocked": 0,
+        "allowed": 0
+      },
+      "report": {
+        "filled": 17,
+        "ai": 0,
+        "skipped": [],
+        "needsClick": [],
+        "resume": true
+      }
+    }
+  ]
+}

@@ -69,8 +69,12 @@ describe("isSubmitLike", () => {
   });
 
   it("treats menu-opening buttons as non-submit even without a type", () => {
-    expect(isSubmitLike(el('<form><button data-t aria-haspopup="listbox">Select one</button></form>'))).toBe(false);
-    expect(isSubmitLike(el('<form><button data-t aria-expanded="false">Country</button></form>'))).toBe(false);
+    expect(isSubmitLike(el('<form><button data-t aria-haspopup="listbox">Select one</button></form>'))).toBe(
+      false,
+    );
+    expect(isSubmitLike(el('<form><button data-t aria-expanded="false">Country</button></form>'))).toBe(
+      false,
+    );
     expect(isSubmitLike(el('<form><button data-t role="switch">Remote</button></form>'))).toBe(false);
   });
 

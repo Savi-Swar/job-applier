@@ -1,0 +1,14 @@
+{
+  "board": "greenhouse",
+  "style": "greenhouse-react",
+  "host": "job-boards.greenhouse.io",
+  "slug": "combobox-async-school",
+  "title": "Data Platform Intern at Lumen Analytics",
+  "features": ["async-combobox"],
+  "steps": [
+    {
+      "action": "fill"
+    }
+  ],
+  "generated": "eval/gen/flows.ts"
+}

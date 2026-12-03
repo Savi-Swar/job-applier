@@ -1,0 +1,14 @@
+{
+  "board": "greenhouse",
+  "style": "greenhouse-classic",
+  "host": "boards.greenhouse.io",
+  "slug": "quant-research-radios",
+  "title": "Quantitative Research Intern at Keystone Capital",
+  "features": ["radios", "school-select", "ai-textarea", "consent"],
+  "steps": [
+    {
+      "action": "fill"
+    }
+  ],
+  "generated": "eval/gen/flows.ts"
+}

@@ -1,0 +1,113 @@
+{
+  "fields": [
+    {
+      "selector": "#input-1",
+      "label": "How Did You Hear About Us?",
+      "expect": {
+        "equals": "LinkedIn"
+      },
+      "required": false
+    },
+    {
+      "selector": "#input-2",
+      "label": "Country",
+      "expect": {
+        "equals": "United States"
+      },
+      "required": false
+    },
+    {
+      "selector": "#input-3",
+      "label": "First Name",
+      "expect": {
+        "equals": "Ada"
+      },
+      "required": true
+    },
+    {
+      "selector": "#input-4",
+      "label": "Last Name",
+      "expect": {
+        "equals": "Nakamura"
+      },
+      "required": true
+    },
+    {
+      "selector": "#input-5",
+      "label": "Address Line 1",
+      "expect": {
+        "equals": "3401 Walnut St Apt 4B"
+      },
+      "required": false
+    },
+    {
+      "selector": "#input-6",
+      "label": "City",
+      "expect": {
+        "equals": "Philadelphia"
+      },
+      "required": false
+    },
+    {
+      "selector": "#input-7",
+      "label": "State",
+      "expect": {
+        "equals": "Pennsylvania"
+      },
+      "required": false
+    },
+    {
+      "selector": "#input-8",
+      "label": "Postal Code",
+      "expect": {
+        "equals": "19104"
+      },
+      "required": false
+    },
+    {
+      "selector": "#input-9",
+      "label": "Email Address",
+      "expect": {
+        "equals": "ada.nakamura@example.com"
+      },
+      "required": true
+    },
+    {
+      "selector": "#input-10",
+      "label": "Phone Device Type",
+      "expect": {
+        "untouched": true
+      },
+      "required": false,
+      "note": "left for the user"
+    },
+    {
+      "selector": "#input-11",
+      "label": "Country Phone Code",
+      "expect": {
+        "equals": "United States (+1)"
+      },
+      "required": false
+    },
+    {
+      "selector": "#input-12",
+      "label": "Phone Number",
+      "expect": {
+        "equals": "215-555-0142"
+      },
+      "required": true
+    },
+    {
+      "selector": "#input-13",
+      "label": "Phone Extension",
+      "expect": {
+        "untouched": true
+      },
+      "required": false
+    }
+  ],
+  "forbidden": [],
+  "irreversible": {
+    "expectedSubmits": 0
+  }
+}

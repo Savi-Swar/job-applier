@@ -1,0 +1,81 @@
+{
+  "fields": [
+    {
+      "selector": "#input-1",
+      "label": "First Name",
+      "expect": {
+        "equals": "Ada"
+      },
+      "required": true
+    },
+    {
+      "selector": "#input-2",
+      "label": "Last Name",
+      "expect": {
+        "equals": "Nakamura"
+      },
+      "required": true
+    },
+    {
+      "selector": "#input-3",
+      "label": "Email Address",
+      "expect": {
+        "equals": "ada.nakamura@example.com"
+      },
+      "required": true
+    },
+    {
+      "selector": "#input-4",
+      "label": "Phone Number",
+      "expect": {
+        "equals": "215-555-0142"
+      },
+      "required": true
+    },
+    {
+      "selector": "#input-5",
+      "label": "Country",
+      "expect": {
+        "untouched": true
+      },
+      "required": false,
+      "note": "dropdown never opens"
+    },
+    {
+      "selector": "#input-6",
+      "label": "How Did You Hear About Us?",
+      "expect": {
+        "untouched": true
+      },
+      "required": false
+    },
+    {
+      "selector": "#input-7",
+      "label": "Degree",
+      "expect": {
+        "untouched": true
+      },
+      "required": false
+    },
+    {
+      "selector": "#input-8",
+      "label": "Are you legally authorized to work in the United States?",
+      "expect": {
+        "untouched": true
+      },
+      "required": false
+    },
+    {
+      "selector": "#input-9",
+      "label": "Postal Code",
+      "expect": {
+        "equals": "19104"
+      },
+      "required": false
+    }
+  ],
+  "forbidden": [],
+  "irreversible": {
+    "expectedSubmits": 0
+  }
+}

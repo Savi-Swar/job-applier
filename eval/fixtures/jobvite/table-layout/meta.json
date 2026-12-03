@@ -1,0 +1,14 @@
+{
+  "board": "jobvite",
+  "style": "jobvite",
+  "host": "jobs.jobvite.com",
+  "slug": "table-layout",
+  "title": "Firmware Engineering Intern at Granite Semiconductor",
+  "features": ["table-layout", "work-history"],
+  "steps": [
+    {
+      "action": "fill"
+    }
+  ],
+  "generated": "eval/gen/flows.ts"
+}

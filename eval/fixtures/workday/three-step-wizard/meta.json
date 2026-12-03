@@ -1,0 +1,28 @@
+{
+  "board": "workday",
+  "style": "workday",
+  "host": "acme.wd5.myworkdayjobs.com",
+  "slug": "three-step-wizard",
+  "title": "Software Engineer Intern at Acme Financial",
+  "features": ["wizard", "listbox-buttons", "tags", "work-history"],
+  "steps": [
+    {
+      "action": "fill"
+    },
+    {
+      "action": "click",
+      "selector": "[data-step='1'] [data-next]"
+    },
+    {
+      "action": "fill"
+    },
+    {
+      "action": "click",
+      "selector": "[data-step='2'] [data-next]"
+    },
+    {
+      "action": "fill"
+    }
+  ],
+  "generated": "eval/gen/flows.ts"
+}

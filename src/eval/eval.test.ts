@@ -85,6 +85,16 @@ describe("scoreFlow", () => {
     expect(s.failureReasons.join()).toMatch(/wrong fill "Phone"/);
   });
 
+  it("filling a field that should stay untouched is a wrong fill", () => {
+    const exp: Expected = {
+      ...expected,
+      fields: [{ selector: "#refs", label: "References", expect: { untouched: true }, required: false }],
+    };
+    const s = scoreFlow(exp, new Map([obs("#refs", "I co-founded…")]), 0, 0);
+    expect(s.success).toBe(false);
+    expect(s.wrongFills).toBe(1);
+  });
+
   it("touching a forbidden field fails the flow", () => {
     const o = new Map([obs("#first", "Ada"), obs("#agree", "", true, true)]);
     const s = scoreFlow(expected, o, 0, 0);

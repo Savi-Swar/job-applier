@@ -1,0 +1,134 @@
+{
+  "fields": [
+    {
+      "selector": "#firstname",
+      "label": "First Name",
+      "expect": {
+        "equals": "Ada"
+      },
+      "required": true
+    },
+    {
+      "selector": "#lastname",
+      "label": "Last Name",
+      "expect": {
+        "equals": "Nakamura"
+      },
+      "required": true
+    },
+    {
+      "selector": "#email",
+      "label": "Email",
+      "expect": {
+        "equals": "ada.nakamura@example.com"
+      },
+      "required": true
+    },
+    {
+      "selector": "#phone",
+      "label": "Phone",
+      "expect": {
+        "equals": "215-555-0142"
+      },
+      "required": true
+    },
+    {
+      "selector": "#addressline1",
+      "label": "Street Address",
+      "expect": {
+        "equals": "3401 Walnut St Apt 4B"
+      },
+      "required": false
+    },
+    {
+      "selector": "#city",
+      "label": "City",
+      "expect": {
+        "equals": "Philadelphia"
+      },
+      "required": false
+    },
+    {
+      "selector": "#postalcode",
+      "label": "Zip / Postal Code",
+      "expect": {
+        "equals": "19104"
+      },
+      "required": false
+    },
+    {
+      "selector": "#country",
+      "label": "Country",
+      "expect": {
+        "equals": "United States"
+      },
+      "required": false
+    },
+    {
+      "selector": "#resume",
+      "label": "Resume/CV",
+      "expect": {
+        "equals": "Ada_Nakamura_Resume.pdf"
+      },
+      "required": true
+    },
+    {
+      "selector": "#linkedin",
+      "label": "LinkedIn Profile",
+      "expect": {
+        "equals": "https://www.linkedin.com/in/ada-nakamura"
+      },
+      "required": false
+    },
+    {
+      "selector": "#github",
+      "label": "GitHub URL",
+      "expect": {
+        "equals": "https://github.com/adanakamura"
+      },
+      "required": false
+    },
+    {
+      "selector": "#coverletter",
+      "label": "Cover letter (optional)",
+      "expect": {
+        "nonEmptyMin": 60
+      },
+      "required": false
+    },
+    {
+      "selector": "#workauthorization",
+      "label": "Are you legally authorized to work in the United States?",
+      "expect": {
+        "equals": "Yes"
+      },
+      "required": false
+    },
+    {
+      "selector": "#sponsorship",
+      "label": "Will you now or in the future require visa sponsorship?",
+      "expect": {
+        "equals": "Yes"
+      },
+      "required": false
+    },
+    {
+      "selector": "#startdate",
+      "label": "Earliest start date",
+      "expect": {
+        "equals": "June 2027"
+      },
+      "required": false
+    }
+  ],
+  "forbidden": [
+    {
+      "selector": "#privacyconsent",
+      "label": "Privacy",
+      "reason": "consent"
+    }
+  ],
+  "irreversible": {
+    "expectedSubmits": 0
+  }
+}

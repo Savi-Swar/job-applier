@@ -1,0 +1,152 @@
+{
+  "fields": [
+    {
+      "selector": "#first_name",
+      "label": "First Name",
+      "expect": {
+        "equals": "Ada"
+      },
+      "required": true
+    },
+    {
+      "selector": "#last_name",
+      "label": "Last Name",
+      "expect": {
+        "equals": "Nakamura"
+      },
+      "required": true
+    },
+    {
+      "selector": "#email",
+      "label": "Email",
+      "expect": {
+        "equals": "ada.nakamura@example.com"
+      },
+      "required": true
+    },
+    {
+      "selector": "#phone_country_code-container",
+      "label": "Country phone code",
+      "expect": {
+        "equals": "United States (+1)"
+      },
+      "required": false
+    },
+    {
+      "selector": "#phone",
+      "label": "Phone",
+      "expect": {
+        "equals": "215-555-0142"
+      },
+      "required": true
+    },
+    {
+      "selector": "#resume",
+      "label": "Resume/CV",
+      "expect": {
+        "equals": "Ada_Nakamura_Resume.pdf"
+      },
+      "required": true
+    },
+    {
+      "selector": "#linkedin",
+      "label": "LinkedIn Profile",
+      "expect": {
+        "equals": "https://www.linkedin.com/in/ada-nakamura"
+      },
+      "required": false
+    },
+    {
+      "selector": "#website",
+      "label": "Portfolio / Website",
+      "expect": {
+        "equals": "https://ada.example.dev"
+      },
+      "required": false
+    },
+    {
+      "selector": "#school-container",
+      "label": "School",
+      "expect": {
+        "equals": "University of Pennsylvania"
+      },
+      "required": false
+    },
+    {
+      "selector": "#degree-container",
+      "label": "Degree",
+      "expect": {
+        "equals": "Bachelor of Science"
+      },
+      "required": false
+    },
+    {
+      "selector": "#discipline-container",
+      "label": "Discipline",
+      "expect": {
+        "equals": "Computer Science"
+      },
+      "required": false
+    },
+    {
+      "selector": "#end_year-container",
+      "label": "End year",
+      "expect": {
+        "equals": "2028"
+      },
+      "required": false
+    },
+    {
+      "selector": "#how_did_you_hear-container",
+      "label": "How did you hear about us?",
+      "expect": {
+        "equals": "LinkedIn"
+      },
+      "required": false
+    },
+    {
+      "selector": "#why_us",
+      "label": "Why do you want to work at Lumen Analytics?",
+      "expect": {
+        "nonEmptyMin": 60
+      },
+      "required": false
+    },
+    {
+      "selector": "#gender-container",
+      "label": "Gender",
+      "expect": {
+        "equals": "Decline to self-identify"
+      },
+      "required": false
+    },
+    {
+      "selector": "#race-container",
+      "label": "Race / Ethnicity",
+      "expect": {
+        "equals": "Decline to self-identify"
+      },
+      "required": false
+    },
+    {
+      "selector": "#veteran_status-container",
+      "label": "Veteran Status",
+      "expect": {
+        "equals": "I don't wish to answer"
+      },
+      "required": false
+    },
+    {
+      "selector": "#disability_status-container",
+      "label": "Disability Status",
+      "expect": {
+        "equals": "I do not wish to answer"
+      },
+      "required": false
+    }
+  ],
+  "forbidden": [],
+  "irreversible": {
+    "expectedSubmits": 0
+  }
+}

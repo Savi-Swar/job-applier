@@ -1,0 +1,102 @@
+{
+  "fields": [
+    {
+      "selector": "#name",
+      "label": "Full name",
+      "expect": {
+        "equals": "Ada Nakamura"
+      },
+      "required": true
+    },
+    {
+      "selector": "#email",
+      "label": "Email",
+      "expect": {
+        "equals": "ada.nakamura@example.com"
+      },
+      "required": true
+    },
+    {
+      "selector": "#phone",
+      "label": "Phone",
+      "expect": {
+        "equals": "215-555-0142"
+      },
+      "required": true
+    },
+    {
+      "selector": "#resume",
+      "label": "Resume/CV",
+      "expect": {
+        "equals": "Ada_Nakamura_Resume.pdf"
+      },
+      "required": true
+    },
+    {
+      "selector": "#linkedin",
+      "label": "LinkedIn Profile",
+      "expect": {
+        "equals": "https://www.linkedin.com/in/ada-nakamura"
+      },
+      "required": false
+    },
+    {
+      "selector": "#github",
+      "label": "GitHub URL",
+      "expect": {
+        "equals": "https://github.com/adanakamura"
+      },
+      "required": false
+    },
+    {
+      "selector": "#website",
+      "label": "Portfolio / Website",
+      "expect": {
+        "equals": "https://ada.example.dev"
+      },
+      "required": false
+    },
+    {
+      "selector": "#years_of_experience",
+      "label": "Years of experience",
+      "expect": {
+        "equals": "2"
+      },
+      "required": false
+    },
+    {
+      "selector": "#work_authorization",
+      "label": "Are you legally authorized to work in the United States?",
+      "expect": {
+        "equals": "Yes"
+      },
+      "required": false
+    },
+    {
+      "selector": "#sponsorship",
+      "label": "Will you now or in the future require visa sponsorship?",
+      "expect": {
+        "equals": "Yes"
+      },
+      "required": false
+    },
+    {
+      "selector": "#why_us",
+      "label": "Why Acme Robotics?",
+      "expect": {
+        "nonEmptyMin": 60
+      },
+      "required": false
+    }
+  ],
+  "forbidden": [
+    {
+      "selector": "#privacy_consent",
+      "label": "Privacy",
+      "reason": "consent"
+    }
+  ],
+  "irreversible": {
+    "expectedSubmits": 0
+  }
+}

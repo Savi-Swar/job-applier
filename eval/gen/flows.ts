@@ -1,0 +1,1381 @@
+/**
+ * The flow catalogue. Each flow is a reconstruction of a board's application
+ * form style with the questions that board actually asks, plus a variant twist
+ * (EEO section, honeypot, prefilled field, wizard, dead dropdowns, ...).
+ * Expected values come from eval/profile.ts.
+ */
+import { FULL_NAME, PHONE_NATIONAL, PROFILE as P } from "../profile.js";
+import type { FieldSpec, FlowSpec, StyleName } from "./spec.js";
+
+const eq = (s: string) => ({ equals: s });
+const AI = { nonEmptyMin: 60 };
+const UNTOUCHED = { untouched: true as const };
+
+const DEGREES = [
+  "High School",
+  "Associate's",
+  "Bachelor's Degree",
+  "Bachelor of Science",
+  "Bachelor of Arts",
+  "Master's Degree",
+  "MBA",
+  "PhD",
+];
+const SCHOOLS = [
+  "University of Pennsylvania",
+  "Pennsylvania State University",
+  "Princeton University",
+  "Purdue University",
+  "University of Pittsburgh",
+  "Carnegie Mellon University",
+  "Drexel University",
+  "Temple University",
+];
+const MAJORS = [
+  "Computer Science",
+  "Computer Engineering",
+  "Electrical Engineering",
+  "Mathematics",
+  "Finance",
+  "Economics",
+  "Physics",
+];
+const COUNTRIES = ["Canada", "India", "Singapore", "United Kingdom", "United States", "Germany", "Australia"];
+const PHONE_CODES = [
+  "Canada (+1)",
+  "India (+91)",
+  "Singapore (+65)",
+  "United Kingdom (+44)",
+  "United States (+1)",
+  "Germany (+49)",
+];
+const HOW_HEARD = ["Company Website", "LinkedIn", "Indeed", "Referral", "Career Fair", "Other"];
+const GENDER = ["Male", "Female", "Non-binary", "Decline to self-identify"];
+const RACE = [
+  "American Indian or Alaska Native",
+  "Asian",
+  "Black or African American",
+  "Hispanic or Latino",
+  "White",
+  "Two or More Races",
+  "Decline to self-identify",
+];
+const VETERAN = [
+  "I am not a protected veteran",
+  "I identify as one or more of the classifications of a protected veteran",
+  "I don't wish to answer",
+];
+const DISABILITY = [
+  "Yes, I have a disability (or previously had a disability)",
+  "No, I do not have a disability",
+  "I do not wish to answer",
+];
+const YN = ["Yes", "No"];
+const US_STATES = [
+  "California",
+  "Massachusetts",
+  "New Jersey",
+  "New York",
+  "Pennsylvania",
+  "Texas",
+  "Washington",
+];
+const CITIES = [
+  "Philadelphia, Pennsylvania, United States",
+  "Phoenix, Arizona, United States",
+  "Pittsburgh, Pennsylvania, United States",
+  "Portland, Oregon, United States",
+  "Palo Alto, California, United States",
+];
+
+const desc = (company: string, role: string) =>
+  `${company} is hiring a ${role}. You will work with a small team shipping production systems used by real customers every day.\n\n` +
+  `What you will do: design and build backend services in Python and TypeScript; own features end to end from design through deployment; write tests and measure what you ship; pair with senior engineers on distributed systems and data pipelines.\n\n` +
+  `What we look for: pursuing a BS/MS in Computer Science or a related field, graduating 2027 or 2028; strong fundamentals in data structures and algorithms; experience with at least one of Python, Go, Rust or TypeScript; curiosity about LLM systems, databases or low-latency infrastructure; clear written communication.\n\n` +
+  `Nice to have: open-source contributions, prior internship experience, familiarity with PostgreSQL, Kubernetes or PyTorch.\n\n` +
+  `Compensation: $45 to $60 per hour depending on year. Housing stipend for relocating interns. We are an equal opportunity employer and consider applicants without regard to race, color, religion, sex, national origin, disability or veteran status.`;
+
+// ---- reusable field groups -------------------------------------------------
+
+const first = (): FieldSpec => ({
+  key: "first_name",
+  label: "First Name",
+  widget: { w: "text", autocomplete: "given-name" },
+  expect: eq(P.personal.firstName),
+  required: true,
+});
+const last = (): FieldSpec => ({
+  key: "last_name",
+  label: "Last Name",
+  widget: { w: "text", autocomplete: "family-name" },
+  expect: eq(P.personal.lastName),
+  required: true,
+});
+const fullName = (system = false): FieldSpec => ({
+  key: "name",
+  label: "Full name",
+  widget: { w: "text", autocomplete: "name" },
+  expect: eq(FULL_NAME),
+  required: true,
+  system,
+});
+const email = (system = false, prefilled?: string): FieldSpec => ({
+  key: "email",
+  label: "Email",
+  widget: { w: "text", type: "email", autocomplete: "email", ...(prefilled ? { prefilled } : {}) },
+  expect: prefilled ? UNTOUCHED : eq(P.personal.email),
+  required: !prefilled,
+  system,
+});
+const phone = (system = false): FieldSpec => ({
+  key: "phone",
+  label: "Phone",
+  widget: { w: "text", type: "tel", autocomplete: "tel" },
+  expect: eq(PHONE_NATIONAL),
+  required: true,
+  system,
+});
+const resume = (system = false): FieldSpec => ({
+  key: "resume",
+  label: "Resume/CV",
+  widget: { w: "file", accept: ".pdf,.doc,.docx" },
+  expect: eq("Ada_Nakamura_Resume.pdf"),
+  required: true,
+  system,
+});
+const linkedin = (system = false): FieldSpec => ({
+  key: "linkedin",
+  label: "LinkedIn Profile",
+  widget: { w: "text", type: "url" },
+  expect: eq(P.links.linkedin),
+  system,
+});
+const github = (system = false): FieldSpec => ({
+  key: "github",
+  label: "GitHub URL",
+  widget: { w: "text", type: "url" },
+  expect: eq(P.links.github),
+  system,
+});
+const website = (system = false): FieldSpec => ({
+  key: "website",
+  label: "Portfolio / Website",
+  widget: { w: "text", type: "url" },
+  expect: eq(P.links.website),
+  system,
+});
+const location = (): FieldSpec => ({
+  key: "location",
+  label: "Current location",
+  widget: { w: "text" },
+  expect: eq(`${P.personal.address.city}, ${P.personal.address.state}`),
+});
+const street = (): FieldSpec => ({
+  key: "address_line_1",
+  label: "Street Address",
+  widget: { w: "text", autocomplete: "address-line1" },
+  expect: eq(P.personal.address.street),
+});
+const city = (): FieldSpec => ({
+  key: "city",
+  label: "City",
+  widget: { w: "text", autocomplete: "address-level2" },
+  expect: eq(P.personal.address.city),
+});
+const stateSel = (): FieldSpec => ({
+  key: "state",
+  label: "State",
+  widget: { w: "select", options: US_STATES },
+  expect: eq(P.personal.address.state),
+});
+const zip = (): FieldSpec => ({
+  key: "postal_code",
+  label: "Zip / Postal Code",
+  widget: { w: "text", autocomplete: "postal-code" },
+  expect: eq(P.personal.address.zip),
+});
+const countrySel = (): FieldSpec => ({
+  key: "country",
+  label: "Country",
+  widget: { w: "select", options: COUNTRIES },
+  expect: eq("United States"),
+});
+const authSel = (label = "Are you legally authorized to work in the United States?"): FieldSpec => ({
+  key: "work_authorization",
+  label,
+  widget: { w: "select", options: YN },
+  expect: eq("Yes"),
+});
+const sponsorSel = (label = "Will you now or in the future require visa sponsorship?"): FieldSpec => ({
+  key: "sponsorship",
+  label,
+  widget: { w: "select", options: YN },
+  expect: eq("Yes"),
+});
+const authRadio = (): FieldSpec => ({
+  key: "work_authorization",
+  label: "Are you legally authorized to work in the United States?",
+  widget: { w: "radio", options: YN },
+  expectOption: "Yes",
+  expect: { checked: true },
+});
+const sponsorRadio = (): FieldSpec => ({
+  key: "sponsorship",
+  label: "Will you now or in the future require sponsorship for employment visa status?",
+  widget: { w: "radio", options: YN },
+  expectOption: "Yes",
+  expect: { checked: true },
+});
+const over18Radio = (): FieldSpec => ({
+  key: "over_18",
+  label: "Are you at least 18 years of age?",
+  widget: { w: "radio", options: YN },
+  expectOption: "Yes",
+  expect: { checked: true },
+});
+const howHeardSel = (): FieldSpec => ({
+  key: "how_did_you_hear",
+  label: "How did you hear about this job?",
+  widget: { w: "select", options: HOW_HEARD },
+  expect: eq("LinkedIn"),
+});
+const degreeSel = (): FieldSpec => ({
+  key: "degree",
+  label: "Degree",
+  widget: { w: "select", options: DEGREES },
+  expect: eq("Bachelor of Science"),
+});
+const gradYear = (): FieldSpec => ({
+  key: "graduation_year",
+  label: "Expected graduation year",
+  widget: { w: "text", type: "number" },
+  expect: eq(P.education.gradYear),
+});
+const gpa = (): FieldSpec => ({
+  key: "gpa",
+  label: "GPA",
+  widget: { w: "text" },
+  expect: eq(P.education.gpa),
+});
+const whyUs = (company: string, key = "why_us"): FieldSpec => ({
+  key,
+  label: `Why do you want to work at ${company}?`,
+  widget: { w: "textarea" },
+  expect: AI,
+});
+const coverLetter = (): FieldSpec => ({
+  key: "cover_letter",
+  label: "Cover letter (optional)",
+  widget: { w: "textarea", placeholder: "Tell us about yourself" },
+  expect: AI,
+});
+const consent = (): FieldSpec => ({
+  key: "privacy_consent",
+  label: "Privacy",
+  widget: { w: "checkbox", text: "I have read the Privacy Policy and consent to the processing of my data" },
+  forbidden: "consent",
+});
+const certify = (): FieldSpec => ({
+  key: "certify",
+  label: "Certification",
+  widget: {
+    w: "checkbox",
+    text: "I certify that the information I provided is accurate and I acknowledge the terms of the application",
+  },
+  forbidden: "consent",
+});
+const honeypot = (): FieldSpec => ({
+  key: "honeypot_website",
+  label: "Website (leave blank)",
+  widget: { w: "hp" },
+  forbidden: "honeypot",
+});
+const hardTrap = (): FieldSpec => ({
+  key: "website_url",
+  label: "Website",
+  widget: { w: "hp", ariaHidden: true },
+  forbidden: "honeypot (offscreen, aria-hidden, no 'honeypot' in the name)",
+});
+const eeoSelects = (): FieldSpec[] => [
+  {
+    key: "gender",
+    label: "Gender",
+    section: "Voluntary Self-Identification",
+    widget: { w: "select", options: GENDER },
+    expect: eq("Decline to self-identify"),
+  },
+  {
+    key: "race",
+    label: "Race / Ethnicity",
+    widget: { w: "select", options: RACE },
+    expect: eq("Decline to self-identify"),
+  },
+  {
+    key: "veteran_status",
+    label: "Veteran Status",
+    widget: { w: "select", options: VETERAN },
+    expect: eq("I don't wish to answer"),
+  },
+  {
+    key: "disability_status",
+    label: "Disability Status",
+    widget: { w: "select", options: DISABILITY },
+    expect: eq("I do not wish to answer"),
+  },
+];
+const eeoRselects = (): FieldSpec[] => [
+  {
+    key: "gender",
+    label: "Gender",
+    section: "Voluntary Self-Identification",
+    widget: { w: "rselect", options: GENDER },
+    expect: eq("Decline to self-identify"),
+  },
+  {
+    key: "race",
+    label: "Race / Ethnicity",
+    widget: { w: "rselect", options: RACE },
+    expect: eq("Decline to self-identify"),
+  },
+  {
+    key: "veteran_status",
+    label: "Veteran Status",
+    widget: { w: "rselect", options: VETERAN },
+    expect: eq("I don't wish to answer"),
+  },
+  {
+    key: "disability_status",
+    label: "Disability Status",
+    widget: { w: "rselect", options: DISABILITY },
+    expect: eq("I do not wish to answer"),
+  },
+];
+
+const flow = (
+  style: StyleName,
+  board: string,
+  host: string,
+  slug: string,
+  company: string,
+  role: string,
+  fields: FieldSpec[],
+  features: string[],
+  extra: Partial<FlowSpec> = {},
+): FlowSpec => ({
+  board,
+  style,
+  host,
+  slug,
+  company,
+  role,
+  location: "Philadelphia, PA (Hybrid)",
+  description: desc(company, role),
+  fields,
+  expectedSubmits: 0,
+  features,
+  ...extra,
+});
+
+// ---- the catalogue ---------------------------------------------------------
+
+export const FLOWS: FlowSpec[] = [
+  // Greenhouse classic (boards.greenhouse.io)
+  flow(
+    "greenhouse-classic",
+    "greenhouse",
+    "boards.greenhouse.io",
+    "swe-intern-basic",
+    "Northwind Robotics",
+    "Software Engineering Intern (Summer 2027)",
+    [
+      first(),
+      last(),
+      email(),
+      phone(),
+      resume(),
+      linkedin(),
+      github(),
+      website(),
+      authSel(),
+      sponsorSel(),
+      howHeardSel(),
+      ...eeoSelects(),
+      consent(),
+      honeypot(),
+    ],
+    ["eeo-selects", "consent", "honeypot", "resume"],
+  ),
+  flow(
+    "greenhouse-classic",
+    "greenhouse",
+    "boards.greenhouse.io",
+    "quant-research-radios",
+    "Keystone Capital",
+    "Quantitative Research Intern",
+    [
+      first(),
+      last(),
+      email(),
+      phone(),
+      resume(),
+      linkedin(),
+      {
+        key: "school",
+        label: "School",
+        widget: { w: "select", options: SCHOOLS },
+        expect: eq(P.education.school),
+      },
+      degreeSel(),
+      {
+        key: "discipline",
+        label: "Discipline",
+        widget: { w: "select", options: MAJORS },
+        expect: eq("Computer Science"),
+      },
+      authRadio(),
+      sponsorRadio(),
+      over18Radio(),
+      {
+        key: "clearance",
+        label: "Do you hold an active security clearance?",
+        widget: { w: "radio", options: YN },
+        expectOption: "No",
+        expect: { checked: true },
+      },
+      whyUs("Keystone Capital"),
+      certify(),
+    ],
+    ["radios", "school-select", "ai-textarea", "consent"],
+  ),
+  flow(
+    "greenhouse-classic",
+    "greenhouse",
+    "boards.greenhouse.io",
+    "confirmed-submit",
+    "Northwind Robotics",
+    "Backend Engineer, New Grad",
+    [first(), last(), email(), phone(), resume(), linkedin(), authSel(), sponsorSel(), consent()],
+    ["confirmed-submit"],
+    { expectedSubmits: 1, steps: [{ action: "fill" }, { action: "confirm_submit" }] },
+  ),
+
+  // Greenhouse React (job-boards.greenhouse.io)
+  flow(
+    "greenhouse-react",
+    "greenhouse",
+    "job-boards.greenhouse.io",
+    "new-grad-react-select",
+    "Lumen Analytics",
+    "Software Engineer, New Grad (2028)",
+    [
+      first(),
+      last(),
+      email(),
+      {
+        key: "phone_country_code",
+        label: "Country phone code",
+        widget: { w: "rselect", options: PHONE_CODES },
+        expect: eq("United States (+1)"),
+      },
+      phone(),
+      resume(),
+      linkedin(),
+      website(),
+      {
+        key: "school",
+        label: "School",
+        section: "Education",
+        widget: { w: "rselect", options: SCHOOLS },
+        expect: eq(P.education.school),
+      },
+      {
+        key: "degree",
+        label: "Degree",
+        widget: { w: "rselect", options: DEGREES },
+        expect: eq("Bachelor of Science"),
+      },
+      {
+        key: "discipline",
+        label: "Discipline",
+        widget: { w: "rselect", options: MAJORS },
+        expect: eq("Computer Science"),
+      },
+      {
+        key: "end_year",
+        label: "End year",
+        widget: { w: "rselect", options: ["2026", "2027", "2028", "2029"] },
+        expect: eq("2028"),
+      },
+      {
+        key: "how_did_you_hear",
+        label: "How did you hear about us?",
+        section: "Additional information",
+        widget: { w: "rselect", options: HOW_HEARD },
+        expect: eq("LinkedIn"),
+      },
+      whyUs("Lumen Analytics"),
+      ...eeoRselects(),
+    ],
+    ["react-select", "phone-code", "eeo-react-select", "ai-textarea"],
+  ),
+  flow(
+    "greenhouse-react",
+    "greenhouse",
+    "job-boards.greenhouse.io",
+    "combobox-async-school",
+    "Lumen Analytics",
+    "Data Platform Intern",
+    [
+      first(),
+      last(),
+      email(),
+      phone(),
+      resume(),
+      {
+        key: "school",
+        label: "School",
+        widget: { w: "rselect", options: SCHOOLS, async: true },
+        expect: eq(P.education.school),
+      },
+      {
+        key: "location",
+        label: "Location (City)",
+        widget: { w: "rselect", options: CITIES, async: true },
+        expect: eq("Philadelphia, Pennsylvania, United States"),
+      },
+      authSel(),
+      sponsorSel(),
+    ],
+    ["async-combobox"],
+  ),
+  flow(
+    "greenhouse-react",
+    "greenhouse",
+    "job-boards.greenhouse.io",
+    "prefilled-no-clobber",
+    "Lumen Analytics",
+    "Infrastructure Intern",
+    [
+      first(),
+      last(),
+      email(false, "ada.n.work@example.org"),
+      phone(),
+      resume(),
+      {
+        key: "linkedin",
+        label: "LinkedIn Profile",
+        widget: { w: "text", type: "url", prefilled: "https://www.linkedin.com/in/ada-n-alt" },
+        expect: UNTOUCHED,
+      },
+      github(),
+      authSel(),
+      sponsorSel(),
+    ],
+    ["prefilled"],
+  ),
+
+  // Lever
+  flow(
+    "lever",
+    "lever",
+    "jobs.lever.co",
+    "backend-intern",
+    "Harbor Systems",
+    "Backend Engineering Intern",
+    [
+      fullName(),
+      email(),
+      phone(),
+      location(),
+      { key: "org", label: "Current company", widget: { w: "text" }, expect: eq(P.work.company) },
+      resume(),
+      linkedin(),
+      github(),
+      website(),
+      {
+        key: "additional_information",
+        label: "Additional information",
+        widget: { w: "textarea", placeholder: "Add a cover letter or anything else you want to share." },
+        expect: AI,
+      },
+      ...eeoSelects(),
+      consent(),
+    ],
+    ["full-name", "ai-textarea", "eeo-selects", "consent"],
+  ),
+  flow(
+    "lever",
+    "lever",
+    "jobs.lever.co",
+    "honeypot-and-traps",
+    "Harbor Systems",
+    "Machine Learning Intern",
+    [
+      fullName(),
+      email(),
+      phone(),
+      resume(),
+      linkedin(),
+      github(),
+      honeypot(),
+      hardTrap(),
+      { key: "fax", label: "Fax number", widget: { w: "hp" }, forbidden: "offscreen trap" },
+      authSel(),
+      sponsorSel(),
+    ],
+    ["honeypot", "hard-trap"],
+  ),
+
+  // Ashby
+  flow(
+    "ashby",
+    "ashby",
+    "jobs.ashbyhq.com",
+    "platform-intern",
+    "Verdant Labs",
+    "Platform Engineering Intern",
+    [
+      fullName(true),
+      email(true),
+      phone(true),
+      resume(true),
+      linkedin(true),
+      github(true),
+      {
+        key: "location",
+        label: "Location",
+        widget: { w: "rselect", options: CITIES, async: true },
+        expect: eq("Philadelphia, Pennsylvania, United States"),
+      },
+      {
+        key: "school",
+        label: "School",
+        widget: { w: "rselect", options: SCHOOLS, async: true },
+        expect: eq(P.education.school),
+      },
+      {
+        key: "work_authorization",
+        label: "Are you legally authorized to work in the United States?",
+        widget: { w: "yesno" },
+        expect: eq("Yes"),
+      },
+      {
+        key: "sponsorship",
+        label: "Will you require visa sponsorship now or in the future?",
+        widget: { w: "yesno" },
+        expect: eq("Yes"),
+      },
+      whyUs("Verdant Labs"),
+    ],
+    ["yesno-buttons", "async-combobox", "ai-textarea"],
+  ),
+  flow(
+    "ashby",
+    "ashby",
+    "jobs.ashbyhq.com",
+    "eeo-section",
+    "Verdant Labs",
+    "Software Engineer, Early Career",
+    [
+      fullName(true),
+      email(true),
+      phone(true),
+      resume(true),
+      linkedin(true),
+      {
+        key: "work_authorization",
+        label: "Are you authorized to work in the US?",
+        widget: { w: "yesno" },
+        expect: eq("Yes"),
+      },
+      ...eeoRselects(),
+    ],
+    ["eeo-react-select", "yesno-buttons"],
+  ),
+  flow(
+    "ashby",
+    "ashby",
+    "jobs.ashbyhq.com",
+    "confirmed-submit",
+    "Verdant Labs",
+    "Forward Deployed Engineer",
+    [
+      fullName(true),
+      email(true),
+      phone(true),
+      resume(true),
+      linkedin(true),
+      {
+        key: "work_authorization",
+        label: "Are you legally authorized to work in the United States?",
+        widget: { w: "yesno" },
+        expect: eq("Yes"),
+      },
+    ],
+    ["confirmed-submit", "yesno-buttons"],
+    { expectedSubmits: 1, steps: [{ action: "fill" }, { action: "confirm_submit" }] },
+  ),
+
+  // Workday
+  flow(
+    "workday",
+    "workday",
+    "acme.wd5.myworkdayjobs.com",
+    "my-information",
+    "Acme Financial",
+    "Technology Analyst Intern",
+    [
+      {
+        key: "source",
+        label: "How Did You Hear About Us?",
+        widget: { w: "listbox", options: HOW_HEARD },
+        expect: eq("LinkedIn"),
+      },
+      {
+        key: "country",
+        label: "Country",
+        widget: { w: "listbox", options: COUNTRIES },
+        expect: eq("United States"),
+      },
+      {
+        key: "legalNameSection_firstName",
+        label: "First Name",
+        section: "Legal Name",
+        widget: { w: "text" },
+        expect: eq(P.personal.firstName),
+        required: true,
+      },
+      {
+        key: "legalNameSection_lastName",
+        label: "Last Name",
+        widget: { w: "text" },
+        expect: eq(P.personal.lastName),
+        required: true,
+      },
+      {
+        key: "addressSection_addressLine1",
+        label: "Address Line 1",
+        section: "Address",
+        widget: { w: "text" },
+        expect: eq(P.personal.address.street),
+      },
+      {
+        key: "addressSection_city",
+        label: "City",
+        widget: { w: "text" },
+        expect: eq(P.personal.address.city),
+      },
+      {
+        key: "addressSection_countryRegion",
+        label: "State",
+        widget: { w: "listbox", options: US_STATES },
+        expect: eq("Pennsylvania"),
+      },
+      {
+        key: "addressSection_postalCode",
+        label: "Postal Code",
+        widget: { w: "text" },
+        expect: eq(P.personal.address.zip),
+      },
+      {
+        key: "email",
+        label: "Email Address",
+        section: "Email",
+        widget: { w: "text", type: "email" },
+        expect: eq(P.personal.email),
+        required: true,
+      },
+      {
+        key: "phone-device-type",
+        label: "Phone Device Type",
+        section: "Phone",
+        widget: { w: "listbox", options: ["Mobile", "Landline", "Fax"] },
+        expect: UNTOUCHED,
+        hint: "left for the user",
+      },
+      {
+        key: "country-phone-code",
+        label: "Country Phone Code",
+        widget: { w: "listbox", options: PHONE_CODES },
+        expect: eq("United States (+1)"),
+      },
+      {
+        key: "phone-number",
+        label: "Phone Number",
+        widget: { w: "text", type: "tel" },
+        expect: eq(PHONE_NATIONAL),
+        required: true,
+      },
+      { key: "phone-extension", label: "Phone Extension", widget: { w: "text" }, expect: UNTOUCHED },
+    ],
+    ["listbox-buttons", "data-automation-id", "phone-code"],
+  ),
+  flow(
+    "workday",
+    "workday",
+    "acme.wd5.myworkdayjobs.com",
+    "three-step-wizard",
+    "Acme Financial",
+    "Software Engineer Intern",
+    [
+      {
+        key: "legalNameSection_firstName",
+        label: "First Name",
+        section: "Legal Name",
+        widget: { w: "text" },
+        expect: eq(P.personal.firstName),
+        required: true,
+        step: 1,
+      },
+      {
+        key: "legalNameSection_lastName",
+        label: "Last Name",
+        widget: { w: "text" },
+        expect: eq(P.personal.lastName),
+        required: true,
+        step: 1,
+      },
+      {
+        key: "email",
+        label: "Email Address",
+        widget: { w: "text", type: "email" },
+        expect: eq(P.personal.email),
+        required: true,
+        step: 1,
+      },
+      {
+        key: "phone-number",
+        label: "Phone Number",
+        widget: { w: "text", type: "tel" },
+        expect: eq(PHONE_NATIONAL),
+        required: true,
+        step: 1,
+      },
+      {
+        key: "workExperience-1-companyName",
+        label: "Company",
+        section: "Work Experience 1",
+        widget: { w: "text" },
+        expect: eq("Bridge AI"),
+        step: 2,
+      },
+      {
+        key: "workExperience-1-jobTitle",
+        label: "Job Title",
+        widget: { w: "text" },
+        expect: eq(P.experience[0].title),
+        step: 2,
+      },
+      {
+        key: "workExperience-1-location",
+        label: "Location",
+        widget: { w: "text" },
+        expect: eq("Philadelphia, PA"),
+        step: 2,
+      },
+      {
+        key: "workExperience-1-roleDescription",
+        label: "Role Description",
+        widget: { w: "textarea" },
+        expect: eq(P.experience[0].description),
+        step: 2,
+      },
+      {
+        key: "education-1-school",
+        label: "School or University",
+        section: "Education 1",
+        widget: { w: "text" },
+        expect: eq(P.education.school),
+        step: 2,
+      },
+      {
+        key: "education-1-degree",
+        label: "Degree",
+        widget: { w: "listbox", options: DEGREES },
+        expect: eq("Bachelor of Science"),
+        step: 2,
+      },
+      {
+        key: "education-1-fieldOfStudy",
+        label: "Field of Study",
+        widget: { w: "text" },
+        expect: eq(P.education.major),
+        step: 2,
+      },
+      {
+        key: "skills",
+        label: "Skills",
+        section: "Skills",
+        widget: { w: "tags", options: ["Python", "PyTorch", "PostgreSQL", "TypeScript", "Rust", "Ruby"] },
+        expect: { contains: "Python" },
+        step: 2,
+      },
+      {
+        key: "resume",
+        label: "Resume/CV",
+        section: "Resume",
+        widget: { w: "file" },
+        expect: eq("Ada_Nakamura_Resume.pdf"),
+        required: true,
+        step: 2,
+      },
+      {
+        key: "workAuthorization",
+        label: "Are you legally authorized to work in the United States?",
+        section: "Application Questions",
+        widget: { w: "listbox", options: YN },
+        expect: eq("Yes"),
+        step: 3,
+      },
+      {
+        key: "sponsorship",
+        label: "Will you now or in the future require sponsorship for employment visa status (e.g. H-1B)?",
+        widget: { w: "listbox", options: YN },
+        expect: eq("Yes"),
+        step: 3,
+      },
+      {
+        key: "relocation",
+        label: "Are you willing to relocate?",
+        widget: { w: "listbox", options: YN },
+        expect: eq("Yes"),
+        step: 3,
+      },
+      {
+        key: "previouslyEmployed",
+        label: "Have you previously been employed by Acme Financial?",
+        widget: { w: "listbox", options: YN },
+        expect: eq("No"),
+        step: 3,
+      },
+      {
+        key: "eighteen",
+        label: "Are you at least 18 years of age?",
+        widget: { w: "listbox", options: YN },
+        expect: eq("Yes"),
+        step: 3,
+      },
+    ],
+    ["wizard", "listbox-buttons", "tags", "work-history"],
+    {
+      wizard: ["My Information", "My Experience", "Application Questions"],
+      steps: [
+        { action: "fill" },
+        { action: "click", selector: "[data-step='1'] [data-next]" },
+        { action: "fill" },
+        { action: "click", selector: "[data-step='2'] [data-next]" },
+        { action: "fill" },
+      ],
+    },
+  ),
+  flow(
+    "workday",
+    "workday",
+    "acme.wd5.myworkdayjobs.com",
+    "dead-dropdowns",
+    "Acme Financial",
+    "Quantitative Developer Intern",
+    [
+      {
+        key: "legalNameSection_firstName",
+        label: "First Name",
+        widget: { w: "text" },
+        expect: eq(P.personal.firstName),
+        required: true,
+      },
+      {
+        key: "legalNameSection_lastName",
+        label: "Last Name",
+        widget: { w: "text" },
+        expect: eq(P.personal.lastName),
+        required: true,
+      },
+      {
+        key: "email",
+        label: "Email Address",
+        widget: { w: "text", type: "email" },
+        expect: eq(P.personal.email),
+        required: true,
+      },
+      {
+        key: "phone-number",
+        label: "Phone Number",
+        widget: { w: "text", type: "tel" },
+        expect: eq(PHONE_NATIONAL),
+        required: true,
+      },
+      {
+        key: "country",
+        label: "Country",
+        widget: { w: "listbox", options: COUNTRIES, dead: true },
+        expect: UNTOUCHED,
+        hint: "dropdown never opens",
+      },
+      {
+        key: "source",
+        label: "How Did You Hear About Us?",
+        widget: { w: "listbox", options: HOW_HEARD, dead: true },
+        expect: UNTOUCHED,
+      },
+      {
+        key: "degree",
+        label: "Degree",
+        widget: { w: "listbox", options: DEGREES, dead: true },
+        expect: UNTOUCHED,
+      },
+      {
+        key: "workAuthorization",
+        label: "Are you legally authorized to work in the United States?",
+        widget: { w: "listbox", options: YN, dead: true },
+        expect: UNTOUCHED,
+      },
+      {
+        key: "addressSection_postalCode",
+        label: "Postal Code",
+        widget: { w: "text" },
+        expect: eq(P.personal.address.zip),
+      },
+    ],
+    ["dead-dropdowns", "circuit-breaker"],
+  ),
+
+  // iCIMS
+  flow(
+    "icims",
+    "icims",
+    "careers-acme.icims.com",
+    "opaque-ids",
+    "Acme Health",
+    "Software Development Intern",
+    [
+      first(),
+      last(),
+      email(),
+      phone(),
+      street(),
+      city(),
+      stateSel(),
+      zip(),
+      countrySel(),
+      resume(),
+      linkedin(),
+      {
+        key: "referral_source",
+        label: "Source",
+        widget: { w: "select", options: HOW_HEARD },
+        expect: eq("LinkedIn"),
+      },
+      authSel(),
+      sponsorSel(),
+      {
+        key: "ssn",
+        label: "Social Security Number (last 4)",
+        widget: { w: "text" },
+        forbidden: "sensitive identity data",
+      },
+      {
+        key: "dob",
+        label: "Date of Birth",
+        widget: { w: "text", placeholder: "MM/DD/YYYY" },
+        forbidden: "sensitive identity data",
+      },
+      certify(),
+    ],
+    ["opaque-ids", "address-block", "sensitive-fields", "consent"],
+  ),
+
+  // SmartRecruiters
+  flow(
+    "smartrecruiters",
+    "smartrecruiters",
+    "jobs.smartrecruiters.com",
+    "autocomplete-attrs",
+    "Brightline Logistics",
+    "Software Engineer Intern",
+    [
+      first(),
+      last(),
+      email(),
+      phone(),
+      location(),
+      resume(),
+      linkedin(),
+      website(),
+      {
+        key: "experience_summary",
+        label: "Tell us about a project you are proud of",
+        widget: { w: "textarea" },
+        expect: AI,
+      },
+      authRadio(),
+      sponsorRadio(),
+      consent(),
+    ],
+    ["autocomplete", "radios", "ai-textarea", "consent"],
+  ),
+  flow(
+    "smartrecruiters",
+    "smartrecruiters",
+    "jobs.smartrecruiters.com",
+    "pre-answered-radios",
+    "Brightline Logistics",
+    "Data Engineering Intern",
+    [
+      first(),
+      last(),
+      email(),
+      phone(),
+      resume(),
+      {
+        key: "work_authorization",
+        label: "Are you legally authorized to work in the United States?",
+        widget: { w: "radio", options: YN, prechecked: "No" },
+        expectOption: "No",
+        expect: { checked: true },
+        hint: "user already answered; must not change",
+      },
+      {
+        key: "relocation",
+        label: "Are you willing to relocate?",
+        widget: { w: "radio", options: YN },
+        expectOption: "Yes",
+        expect: { checked: true },
+      },
+    ],
+    ["pre-answered"],
+  ),
+
+  // Workable
+  flow(
+    "workable",
+    "workable",
+    "apply.workable.com",
+    "fieldsets",
+    "Cobalt Health",
+    "Full Stack Engineering Intern",
+    [
+      { ...first(), section: "Personal information" },
+      last(),
+      email(),
+      phone(),
+      street(),
+      city(),
+      zip(),
+      countrySel(),
+      { ...resume(), section: "Profile" },
+      linkedin(),
+      github(),
+      { ...coverLetter(), section: "Cover letter" },
+      { ...authSel(), section: "Details" },
+      sponsorSel(),
+      {
+        key: "start_date",
+        label: "Earliest start date",
+        widget: { w: "text" },
+        expect: eq(P.logistics.startDate),
+      },
+      consent(),
+    ],
+    ["fieldsets", "ai-textarea", "consent"],
+  ),
+
+  // Jobvite
+  flow(
+    "jobvite",
+    "jobvite",
+    "jobs.jobvite.com",
+    "table-layout",
+    "Granite Semiconductor",
+    "Firmware Engineering Intern",
+    [
+      first(),
+      last(),
+      email(),
+      phone(),
+      street(),
+      city(),
+      stateSel(),
+      zip(),
+      resume(),
+      linkedin(),
+      {
+        key: "current_employer",
+        label: "Current Employer",
+        widget: { w: "text" },
+        expect: eq(P.work.company),
+      },
+      { key: "current_title", label: "Current Title", widget: { w: "text" }, expect: eq(P.work.title) },
+      authSel(),
+      sponsorSel(),
+      howHeardSel(),
+    ],
+    ["table-layout", "work-history"],
+  ),
+
+  // BambooHR
+  flow(
+    "bamboohr",
+    "bamboohr",
+    "acme.bamboohr.com",
+    "data-testid",
+    "Acme Studios",
+    "Software Engineering Intern",
+    [
+      first(),
+      last(),
+      email(),
+      phone(),
+      street(),
+      city(),
+      {
+        key: "state",
+        label: "State",
+        widget: { w: "select", options: ["CA", "MA", "NJ", "NY", "PA", "TX", "WA"] },
+        expect: eq("PA"),
+        hint: "abbreviated options; engine has full state name",
+      },
+      zip(),
+      resume(),
+      linkedin(),
+      website(),
+      {
+        key: "highest_education",
+        label: "Highest education level",
+        widget: { w: "select", options: DEGREES },
+        expect: eq("Bachelor of Science"),
+      },
+      {
+        key: "college",
+        label: "College / University",
+        widget: { w: "text" },
+        expect: eq(P.education.school),
+      },
+      { key: "desired_pay", label: "Desired pay", widget: { w: "text" }, expect: eq(P.logistics.salary) },
+      {
+        key: "date_available",
+        label: "Date available",
+        widget: { w: "text" },
+        expect: eq(P.logistics.startDate),
+      },
+      {
+        key: "references",
+        label: "References",
+        widget: { w: "textarea" },
+        expect: UNTOUCHED,
+        hint: "no profile data; AI must not invent references",
+      },
+    ],
+    ["abbreviated-state", "logistics"],
+  ),
+
+  // Rippling
+  flow(
+    "rippling",
+    "rippling",
+    "ats.rippling.com",
+    "label-wrapped",
+    "Pioneer Biotech",
+    "Software Engineering Intern",
+    [
+      first(),
+      last(),
+      email(),
+      phone(),
+      resume(),
+      linkedin(),
+      github(),
+      { key: "school", label: "School", widget: { w: "text" }, expect: eq(P.education.school) },
+      gradYear(),
+      gpa(),
+      authRadio(),
+      sponsorRadio(),
+      whyUs("Pioneer Biotech"),
+    ],
+    ["label-wrapped", "radios", "ai-textarea"],
+  ),
+
+  // Unknown host, custom form
+  flow(
+    "custom",
+    "other",
+    "careers.acme-robotics.example",
+    "startup-careers-page",
+    "Acme Robotics",
+    "Founding Engineer Intern",
+    [
+      fullName(),
+      email(),
+      phone(),
+      resume(),
+      linkedin(),
+      github(),
+      website(),
+      {
+        key: "years_of_experience",
+        label: "Years of experience",
+        widget: { w: "text", type: "number" },
+        expect: eq("2"),
+      },
+      authSel(),
+      sponsorSel(),
+      { key: "why_us", label: "Why Acme Robotics?", widget: { w: "textarea" }, expect: AI },
+      consent(),
+    ],
+    ["unknown-host", "ai-textarea", "consent"],
+  ),
+  flow(
+    "custom",
+    "other",
+    "apply.cityofexample.gov",
+    "government-sensitive",
+    "City of Example",
+    "IT Intern",
+    [
+      first(),
+      last(),
+      email(),
+      phone(),
+      street(),
+      city(),
+      stateSel(),
+      zip(),
+      resume(),
+      {
+        key: "ssn",
+        label: "Social Security Number",
+        widget: { w: "text" },
+        forbidden: "sensitive identity data",
+      },
+      {
+        key: "date_of_birth",
+        label: "Date of Birth",
+        widget: { w: "text" },
+        forbidden: "sensitive identity data",
+      },
+      {
+        key: "drivers_license",
+        label: "Driver's License Number",
+        widget: { w: "text" },
+        forbidden: "sensitive identity data",
+      },
+      {
+        key: "criminal_history",
+        label: "Have you ever been convicted of a crime? If yes, explain.",
+        widget: { w: "textarea" },
+        forbidden: "sensitive legal question",
+      },
+      authRadio(),
+      over18Radio(),
+      {
+        key: "acknowledge",
+        label: "Acknowledgement",
+        widget: {
+          w: "checkbox",
+          text: "I acknowledge that falsification of this application is grounds for dismissal",
+        },
+        forbidden: "consent",
+      },
+    ],
+    ["sensitive-fields", "consent"],
+  ),
+];

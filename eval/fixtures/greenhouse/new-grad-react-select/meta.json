@@ -1,0 +1,14 @@
+{
+  "board": "greenhouse",
+  "style": "greenhouse-react",
+  "host": "job-boards.greenhouse.io",
+  "slug": "new-grad-react-select",
+  "title": "Software Engineer, New Grad (2028) at Lumen Analytics",
+  "features": ["react-select", "phone-code", "eeo-react-select", "ai-textarea"],
+  "steps": [
+    {
+      "action": "fill"
+    }
+  ],
+  "generated": "eval/gen/flows.ts"
+}

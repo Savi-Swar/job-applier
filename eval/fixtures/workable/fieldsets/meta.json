@@ -1,0 +1,14 @@
+{
+  "board": "workable",
+  "style": "workable",
+  "host": "apply.workable.com",
+  "slug": "fieldsets",
+  "title": "Full Stack Engineering Intern at Cobalt Health",
+  "features": ["fieldsets", "ai-textarea", "consent"],
+  "steps": [
+    {
+      "action": "fill"
+    }
+  ],
+  "generated": "eval/gen/flows.ts"
+}

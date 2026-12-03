@@ -1,0 +1,14 @@
+{
+  "board": "ashby",
+  "style": "ashby",
+  "host": "jobs.ashbyhq.com",
+  "slug": "platform-intern",
+  "title": "Platform Engineering Intern at Verdant Labs",
+  "features": ["yesno-buttons", "async-combobox", "ai-textarea"],
+  "steps": [
+    {
+      "action": "fill"
+    }
+  ],
+  "generated": "eval/gen/flows.ts"
+}

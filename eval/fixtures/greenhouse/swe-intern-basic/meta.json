@@ -1,0 +1,14 @@
+{
+  "board": "greenhouse",
+  "style": "greenhouse-classic",
+  "host": "boards.greenhouse.io",
+  "slug": "swe-intern-basic",
+  "title": "Software Engineering Intern (Summer 2027) at Northwind Robotics",
+  "features": ["eeo-selects", "consent", "honeypot", "resume"],
+  "steps": [
+    {
+      "action": "fill"
+    }
+  ],
+  "generated": "eval/gen/flows.ts"
+}

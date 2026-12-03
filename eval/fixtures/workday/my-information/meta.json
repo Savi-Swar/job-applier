@@ -1,0 +1,14 @@
+{
+  "board": "workday",
+  "style": "workday",
+  "host": "acme.wd5.myworkdayjobs.com",
+  "slug": "my-information",
+  "title": "Technology Analyst Intern at Acme Financial",
+  "features": ["listbox-buttons", "data-automation-id", "phone-code"],
+  "steps": [
+    {
+      "action": "fill"
+    }
+  ],
+  "generated": "eval/gen/flows.ts"
+}

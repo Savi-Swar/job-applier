@@ -101,7 +101,7 @@ export function scoreFlow(
     const correct = matches(f.expect, o);
     const nonEmpty = !!o && (o.value.trim().length > 0 || o.checked === true);
     // Wrong fill: the engine changed the field to something that does not match.
-    const wrongFill = !correct && !!o && o.changed && nonEmpty && !("untouched" in f.expect);
+    const wrongFill = !correct && !!o && o.changed && nonEmpty;
     return {
       selector: f.selector,
       label: f.label,

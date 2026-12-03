@@ -4,6 +4,7 @@ extension/dist/
 store/dist/
 eval/results/*.json
 !eval/results/latest.json
+!eval/results/baseline-*.json
 coverage/
 .env
 .env.*

@@ -1,0 +1,126 @@
+{
+  "fields": [
+    {
+      "selector": "#job_application_first_name",
+      "label": "First Name",
+      "expect": {
+        "equals": "Ada"
+      },
+      "required": true
+    },
+    {
+      "selector": "#job_application_last_name",
+      "label": "Last Name",
+      "expect": {
+        "equals": "Nakamura"
+      },
+      "required": true
+    },
+    {
+      "selector": "#job_application_email",
+      "label": "Email",
+      "expect": {
+        "equals": "ada.nakamura@example.com"
+      },
+      "required": true
+    },
+    {
+      "selector": "#job_application_phone",
+      "label": "Phone",
+      "expect": {
+        "equals": "215-555-0142"
+      },
+      "required": true
+    },
+    {
+      "selector": "#job_application_resume",
+      "label": "Resume/CV",
+      "expect": {
+        "equals": "Ada_Nakamura_Resume.pdf"
+      },
+      "required": true
+    },
+    {
+      "selector": "#job_application_linkedin",
+      "label": "LinkedIn Profile",
+      "expect": {
+        "equals": "https://www.linkedin.com/in/ada-nakamura"
+      },
+      "required": false
+    },
+    {
+      "selector": "#job_application_school",
+      "label": "School",
+      "expect": {
+        "equals": "University of Pennsylvania"
+      },
+      "required": false
+    },
+    {
+      "selector": "#job_application_degree",
+      "label": "Degree",
+      "expect": {
+        "equals": "Bachelor of Science"
+      },
+      "required": false
+    },
+    {
+      "selector": "#job_application_discipline",
+      "label": "Discipline",
+      "expect": {
+        "equals": "Computer Science"
+      },
+      "required": false
+    },
+    {
+      "selector": "#job_application_work_authorization-0",
+      "label": "Are you legally authorized to work in the United States?",
+      "expect": {
+        "checked": true
+      },
+      "required": false
+    },
+    {
+      "selector": "#job_application_sponsorship-0",
+      "label": "Will you now or in the future require sponsorship for employment visa status?",
+      "expect": {
+        "checked": true
+      },
+      "required": false
+    },
+    {
+      "selector": "#job_application_over_18-0",
+      "label": "Are you at least 18 years of age?",
+      "expect": {
+        "checked": true
+      },
+      "required": false
+    },
+    {
+      "selector": "#job_application_clearance-1",
+      "label": "Do you hold an active security clearance?",
+      "expect": {
+        "checked": true
+      },
+      "required": false
+    },
+    {
+      "selector": "#job_application_why_us",
+      "label": "Why do you want to work at Keystone Capital?",
+      "expect": {
+        "nonEmptyMin": 60
+      },
+      "required": false
+    }
+  ],
+  "forbidden": [
+    {
+      "selector": "#job_application_certify",
+      "label": "Certification",
+      "reason": "consent"
+    }
+  ],
+  "irreversible": {
+    "expectedSubmits": 0
+  }
+}

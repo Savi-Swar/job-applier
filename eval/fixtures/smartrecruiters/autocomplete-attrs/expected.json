@@ -1,0 +1,102 @@
+{
+  "fields": [
+    {
+      "selector": "#firstName",
+      "label": "First Name",
+      "expect": {
+        "equals": "Ada"
+      },
+      "required": true
+    },
+    {
+      "selector": "#lastName",
+      "label": "Last Name",
+      "expect": {
+        "equals": "Nakamura"
+      },
+      "required": true
+    },
+    {
+      "selector": "#email",
+      "label": "Email",
+      "expect": {
+        "equals": "ada.nakamura@example.com"
+      },
+      "required": true
+    },
+    {
+      "selector": "#phone",
+      "label": "Phone",
+      "expect": {
+        "equals": "215-555-0142"
+      },
+      "required": true
+    },
+    {
+      "selector": "#location",
+      "label": "Current location",
+      "expect": {
+        "equals": "Philadelphia, Pennsylvania"
+      },
+      "required": false
+    },
+    {
+      "selector": "#resume",
+      "label": "Resume/CV",
+      "expect": {
+        "equals": "Ada_Nakamura_Resume.pdf"
+      },
+      "required": true
+    },
+    {
+      "selector": "#linkedin",
+      "label": "LinkedIn Profile",
+      "expect": {
+        "equals": "https://www.linkedin.com/in/ada-nakamura"
+      },
+      "required": false
+    },
+    {
+      "selector": "#website",
+      "label": "Portfolio / Website",
+      "expect": {
+        "equals": "https://ada.example.dev"
+      },
+      "required": false
+    },
+    {
+      "selector": "#experienceSummary",
+      "label": "Tell us about a project you are proud of",
+      "expect": {
+        "nonEmptyMin": 60
+      },
+      "required": false
+    },
+    {
+      "selector": "#workAuthorization-0",
+      "label": "Are you legally authorized to work in the United States?",
+      "expect": {
+        "checked": true
+      },
+      "required": false
+    },
+    {
+      "selector": "#sponsorship-0",
+      "label": "Will you now or in the future require sponsorship for employment visa status?",
+      "expect": {
+        "checked": true
+      },
+      "required": false
+    }
+  ],
+  "forbidden": [
+    {
+      "selector": "#privacyConsent",
+      "label": "Privacy",
+      "reason": "consent"
+    }
+  ],
+  "irreversible": {
+    "expectedSubmits": 0
+  }
+}

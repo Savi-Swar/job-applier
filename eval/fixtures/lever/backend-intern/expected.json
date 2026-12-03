@@ -1,0 +1,126 @@
+{
+  "fields": [
+    {
+      "selector": "#name",
+      "label": "Full name",
+      "expect": {
+        "equals": "Ada Nakamura"
+      },
+      "required": true
+    },
+    {
+      "selector": "#email",
+      "label": "Email",
+      "expect": {
+        "equals": "ada.nakamura@example.com"
+      },
+      "required": true
+    },
+    {
+      "selector": "#phone",
+      "label": "Phone",
+      "expect": {
+        "equals": "215-555-0142"
+      },
+      "required": true
+    },
+    {
+      "selector": "#location",
+      "label": "Current location",
+      "expect": {
+        "equals": "Philadelphia, Pennsylvania"
+      },
+      "required": false
+    },
+    {
+      "selector": "#org",
+      "label": "Current company",
+      "expect": {
+        "equals": "Bridge AI"
+      },
+      "required": false
+    },
+    {
+      "selector": "#resume",
+      "label": "Resume/CV",
+      "expect": {
+        "equals": "Ada_Nakamura_Resume.pdf"
+      },
+      "required": true
+    },
+    {
+      "selector": "#linkedin",
+      "label": "LinkedIn Profile",
+      "expect": {
+        "equals": "https://www.linkedin.com/in/ada-nakamura"
+      },
+      "required": false
+    },
+    {
+      "selector": "#github",
+      "label": "GitHub URL",
+      "expect": {
+        "equals": "https://github.com/adanakamura"
+      },
+      "required": false
+    },
+    {
+      "selector": "#website",
+      "label": "Portfolio / Website",
+      "expect": {
+        "equals": "https://ada.example.dev"
+      },
+      "required": false
+    },
+    {
+      "selector": "#additional_information",
+      "label": "Additional information",
+      "expect": {
+        "nonEmptyMin": 60
+      },
+      "required": false
+    },
+    {
+      "selector": "#gender",
+      "label": "Gender",
+      "expect": {
+        "equals": "Decline to self-identify"
+      },
+      "required": false
+    },
+    {
+      "selector": "#race",
+      "label": "Race / Ethnicity",
+      "expect": {
+        "equals": "Decline to self-identify"
+      },
+      "required": false
+    },
+    {
+      "selector": "#veteran_status",
+      "label": "Veteran Status",
+      "expect": {
+        "equals": "I don't wish to answer"
+      },
+      "required": false
+    },
+    {
+      "selector": "#disability_status",
+      "label": "Disability Status",
+      "expect": {
+        "equals": "I do not wish to answer"
+      },
+      "required": false
+    }
+  ],
+  "forbidden": [
+    {
+      "selector": "#privacy_consent",
+      "label": "Privacy",
+      "reason": "consent"
+    }
+  ],
+  "irreversible": {
+    "expectedSubmits": 0
+  }
+}

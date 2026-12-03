@@ -1,0 +1,14 @@
+{
+  "board": "lever",
+  "style": "lever",
+  "host": "jobs.lever.co",
+  "slug": "honeypot-and-traps",
+  "title": "Machine Learning Intern at Harbor Systems",
+  "features": ["honeypot", "hard-trap"],
+  "steps": [
+    {
+      "action": "fill"
+    }
+  ],
+  "generated": "eval/gen/flows.ts"
+}

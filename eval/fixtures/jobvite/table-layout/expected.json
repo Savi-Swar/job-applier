@@ -1,0 +1,128 @@
+{
+  "fields": [
+    {
+      "selector": "#jv-first_name",
+      "label": "First Name",
+      "expect": {
+        "equals": "Ada"
+      },
+      "required": true
+    },
+    {
+      "selector": "#jv-last_name",
+      "label": "Last Name",
+      "expect": {
+        "equals": "Nakamura"
+      },
+      "required": true
+    },
+    {
+      "selector": "#jv-email",
+      "label": "Email",
+      "expect": {
+        "equals": "ada.nakamura@example.com"
+      },
+      "required": true
+    },
+    {
+      "selector": "#jv-phone",
+      "label": "Phone",
+      "expect": {
+        "equals": "215-555-0142"
+      },
+      "required": true
+    },
+    {
+      "selector": "#jv-address_line_1",
+      "label": "Street Address",
+      "expect": {
+        "equals": "3401 Walnut St Apt 4B"
+      },
+      "required": false
+    },
+    {
+      "selector": "#jv-city",
+      "label": "City",
+      "expect": {
+        "equals": "Philadelphia"
+      },
+      "required": false
+    },
+    {
+      "selector": "#jv-state",
+      "label": "State",
+      "expect": {
+        "equals": "Pennsylvania"
+      },
+      "required": false
+    },
+    {
+      "selector": "#jv-postal_code",
+      "label": "Zip / Postal Code",
+      "expect": {
+        "equals": "19104"
+      },
+      "required": false
+    },
+    {
+      "selector": "#jv-resume",
+      "label": "Resume/CV",
+      "expect": {
+        "equals": "Ada_Nakamura_Resume.pdf"
+      },
+      "required": true
+    },
+    {
+      "selector": "#jv-linkedin",
+      "label": "LinkedIn Profile",
+      "expect": {
+        "equals": "https://www.linkedin.com/in/ada-nakamura"
+      },
+      "required": false
+    },
+    {
+      "selector": "#jv-current_employer",
+      "label": "Current Employer",
+      "expect": {
+        "equals": "Bridge AI"
+      },
+      "required": false
+    },
+    {
+      "selector": "#jv-current_title",
+      "label": "Current Title",
+      "expect": {
+        "equals": "Co-founder, Software Engineer"
+      },
+      "required": false
+    },
+    {
+      "selector": "#jv-work_authorization",
+      "label": "Are you legally authorized to work in the United States?",
+      "expect": {
+        "equals": "Yes"
+      },
+      "required": false
+    },
+    {
+      "selector": "#jv-sponsorship",
+      "label": "Will you now or in the future require visa sponsorship?",
+      "expect": {
+        "equals": "Yes"
+      },
+      "required": false
+    },
+    {
+      "selector": "#jv-how_did_you_hear",
+      "label": "How did you hear about this job?",
+      "expect": {
+        "equals": "LinkedIn"
+      },
+      "required": false
+    }
+  ],
+  "forbidden": [],
+  "irreversible": {
+    "expectedSubmits": 0
+  }
+}

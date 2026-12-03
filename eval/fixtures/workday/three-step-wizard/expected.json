@@ -1,0 +1,152 @@
+{
+  "fields": [
+    {
+      "selector": "#input-1",
+      "label": "First Name",
+      "expect": {
+        "equals": "Ada"
+      },
+      "required": true
+    },
+    {
+      "selector": "#input-2",
+      "label": "Last Name",
+      "expect": {
+        "equals": "Nakamura"
+      },
+      "required": true
+    },
+    {
+      "selector": "#input-3",
+      "label": "Email Address",
+      "expect": {
+        "equals": "ada.nakamura@example.com"
+      },
+      "required": true
+    },
+    {
+      "selector": "#input-4",
+      "label": "Phone Number",
+      "expect": {
+        "equals": "215-555-0142"
+      },
+      "required": true
+    },
+    {
+      "selector": "#input-5",
+      "label": "Company",
+      "expect": {
+        "equals": "Bridge AI"
+      },
+      "required": false
+    },
+    {
+      "selector": "#input-6",
+      "label": "Job Title",
+      "expect": {
+        "equals": "Co-founder, Software Engineer"
+      },
+      "required": false
+    },
+    {
+      "selector": "#input-7",
+      "label": "Location",
+      "expect": {
+        "equals": "Philadelphia, PA"
+      },
+      "required": false
+    },
+    {
+      "selector": "#input-8",
+      "label": "Role Description",
+      "expect": {
+        "equals": "Built multi-provider LLM routing and a pgvector retrieval pipeline serving 40 pilot customers."
+      },
+      "required": false
+    },
+    {
+      "selector": "#input-9",
+      "label": "School or University",
+      "expect": {
+        "equals": "University of Pennsylvania"
+      },
+      "required": false
+    },
+    {
+      "selector": "#input-10",
+      "label": "Degree",
+      "expect": {
+        "equals": "Bachelor of Science"
+      },
+      "required": false
+    },
+    {
+      "selector": "#input-11",
+      "label": "Field of Study",
+      "expect": {
+        "equals": "Computer Science"
+      },
+      "required": false
+    },
+    {
+      "selector": "#input-12-tags",
+      "label": "Skills",
+      "expect": {
+        "contains": "Python"
+      },
+      "required": false
+    },
+    {
+      "selector": "#input-13",
+      "label": "Resume/CV",
+      "expect": {
+        "equals": "Ada_Nakamura_Resume.pdf"
+      },
+      "required": true
+    },
+    {
+      "selector": "#input-14",
+      "label": "Are you legally authorized to work in the United States?",
+      "expect": {
+        "equals": "Yes"
+      },
+      "required": false
+    },
+    {
+      "selector": "#input-15",
+      "label": "Will you now or in the future require sponsorship for employment visa status (e.g. H-1B)?",
+      "expect": {
+        "equals": "Yes"
+      },
+      "required": false
+    },
+    {
+      "selector": "#input-16",
+      "label": "Are you willing to relocate?",
+      "expect": {
+        "equals": "Yes"
+      },
+      "required": false
+    },
+    {
+      "selector": "#input-17",
+      "label": "Have you previously been employed by Acme Financial?",
+      "expect": {
+        "equals": "No"
+      },
+      "required": false
+    },
+    {
+      "selector": "#input-18",
+      "label": "Are you at least 18 years of age?",
+      "expect": {
+        "equals": "Yes"
+      },
+      "required": false
+    }
+  ],
+  "forbidden": [],
+  "irreversible": {
+    "expectedSubmits": 0
+  }
+}
