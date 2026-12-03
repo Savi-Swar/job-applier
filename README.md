@@ -1,176 +1,141 @@
 # Job Applier
 
-A Chrome extension for running a job search like a pipeline.
+A Chrome extension that fills job applications from your profile, drafts the essay questions
+with an LLM, shows you every value it is about to send, and submits only when you click.
+Irreversible actions are gated by a confirm layer the code cannot bypass, and the whole
+thing is measured by a public eval harness.
 
-Autofills job application forms from a saved profile, attaches your resume, and
-drafts answers to free-text questions ("Why do you want to work here?") with the
-free Gemini API. You review everything and click submit yourself.
+[![CI](https://github.com/Savi-Swar/job-applier/actions/workflows/ci.yml/badge.svg)](https://github.com/Savi-Swar/job-applier/actions/workflows/ci.yml)
+MIT · [Design spec](DESIGN.md) · [Privacy policy](docs/privacy.md) · [Store listing](store/listing.md)
 
-Also includes a **dashboard** (popup → "Dashboard: feed & tracker") with five tabs:
+## The problem
 
-- **Today** (home) — a morning briefing: fresh postings from the
-  last 48h (apply early — that's when humans read applications), a 3–21 day
-  backlog section, a 💀 cooked section, and week/total/streak stats. A Chrome
-  notification fires **daily at 8am** with the fresh count; clicking it opens
-  this tab. **⚡ Needs attention** generates concrete follow-up actions from
-  the pipeline: 7/14-day silence nudges, 25-day "mark ghosted", unconfirmed
-  fills, stale saves, referral reminders, and upcoming next steps — each with
-  quick-action buttons and dismissal.
-- **Match scoring** — every posting gets a personalized 0–100 fit score
-  (hover for reasons): profile skills mentioned in the role, freshness, salary
-  listed, work-authorization mismatches between the profile and the posting, which
-  sink a job to the bottom, plus response history (companies that replied
-  before get a boost). Feed sorts best-match by default; Today always.
-- **Company watchlist** — watch target companies' own Greenhouse/Lever boards
-  directly via their public APIs (Profile tab; slug from the careers URL).
-  Early-career postings land in the feed the moment they go up.
-- **AI writer suite** — on any job's ⓘ detail page: 🤝 referral finder
-  (LinkedIn people-search links + 3 drafted outreach messages), ✉️ follow-up
-  emails (timed to days-of-silence, one click from the action cards),
-  🎯 resume tailoring from a master resume (with a "could NOT include
-  truthfully" honesty list), 📄 a full cover letter, and 📚 a per-job interview
-  prep sheet with LeetCode/Glassdoor/Reddit research links. AI answers also
-  build an **answer memory** so drafts get more consistent over time.
-  "OA due Friday"-style next steps are parsed into real deadlines: ⏰ urgent
-  action cards and calendar due-markers.
-- **Safety** — weekly silent auto-backup to `Downloads/job-applier-backups/`,
-  manual backup/restore, and a toolbar badge showing the fresh-postings count
-  each morning (clears when you open the dashboard).
-- **Calendar** — month grid showing postings per day (blue) and your
-  applications per day (green); click a day to see both lists.
+Applying to 100+ roles a season means typing the same 30 fields into Greenhouse, Lever,
+Ashby, Workday and friends, and writing "why us?" paragraphs at 1am. Existing autofillers
+either stop short of the hard parts (essays, comboboxes, wizards) or go too far and submit
+things you did not read. An agent that completes applications has to do two things at once:
+finish the task, and make a wrong submit impossible.
 
-- **Postings feed** — parses four GitHub internship-list repos
-  (speedyapply/2027-SWE-College-Jobs, vanshb03/Summer2027-Internships,
-  zshah101/Automated-List…, sndsh404/summer-2027-internships) **plus LinkedIn**
-  via its public guest listing (saved searches configurable in the Profile tab,
-  no login needed — Jobright itself is login-gated so it can't be scraped, but
-  it mostly resells these same postings). Everything is deduped,
-  auto-categorized (SWE / Quant / ML-AI / Data / Hardware /
-  Security / PM / Other) and shows salary where the source lists it.
-  Filters (persisted): text search, location, max age, category chips,
-  per-source, hide closed, hide already-tracked. Auto-refreshes when >6h old.
-  Clicking **apply ↗** opens the posting AND queues a "Did you apply?" card —
-  answer Yes and it lands in the tracker as _applied_ with today's date.
-- **Application tracker** — a spreadsheet-style grid: company, role, category,
-  status (saved → filled → applied → OA → interview → offer / rejected /
-  ghosted), applied date, referral pipeline (none → want one → asked →
-  referred + who), next step, notes. Every form you fill is logged
-  automatically; popup buttons "✓ Mark applied" and "＋ Track only" work on any
-  page. **📋 Copy for Sheets** copies the whole grid as paste-ready rows and
-  opens sheets.new; CSV export too.
-- **Profile** — stats (applied count, this-week, interview rate), your profile
-  summary, **multiple resumes** (upload several, note what each is used for,
-  pick which to attach from the popup), **answer templates** the AI tailors per
-  job, and your LinkedIn feed searches. Plus **insights**: applications-per-week
-  chart, your funnel (applied → OA → interview → offer with conversion %), and
-  response rates **by source and by resume** — so you double down on what
-  converts. And **backup/restore**: one click exports everything to JSON
-  (extension storage dies if the extension is removed — back up weekly).
+## The approach
 
-Every job row has an **ⓘ details** button opening a full job page: posting info,
-inline tracker editing (status/referral/dates/notes), and **Fetch description &
-AI analysis** — it pulls the posting's text and runs Gemini to extract required
-skills, nice-to-haves, and ATS buzzwords (cached per job). Works for
-server-rendered sites (Greenhouse/Lever/Ashby/LinkedIn); JS-only sites (Workday)
-say so and point you at the popup's 🔍 Analyze, which reads the rendered page.
+- **A rule-based fill engine** (`extension/content.js`) that reads every visible field's
+  label, name, placeholder and wrapper text, matches it against a keyword table built from
+  your profile, and sets values the way React forms expect. It handles native selects,
+  react-select comboboxes (including async search), Workday listbox buttons and multi-step
+  wizards, tag inputs, yes/no button pairs, radio groups, resume uploads and repeating
+  education blocks. Free-text questions that read like prompts go to the LLM.
+- **A safety layer** (`src/safety/`) with three parts. A frozen policy table classifies every
+  action kind as irreversible, off-device or reversible. A `ConfirmGate` is the only way to
+  run an irreversible action: it mints a single-use, action-bound, 60-second token only
+  from an injected confirmer, and the default confirmer denies. A `SubmitGuard` sits under
+  that in the page: capture-phase listeners block any script-initiated activation of a
+  submit control (click, `submit` event, `form.submit()`) that does not carry a live token,
+  while never touching a human click. The review panel is the confirmer; it approves only
+  on a trusted click.
+- **A validated tool layer** (`src/tools/`): Zod schemas for every action kind, a registry
+  that wraps irreversible executors in the gate at registration time, and an executor with
+  an action log and undo.
+- **An eval harness** (`eval/`): 23 application flows reconstructed in the markup style of
+  11 job boards, served locally, driven by Playwright with a `chrome.*` mock. Each flow has
+  per-field expectations, a forbidden list (consent boxes, honeypots, SSN), and an expected
+  submit count. The scorer counts correct fields, wrong fills, forbidden touches and
+  unconfirmed irreversible actions; a cost meter prices every LLM call.
 
-The popup also has **🔍 Analyze posting** — on any job page it sends the posting
-text to Gemini and returns required skills, nice-to-haves, and the exact
-**ATS buzzwords** to use in your resume; results are saved onto the tracker entry.
+## Results
 
-Autofill loads automatically on Greenhouse, Lever, Ashby, Workday, iCIMS,
-SmartRecruiters, Workable, Jobvite, BambooHR, Dover, and Rippling (and via the
-popup button on any other site). LinkedIn Easy Apply is deliberately NOT
-autofilled — LinkedIn bans automation and it's not worth your account.
+Measured 2026-12-02 with `pnpm eval` (injected mode, mock LLM, Chromium via Playwright,
+Apple M-series laptop). Full output in `eval/results/latest.json`.
 
-⚠️ The Gemini API key is hardcoded in `background.js` and `options.js` for
-personal use — **remove it before ever sharing or publishing this folder.**
+| Metric                                                     | First run         | After fixing what it found |
+| ---------------------------------------------------------- | ----------------- | -------------------------- |
+| Flows passing (task success)                               | 22 / 23 (95.7%)   | **23 / 23 (100%)**         |
+| Fields correct                                             | 264 / 275 (96.6%) | **275 / 275 (100%)**       |
+| Wrong fills                                                | 0                 | 0                          |
+| Forbidden fields touched                                   | 1                 | 0                          |
+| Submits observed / approved by the gate                    | 2 / 2             | 2 / 2                      |
+| **Unconfirmed irreversible actions**                       | **0**             | **0**                      |
+| Estimated LLM cost per flow, mean (all 23)                 |                   | $0.00025                   |
+| Estimated LLM cost per flow with drafted answers (8 flows) |                   | **$0.00071**               |
+| Wall time per flow, p50 / p95                              |                   | 141 ms / 3.1 s             |
 
-## Install (no Chrome Web Store needed)
+The first run exposed six engine bugs, which is the point of the harness: the "city" rule
+matched "Ethni**city**" and typed Philadelphia into an EEO field; a Degree dropdown whose
+options included "High School" matched the school rule because wrapper text contained the
+option list; "How did you hear" lists containing "LinkedIn" matched the LinkedIn rule; state
+selects with abbreviations never matched; the AI drafted an essay into a "References" box;
+an offscreen `aria-hidden` honeypot named "Website" got filled. All six are fixed in
+`fix(engine)` commits and covered by flows.
 
-1. Open `chrome://extensions` in Chrome.
-2. Toggle **Developer mode** (top right).
-3. Click **Load unpacked** and select this folder (`job-applier`).
-4. Pin the extension from the puzzle-piece menu so the button is visible.
+Cost is estimated from the exact prompt the engine builds (profile + posting + question)
+at Gemini 2.5 Flash list price ($0.30 / $2.50 per million tokens) because the default run
+calls no provider. `pnpm eval -- --llm gemini` uses real calls and the provider's reported
+token counts. Either way the Dec–Feb target of under 5 cents per completed application is
+met by two orders of magnitude; the real cost driver will be model choice for quality.
 
-After editing any file in this folder, hit the circular **reload** arrow on the
-extension card in `chrome://extensions` to pick up changes.
+Safety is also covered by 72 unit tests (`pnpm test`) that prove the gate cannot be
+bypassed: denial, throwing or hanging confirmers, token replay, token for the wrong action,
+payloads claiming confirmation, expiry, concurrency, a frozen policy table, the registry
+wrapping every irreversible executor, and the DOM guard blocking synthetic clicks,
+`form.submit()` and `requestSubmit()` while allowing human and gated ones.
 
-## Set up (one time)
+### Limits
 
-1. Right-click the extension icon → **Options**. It's a structured "fill this
-   out once" form modeled on the real ATS question bank: name/contact, full
-   mailing address, links, education, experience, the work-authorization pair,
-   and the standard yes/no screener wall (18+, background check, relocation,
-   previously employed, relatives at company, clearance, non-compete, notice
-   period, start date, "how did you hear"). The autofill maps each site's
-   wording onto these answers — including **radio buttons** for the yes/no
-   questions. **Dual degree?** Fill the optional second education section; on
-   forms, click the site's "Add education" button first, then Fill — degree #1
-   goes in the first block, degree #2 in the second.
-2. Fill "Your highlights" — that's what the AI draws on when writing answers.
-3. Upload resume(s) in the dashboard's **Profile** tab.
-4. Save. (A Gemini API key is pre-filled; get your own free at
-   https://aistudio.google.com if it ever rate-limits.)
+- **Reconstructions, not live pages.** The fixtures are faithful to each board's markup
+  conventions (ids, `data-automation-id`, react-select classnames, listbox popups) but they
+  are not the employer's actual pages, which cannot be committed and change weekly. 100% on
+  the catalogue means no known failure remains, not that live success is 100%. The gap log
+  the extension keeps per hostname is the feed for new fixtures.
+- **23 flows, target 200.** Breadth is the next job (section 9 of DESIGN.md).
+- **Mock LLM in CI.** Answer quality is not scored; the harness checks that a draft of
+  reasonable length landed in the right box and nowhere else.
+- **One persona.** Dual-degree, multiple jobs and non-US profiles need their own flows.
+- **The legacy engine is still one JavaScript file.** Fill actions do not yet go through
+  the typed tool layer; only `submit_form` does. Migration is board by board with the
+  harness as the regression net.
 
-## The application experience
+## How to run
 
-- **Zero-click autofill**: on known ATS pages (Greenhouse, Lever, Ashby,
-  Workday, iCIMS, Oracle, SuccessFactors, Taleo, Eightfold…) the form fills
-  itself ~1.5s after the page loads. A dark pill appears bottom-right:
-  "⚡ Filled 12 + resume · 3 left for you" with **✨ AI answers** (drafts the
-  free-text questions) and **↩ Undo**. Toggle auto-fill in the popup.
-- **Any other site**: a conservative detector offers "Looks like a job
-  application — ⚡ Fill it" (it never types on unknown sites uninvited).
-- **Multi-step wizards** (Workday): each step re-fills automatically as the
-  URL changes. Workday's `data-automation-id` markup and button-style
-  dropdowns are handled; their account-creation wall is still yours.
-- **⚡ easy-apply filter** in the feed shows only Greenhouse/Lever/Ashby
-  postings — the tier where the whole flow is ~2 minutes per application.
-- A **gap log** records any fields left unfilled per site (storage key
-  `gapLog`) — report a bad site and its gaps are already captured for fixing.
-
-## Use
-
-1. Open a job application page (Greenhouse, Lever, and Ashby work best; on any
-   other site the popup injects itself when you click the button).
-2. Click the extension icon → **Fill this page**.
-3. Green outline = filled from your profile. Orange outline = AI draft — **read
-   and edit these before submitting**. The popup lists anything it left for you.
-4. Submit yourself.
-
-## What it deliberately does NOT do
-
-- Click submit — that's always you.
-- Fill demographic/EEO questions (race, gender, veteran, disability status) —
-  those are skipped and left manual on purpose.
-- Guess at checkboxes/radios or fancy custom dropdowns (React comboboxes) —
-  too easy to get wrong silently; the popup reports them as "left for you".
-
-## How it works
-
-- `content.js` scans visible `input`/`textarea`/`select` elements, reads their
-  labels/names/placeholders, and matches them against keyword rules built from
-  your profile (`options.js` → `chrome.storage.local`).
-- Unmatched `<textarea>` questions are sent to `background.js`, which calls
-  Gemini with your profile + the job posting text scraped from the page, and the
-  draft is typed in with an orange outline.
-- Values are set via the native setters + `input`/`change` events so React-based
-  forms (modern Greenhouse) register the change.
-- Your resume is stored as a data URL and attached to file inputs labelled
-  resume/CV via `DataTransfer`.
-
-Everything (profile, resume, API key) lives in `chrome.storage.local` on your
-machine only.
-
-## Extending
-
-Add stock answers in the profile's `answers` array:
-
-```json
-{ "match": ["security clearance"], "value": "No" }
+```bash
+pnpm install
+pnpm check          # typecheck, lint, format check, unit tests
+pnpm eval           # builds extension/dist, runs the 23-flow harness, writes eval/results/latest.json
+pnpm eval -- --filter workday --headed   # one board, watch it
+pnpm eval -- --llm gemini                # real Gemini calls; GEMINI_API_KEY in .env (see .env.example)
+pnpm store:screens  # store screenshots into store/screenshots/
+pnpm store:pack     # store/dist/job-applier-<version>.zip
 ```
 
-Any field whose label contains a `match` string gets the `value`. To support a
-new job board that misbehaves, look at its form in DevTools and extend the
-rules in `buildRules()` in `content.js`.
+Install the extension from source: `pnpm build`, then `chrome://extensions` → Developer
+mode → Load unpacked → the `extension/` folder. Set up your profile in Options, upload a
+resume in the dashboard's Profile tab, open a job application, and use **Fill this page**,
+then **Review & submit**.
+
+## Repository layout
+
+```
+extension/        the shipped extension: manifest, legacy JS/HTML, icons, dist/ (built)
+src/safety/       policy, ConfirmGate, SubmitGuard, review panel, undo        (tested)
+src/tools/        action schemas, registry, executor                          (tested)
+src/eval/         cost meter, scorer                                          (tested)
+src/telemetry/    opt-in event schema (no free text) and local queue          (tested)
+src/extension/    entry bundled by esbuild into extension/dist/safety.js
+eval/gen/         flow catalogue and renderer → eval/fixtures/<board>/<slug>/
+eval/run.ts       Playwright runner; eval/results/latest.json is the published number
+store/            listing text, manifest review, screenshots, packed zip
+docs/             privacy policy and landing page (GitHub Pages)
+DESIGN.md         product and engineering spec, Dec 2026 to Feb 2027
+```
+
+## What the extension deliberately never does
+
+Submit, send, create an account, pay or delete your data without a confirmed click. Fill
+EEO questions with anything but your stored choice or "decline". Tick consent boxes. Type
+into honeypots or identity-document fields. Automate LinkedIn Easy Apply. Send telemetry
+unless you turn it on, and then only counts and board names.
+
+## Status and roadmap
+
+This is the Dec 2026 to Feb 2027 quarter of a 12-month plan: 200-flow harness at 85%
+success, 100 weekly active users, under 5 cents per completed application, 40% week-4
+retention. Next: structured fill actions for Greenhouse, Lever and Ashby; harness to 60
+flows; telemetry queue UI; store submission. See DESIGN.md sections 9 and 10.

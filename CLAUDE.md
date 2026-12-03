@@ -1,0 +1,52 @@
+# job-applier: project notes for Claude Code
+
+Chrome extension (MV3) that fills job applications with an LLM agent behind a confirm gate,
+plus a Playwright eval harness. Read DESIGN.md first; section 3 (safety) is non-negotiable.
+
+## Commands
+
+```bash
+pnpm install
+pnpm check                      # typecheck + lint + format:check + unit tests (CI job 1)
+pnpm test                       # vitest, happy-dom; src/**/*.test.ts
+pnpm build                      # esbuild src/extension/* -> extension/dist/
+pnpm eval                       # build + run eval/run.ts (CI job 2), writes eval/results/latest.json
+pnpm eval -- --filter lever --headed --llm mock|gemini --concurrency 4
+pnpm eval:gen                   # regenerate eval/fixtures from eval/gen/flows.ts (commit the output)
+pnpm store:screens / store:pack # store assets
+pnpm format                     # prettier (legacy extension/*.js|html are excluded on purpose)
+```
+
+## Architecture in one breath
+
+`extension/content.js` (legacy engine, plain JS) scans fields → keyword rules from the saved
+profile → sets values → collects `reviewEntries`. `extension/dist/safety.js` (bundled from
+`src/`) loads first and exposes `window.__japSafety`: one `ConfirmGate` whose confirmer is
+the review panel, one `SubmitGuard` on the document. `content.js` calls
+`SAFETY.reviewAndSubmit(entries)`; that is the only way anything gets submitted.
+`background.js` does LLM calls (Gemini key pool; optional local Claude bridge behind
+`settings.claudeBridge`) and keeps a local cost ledger.
+
+## Rules that keep the product safe
+
+- Never add a code path that activates a submit control outside `ConfirmGate.perform`.
+  The guard will block it anyway, and `pnpm eval` fails CI if a submit lands unapproved.
+- `IRREVERSIBLE` in `src/safety/policy.ts` only grows; a new irreversible kind needs a test
+  in `gate.test.ts`, a schema variant in `src/tools/schema.ts`, and a line in DESIGN.md 3.2.
+- Telemetry events have no free-text fields. Add fields as enums or counts only.
+- Fixtures never contain real employer content. Expected values come from `eval/profile.ts`.
+- Secrets: `.env` is gitignored; a Gemini key once lived in commit f30fd7c and must stay revoked.
+
+## Conventions
+
+TypeScript strict, ESLint strictTypeChecked, Prettier (110 cols), Vitest + happy-dom for
+unit tests, Playwright for the harness, conventional commits, MIT. New code goes in `src/`;
+touch `extension/*.js` only for minimal hooks into `dist/` or targeted engine fixes that a
+flow in `eval/gen/flows.ts` covers.
+
+## When the harness finds a bug
+
+1. Add or adjust a flow in `eval/gen/flows.ts` that reproduces it, `pnpm eval:gen`.
+2. Confirm it fails: `pnpm eval -- --filter <slug>`.
+3. Fix the engine, re-run, commit fixture and fix separately (`feat(eval)` then `fix(engine)`).
+4. Numbers in README "Results" come from `eval/results/latest.json`; update both together.
