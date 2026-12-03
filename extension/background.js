@@ -50,8 +50,10 @@ async function ensureAlarm() {
     chrome.alarms.create("inboxsync", { delayInMinutes: 2, periodInMinutes: 30 });
   }
 }
-chrome.runtime.onInstalled.addListener(async () => {
+chrome.runtime.onInstalled.addListener(async (details) => {
   rememberLoadedCode(); ensureAlarm();
+  // first install: the profile page is the whole onboarding (see docs/get-started.html)
+  if (details && details.reason === "install") chrome.runtime.openOptionsPage();
   await migrateWatchlist(); // before the first refresh, so new boards are in it
   gmailSync(false).catch(() => {}); refreshFeedInBackground();
 });
