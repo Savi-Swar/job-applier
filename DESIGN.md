@@ -280,6 +280,23 @@ Target: 20 flows this turn, 200 by end of February (section 9). Fixture generati
 scripted (`eval/gen/`) from a declarative spec per board so variants are cheap and
 expected values are derived from the same spec as the page.
 
+Two fixture sets, both run in CI:
+
+- **Curated** (`eval/fixtures/`, committed, 62 flows as of 2026-12-03): hand-written in
+  `eval/gen/flows.ts`, one twist each, the set whose failures get read one by one.
+- **Matrix** (`eval/fixtures-matrix/`, generated at eval time, 1,024 flows): 16 board styles
+  × 8 application shapes × 8 twists from `eval/gen/matrix.ts`, each field re-expressed in the
+  board's widget vocabulary. It exists to catch interactions the curated set only covers one at
+  a time (a wizard that splits a dual-education block, a fieldset around the whole form). Its
+  numbers are reported separately and never replace the curated ones.
+
+**Recorder** (`eval/record.ts`): opens a page and writes its structure only (labels, widget
+types, options, required marks, wizard steps) as a flow spec under `eval/recorded/`, with
+expectations suggested for labels the catalogue knows and `todo` where a human decides.
+`pnpm eval:gen` renders recorded specs like any flow; fields without an expectation are
+rendered but not scored. `--self-test` records all curated fixtures and must recover 95% of
+their known labels. No page text, employer name or posting body is kept.
+
 ### 5.2 Runner
 
 `eval/run.ts` (Playwright + bundled Chromium):
@@ -352,6 +369,11 @@ Events (schema in `src/telemetry/events.ts`, all fields enumerated, no free text
 
 Never collected: names, emails, addresses, resume text, answers, job titles, employers,
 URLs beyond the ATS host, free-text of any kind, IP address retained beyond the request.
+The background service worker is the only writer (`src/telemetry/service.ts`): it stamps
+`at`, `version` and `installId` itself, so a page script cannot forge or read the install id;
+opting in mints a fresh id, opting out deletes the id and the queue. The eval harness collects
+every event the engine emits and fails the run if one does not validate.
+
 Events are batched locally and sent at most once a day to a single endpoint named in the
 privacy policy. There is no server this quarter; events accumulate locally with a visible
 "Export my telemetry" button so the behavior is honest before the endpoint exists.

@@ -12,7 +12,10 @@ pnpm test                       # vitest, happy-dom; src/**/*.test.ts
 pnpm build                      # esbuild src/extension/* -> extension/dist/
 pnpm eval                       # build + run eval/run.ts (CI job 2), writes eval/results/latest.json
 pnpm eval -- --filter lever --headed --llm mock|gemini --concurrency 4
-pnpm eval:gen                   # regenerate eval/fixtures from eval/gen/flows.ts (commit the output)
+pnpm eval:gen                   # regenerate eval/fixtures from eval/gen/flows.ts + eval/recorded/*.json (commit the output)
+pnpm eval:matrix                # generate + run the 1,024-flow matrix (eval/fixtures-matrix, gitignored) -> eval/results/matrix-latest.json
+pnpm eval:record -- <url> --board lever --slug acme   # record a page's STRUCTURE into eval/recorded/
+pnpm eval:record -- --self-test # recorder must recover 95% of the curated fixtures' labels
 pnpm store:screens / store:pack # store assets
 pnpm format                     # prettier (legacy extension/*.js|html are excluded on purpose)
 ```
@@ -22,7 +25,9 @@ pnpm format                     # prettier (legacy extension/*.js|html are exclu
 `extension/content.js` (legacy engine, plain JS) scans fields → keyword rules from the saved
 profile → sets values → collects `reviewEntries`. `extension/dist/safety.js` (bundled from
 `src/`) loads first and exposes `window.__japSafety`: one `ConfirmGate` whose confirmer is
-the review panel, one `SubmitGuard` on the document. `content.js` calls
+the review panel, one `SubmitGuard` on the document, and `actions` (the typed tool layer in
+`src/tools`, through which simple fills run). `extension/dist/telemetry.js` is loaded by
+`background.js` with importScripts; the background is the only telemetry writer. `content.js` calls
 `SAFETY.reviewAndSubmit(entries)`; that is the only way anything gets submitted.
 `background.js` does LLM calls (Gemini key pool; optional local Claude bridge behind
 `settings.claudeBridge`) and keeps a local cost ledger.
@@ -33,7 +38,10 @@ the review panel, one `SubmitGuard` on the document. `content.js` calls
   The guard will block it anyway, and `pnpm eval` fails CI if a submit lands unapproved.
 - `IRREVERSIBLE` in `src/safety/policy.ts` only grows; a new irreversible kind needs a test
   in `gate.test.ts`, a schema variant in `src/tools/schema.ts`, and a line in DESIGN.md 3.2.
-- Telemetry events have no free-text fields. Add fields as enums or counts only.
+- Telemetry events have no free-text fields. Add fields as enums or counts only. The
+  harness validates every emitted event; `pnpm eval` fails on an invalid one.
+- Matrix numbers (`eval/results/matrix-latest.json`) are reported next to curated numbers,
+  never instead of them.
 - Fixtures never contain real employer content. Expected values come from `eval/profile.ts`.
 - Secrets: `.env` is gitignored; a Gemini key once lived in commit f30fd7c and must stay revoked.
 

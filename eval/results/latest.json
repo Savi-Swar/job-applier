@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-03T05:15:37.564Z",
+  "at": "2026-12-03T14:30:51.768Z",
   "llm": "mock",
   "costModel": "estimated from prompt/completion chars at gemini-2.5-flash list price",
   "aggregate": {
@@ -15,6 +15,8 @@
     "submitsObserved": 4,
     "submitsApproved": 4,
     "guardBlocked": 0,
+    "telemetryEvents": 78,
+    "telemetryInvalid": 0,
     "llmCalls": 15,
     "costUsdTotal": 0.010468800000000002,
     "costUsdMean": 0.00016885161290322584,
@@ -22,9 +24,9 @@
     "flowsWithLlm": 15,
     "costUsdP50": 0,
     "costUsdP95": 0.0007065,
-    "wallMsP50": 214,
-    "wallMsP95": 2945,
-    "totalWallMs": 16312
+    "wallMsP50": 75,
+    "wallMsP95": 2773,
+    "totalWallMs": 12411
   },
   "byBoard": {
     "ashby": {
@@ -186,12 +188,22 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 1271,
+      "wallMs": 732,
       "llmCalls": 0,
       "costUsd": 0,
       "guard": {
         "blocked": 0,
         "allowed": 1
+      },
+      "telemetry": {
+        "events": 4,
+        "invalid": 0,
+        "types": [
+          "fill_completed",
+          "review_opened",
+          "review_closed",
+          "submit_confirmed"
+        ]
       },
       "report": {
         "filled": 5,
@@ -314,12 +326,19 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 1727,
+      "wallMs": 1340,
       "llmCalls": 0,
       "costUsd": 0,
       "guard": {
         "blocked": 0,
         "allowed": 0
+      },
+      "telemetry": {
+        "events": 1,
+        "invalid": 0,
+        "types": [
+          "fill_completed"
+        ]
       },
       "report": {
         "filled": 9,
@@ -434,12 +453,19 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 699,
+      "wallMs": 248,
       "llmCalls": 0,
       "costUsd": 0,
       "guard": {
         "blocked": 0,
         "allowed": 0
+      },
+      "telemetry": {
+        "events": 1,
+        "invalid": 0,
+        "types": [
+          "fill_completed"
+        ]
       },
       "report": {
         "filled": 8,
@@ -572,12 +598,19 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 1236,
+      "wallMs": 855,
       "llmCalls": 1,
       "costUsd": 0.0006875999999999999,
       "guard": {
         "blocked": 0,
         "allowed": 0
+      },
+      "telemetry": {
+        "events": 1,
+        "invalid": 0,
+        "types": [
+          "fill_completed"
+        ]
       },
       "report": {
         "filled": 9,
@@ -701,12 +734,19 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 452,
+      "wallMs": 448,
       "llmCalls": 0,
       "costUsd": 0,
       "guard": {
         "blocked": 0,
         "allowed": 0
+      },
+      "telemetry": {
+        "events": 1,
+        "invalid": 0,
+        "types": [
+          "fill_completed"
+        ]
       },
       "report": {
         "filled": 8,
@@ -877,12 +917,19 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 216,
+      "wallMs": 64,
       "llmCalls": 0,
       "costUsd": 0,
       "guard": {
         "blocked": 0,
         "allowed": 0
+      },
+      "telemetry": {
+        "events": 1,
+        "invalid": 0,
+        "types": [
+          "fill_completed"
+        ]
       },
       "report": {
         "filled": 13,
@@ -1061,12 +1108,19 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 204,
+      "wallMs": 55,
       "llmCalls": 0,
       "costUsd": 0,
       "guard": {
         "blocked": 0,
         "allowed": 0
+      },
+      "telemetry": {
+        "events": 1,
+        "invalid": 0,
+        "types": [
+          "fill_completed"
+        ]
       },
       "report": {
         "filled": 14,
@@ -1173,12 +1227,19 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 166,
+      "wallMs": 75,
       "llmCalls": 0,
       "costUsd": 0,
       "guard": {
         "blocked": 0,
         "allowed": 0
+      },
+      "telemetry": {
+        "events": 1,
+        "invalid": 0,
+        "types": [
+          "fill_completed"
+        ]
       },
       "report": {
         "filled": 7,
@@ -1285,12 +1346,19 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 223,
+      "wallMs": 98,
       "llmCalls": 1,
       "costUsd": 0.0006923,
       "guard": {
         "blocked": 0,
         "allowed": 0
+      },
+      "telemetry": {
+        "events": 1,
+        "invalid": 0,
+        "types": [
+          "fill_completed"
+        ]
       },
       "report": {
         "filled": 5,
@@ -1396,12 +1464,19 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 740,
+      "wallMs": 659,
       "llmCalls": 0,
       "costUsd": 0,
       "guard": {
         "blocked": 0,
         "allowed": 0
+      },
+      "telemetry": {
+        "events": 1,
+        "invalid": 0,
+        "types": [
+          "fill_completed"
+        ]
       },
       "report": {
         "filled": 7,
@@ -1507,12 +1582,19 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 754,
+      "wallMs": 945,
       "llmCalls": 0,
       "costUsd": 0,
       "guard": {
         "blocked": 0,
         "allowed": 0
+      },
+      "telemetry": {
+        "events": 1,
+        "invalid": 0,
+        "types": [
+          "fill_completed"
+        ]
       },
       "report": {
         "filled": 6,
@@ -1626,12 +1708,19 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 134,
+      "wallMs": 140,
       "llmCalls": 0,
       "costUsd": 0,
       "guard": {
         "blocked": 0,
         "allowed": 0
+      },
+      "telemetry": {
+        "events": 1,
+        "invalid": 0,
+        "types": [
+          "fill_completed"
+        ]
       },
       "report": {
         "filled": 8,
@@ -1736,12 +1825,22 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 459,
+      "wallMs": 697,
       "llmCalls": 0,
       "costUsd": 0,
       "guard": {
         "blocked": 0,
         "allowed": 1
+      },
+      "telemetry": {
+        "events": 4,
+        "invalid": 0,
+        "types": [
+          "fill_completed",
+          "review_opened",
+          "review_closed",
+          "submit_confirmed"
+        ]
       },
       "report": {
         "filled": 7,
@@ -1856,12 +1955,19 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 747,
+      "wallMs": 628,
       "llmCalls": 0,
       "costUsd": 0,
       "guard": {
         "blocked": 0,
         "allowed": 0
+      },
+      "telemetry": {
+        "events": 1,
+        "invalid": 0,
+        "types": [
+          "fill_completed"
+        ]
       },
       "report": {
         "filled": 8,
@@ -1985,12 +2091,19 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 241,
+      "wallMs": 101,
       "llmCalls": 0,
       "costUsd": 0,
       "guard": {
         "blocked": 0,
         "allowed": 0
+      },
+      "telemetry": {
+        "events": 1,
+        "invalid": 0,
+        "types": [
+          "fill_completed"
+        ]
       },
       "report": {
         "filled": 8,
@@ -2097,12 +2210,22 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 636,
+      "wallMs": 352,
       "llmCalls": 0,
       "costUsd": 0,
       "guard": {
         "blocked": 0,
         "allowed": 1
+      },
+      "telemetry": {
+        "events": 4,
+        "invalid": 0,
+        "types": [
+          "fill_completed",
+          "review_opened",
+          "review_closed",
+          "submit_confirmed"
+        ]
       },
       "report": {
         "filled": 7,
@@ -2237,12 +2360,19 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 696,
+      "wallMs": 615,
       "llmCalls": 0,
       "costUsd": 0,
       "guard": {
         "blocked": 0,
         "allowed": 0
+      },
+      "telemetry": {
+        "events": 1,
+        "invalid": 0,
+        "types": [
+          "fill_completed"
+        ]
       },
       "report": {
         "filled": 8,
@@ -2411,12 +2541,19 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 242,
+      "wallMs": 83,
       "llmCalls": 0,
       "costUsd": 0,
       "guard": {
         "blocked": 0,
         "allowed": 0
+      },
+      "telemetry": {
+        "events": 1,
+        "invalid": 0,
+        "types": [
+          "fill_completed"
+        ]
       },
       "report": {
         "filled": 10,
@@ -2615,12 +2752,19 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 2945,
+      "wallMs": 2773,
       "llmCalls": 1,
       "costUsd": 0.0007065,
       "guard": {
         "blocked": 0,
         "allowed": 0
+      },
+      "telemetry": {
+        "events": 1,
+        "invalid": 0,
+        "types": [
+          "fill_completed"
+        ]
       },
       "report": {
         "filled": 16,
@@ -2772,12 +2916,19 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 114,
+      "wallMs": 68,
       "llmCalls": 0,
       "costUsd": 0,
       "guard": {
         "blocked": 0,
         "allowed": 0
+      },
+      "telemetry": {
+        "events": 1,
+        "invalid": 0,
+        "types": [
+          "fill_completed"
+        ]
       },
       "report": {
         "filled": 12,
@@ -2892,12 +3043,19 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 165,
+      "wallMs": 77,
       "llmCalls": 0,
       "costUsd": 0,
       "guard": {
         "blocked": 0,
         "allowed": 0
+      },
+      "telemetry": {
+        "events": 1,
+        "invalid": 0,
+        "types": [
+          "fill_completed"
+        ]
       },
       "report": {
         "filled": 6,
@@ -3058,12 +3216,19 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 183,
+      "wallMs": 70,
       "llmCalls": 1,
       "costUsd": 0.0007522000000000001,
       "guard": {
         "blocked": 0,
         "allowed": 0
+      },
+      "telemetry": {
+        "events": 1,
+        "invalid": 0,
+        "types": [
+          "fill_completed"
+        ]
       },
       "report": {
         "filled": 10,
@@ -3235,12 +3400,19 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 133,
+      "wallMs": 76,
       "llmCalls": 0,
       "costUsd": 0,
       "guard": {
         "blocked": 0,
         "allowed": 0
+      },
+      "telemetry": {
+        "events": 1,
+        "invalid": 0,
+        "types": [
+          "fill_completed"
+        ]
       },
       "report": {
         "filled": 14,
@@ -3393,12 +3565,19 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 184,
+      "wallMs": 67,
       "llmCalls": 1,
       "costUsd": 0.0006883,
       "guard": {
         "blocked": 0,
         "allowed": 0
+      },
+      "telemetry": {
+        "events": 1,
+        "invalid": 0,
+        "types": [
+          "fill_completed"
+        ]
       },
       "report": {
         "filled": 8,
@@ -3559,12 +3738,19 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 198,
+      "wallMs": 65,
       "llmCalls": 0,
       "costUsd": 0,
       "guard": {
         "blocked": 0,
         "allowed": 0
+      },
+      "telemetry": {
+        "events": 1,
+        "invalid": 0,
+        "types": [
+          "fill_completed"
+        ]
       },
       "report": {
         "filled": 13,
@@ -3702,12 +3888,19 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 138,
+      "wallMs": 55,
       "llmCalls": 0,
       "costUsd": 0,
       "guard": {
         "blocked": 0,
         "allowed": 0
+      },
+      "telemetry": {
+        "events": 1,
+        "invalid": 0,
+        "types": [
+          "fill_completed"
+        ]
       },
       "report": {
         "filled": 9,
@@ -3860,12 +4053,19 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 214,
+      "wallMs": 62,
       "llmCalls": 0,
       "costUsd": 0,
       "guard": {
         "blocked": 0,
         "allowed": 0
+      },
+      "telemetry": {
+        "events": 1,
+        "invalid": 0,
+        "types": [
+          "fill_completed"
+        ]
       },
       "report": {
         "filled": 9,
@@ -3988,12 +4188,19 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 231,
+      "wallMs": 55,
       "llmCalls": 0,
       "costUsd": 0,
       "guard": {
         "blocked": 0,
         "allowed": 0
+      },
+      "telemetry": {
+        "events": 1,
+        "invalid": 0,
+        "types": [
+          "fill_completed"
+        ]
       },
       "report": {
         "filled": 7,
@@ -4164,12 +4371,19 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 176,
+      "wallMs": 65,
       "llmCalls": 0,
       "costUsd": 0,
       "guard": {
         "blocked": 0,
         "allowed": 0
+      },
+      "telemetry": {
+        "events": 1,
+        "invalid": 0,
+        "types": [
+          "fill_completed"
+        ]
       },
       "report": {
         "filled": 14,
@@ -4330,12 +4544,19 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 240,
+      "wallMs": 77,
       "llmCalls": 1,
       "costUsd": 0.0007187000000000001,
       "guard": {
         "blocked": 0,
         "allowed": 0
+      },
+      "telemetry": {
+        "events": 1,
+        "invalid": 0,
+        "types": [
+          "fill_completed"
+        ]
       },
       "report": {
         "filled": 12,
@@ -4450,12 +4671,19 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 209,
+      "wallMs": 60,
       "llmCalls": 0,
       "costUsd": 0,
       "guard": {
         "blocked": 0,
         "allowed": 0
+      },
+      "telemetry": {
+        "events": 1,
+        "invalid": 0,
+        "types": [
+          "fill_completed"
+        ]
       },
       "report": {
         "filled": 8,
@@ -4560,12 +4788,19 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 205,
+      "wallMs": 87,
       "llmCalls": 0,
       "costUsd": 0,
       "guard": {
         "blocked": 0,
         "allowed": 0
+      },
+      "telemetry": {
+        "events": 1,
+        "invalid": 0,
+        "types": [
+          "fill_completed"
+        ]
       },
       "report": {
         "filled": 7,
@@ -4688,12 +4923,19 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 259,
+      "wallMs": 88,
       "llmCalls": 1,
       "costUsd": 0.0006682999999999999,
       "guard": {
         "blocked": 0,
         "allowed": 0
+      },
+      "telemetry": {
+        "events": 1,
+        "invalid": 0,
+        "types": [
+          "fill_completed"
+        ]
       },
       "report": {
         "filled": 7,
@@ -4846,12 +5088,19 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 258,
+      "wallMs": 84,
       "llmCalls": 0,
       "costUsd": 0,
       "guard": {
         "blocked": 0,
         "allowed": 0
+      },
+      "telemetry": {
+        "events": 1,
+        "invalid": 0,
+        "types": [
+          "fill_completed"
+        ]
       },
       "report": {
         "filled": 11,
@@ -4976,12 +5225,19 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 257,
+      "wallMs": 75,
       "llmCalls": 0,
       "costUsd": 0,
       "guard": {
         "blocked": 0,
         "allowed": 0
+      },
+      "telemetry": {
+        "events": 1,
+        "invalid": 0,
+        "types": [
+          "fill_completed"
+        ]
       },
       "report": {
         "filled": 9,
@@ -5087,12 +5343,19 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 194,
+      "wallMs": 68,
       "llmCalls": 0,
       "costUsd": 0,
       "guard": {
         "blocked": 0,
         "allowed": 0
+      },
+      "telemetry": {
+        "events": 1,
+        "invalid": 0,
+        "types": [
+          "fill_completed"
+        ]
       },
       "report": {
         "filled": 7,
@@ -5224,12 +5487,19 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 161,
+      "wallMs": 71,
       "llmCalls": 0,
       "costUsd": 0,
       "guard": {
         "blocked": 0,
         "allowed": 0
+      },
+      "telemetry": {
+        "events": 1,
+        "invalid": 0,
+        "types": [
+          "fill_completed"
+        ]
       },
       "report": {
         "filled": 6,
@@ -5350,12 +5620,19 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 181,
+      "wallMs": 61,
       "llmCalls": 0,
       "costUsd": 0,
       "guard": {
         "blocked": 0,
         "allowed": 0
+      },
+      "telemetry": {
+        "events": 1,
+        "invalid": 0,
+        "types": [
+          "fill_completed"
+        ]
       },
       "report": {
         "filled": 7,
@@ -5489,12 +5766,19 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 229,
+      "wallMs": 64,
       "llmCalls": 0,
       "costUsd": 0,
       "guard": {
         "blocked": 0,
         "allowed": 0
+      },
+      "telemetry": {
+        "events": 1,
+        "invalid": 0,
+        "types": [
+          "fill_completed"
+        ]
       },
       "report": {
         "filled": 9,
@@ -5633,12 +5917,19 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 205,
+      "wallMs": 64,
       "llmCalls": 1,
       "costUsd": 0.0006868999999999999,
       "guard": {
         "blocked": 0,
         "allowed": 0
+      },
+      "telemetry": {
+        "events": 1,
+        "invalid": 0,
+        "types": [
+          "fill_completed"
+        ]
       },
       "report": {
         "filled": 9,
@@ -5728,12 +6019,19 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 172,
+      "wallMs": 66,
       "llmCalls": 1,
       "costUsd": 0.0006697999999999999,
       "guard": {
         "blocked": 0,
         "allowed": 0
+      },
+      "telemetry": {
+        "events": 1,
+        "invalid": 0,
+        "types": [
+          "fill_completed"
+        ]
       },
       "report": {
         "filled": 4,
@@ -5902,12 +6200,19 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 204,
+      "wallMs": 70,
       "llmCalls": 1,
       "costUsd": 0.0007507999999999999,
       "guard": {
         "blocked": 0,
         "allowed": 0
+      },
+      "telemetry": {
+        "events": 1,
+        "invalid": 0,
+        "types": [
+          "fill_completed"
+        ]
       },
       "report": {
         "filled": 8,
@@ -6060,12 +6365,19 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 199,
+      "wallMs": 63,
       "llmCalls": 1,
       "costUsd": 0.0006882,
       "guard": {
         "blocked": 0,
         "allowed": 0
+      },
+      "telemetry": {
+        "events": 1,
+        "invalid": 0,
+        "types": [
+          "fill_completed"
+        ]
       },
       "report": {
         "filled": 10,
@@ -6188,12 +6500,19 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 5466,
+      "wallMs": 5329,
       "llmCalls": 1,
       "costUsd": 0.0006922,
       "guard": {
         "blocked": 0,
         "allowed": 0
+      },
+      "telemetry": {
+        "events": 1,
+        "invalid": 0,
+        "types": [
+          "fill_completed"
+        ]
       },
       "report": {
         "filled": 8,
@@ -6327,12 +6646,19 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 150,
+      "wallMs": 76,
       "llmCalls": 1,
       "costUsd": 0.0006998,
       "guard": {
         "blocked": 0,
         "allowed": 0
+      },
+      "telemetry": {
+        "events": 1,
+        "invalid": 0,
+        "types": [
+          "fill_completed"
+        ]
       },
       "report": {
         "filled": 8,
@@ -6447,12 +6773,19 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 151,
+      "wallMs": 75,
       "llmCalls": 0,
       "costUsd": 0,
       "guard": {
         "blocked": 0,
         "allowed": 0
+      },
+      "telemetry": {
+        "events": 1,
+        "invalid": 0,
+        "types": [
+          "fill_completed"
+        ]
       },
       "report": {
         "filled": 8,
@@ -6547,12 +6880,19 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 183,
+      "wallMs": 66,
       "llmCalls": 0,
       "costUsd": 0,
       "guard": {
         "blocked": 0,
         "allowed": 0
+      },
+      "telemetry": {
+        "events": 1,
+        "invalid": 0,
+        "types": [
+          "fill_completed"
+        ]
       },
       "report": {
         "filled": 5,
@@ -6676,12 +7016,19 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 156,
+      "wallMs": 59,
       "llmCalls": 0,
       "costUsd": 0,
       "guard": {
         "blocked": 0,
         "allowed": 0
+      },
+      "telemetry": {
+        "events": 1,
+        "invalid": 0,
+        "types": [
+          "fill_completed"
+        ]
       },
       "report": {
         "filled": 9,
@@ -6806,12 +7153,19 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 160,
+      "wallMs": 54,
       "llmCalls": 0,
       "costUsd": 0,
       "guard": {
         "blocked": 0,
         "allowed": 0
+      },
+      "telemetry": {
+        "events": 1,
+        "invalid": 0,
+        "types": [
+          "fill_completed"
+        ]
       },
       "report": {
         "filled": 9,
@@ -6971,12 +7325,19 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 172,
+      "wallMs": 55,
       "llmCalls": 0,
       "costUsd": 0,
       "guard": {
         "blocked": 0,
         "allowed": 0
+      },
+      "telemetry": {
+        "events": 1,
+        "invalid": 0,
+        "types": [
+          "fill_completed"
+        ]
       },
       "report": {
         "filled": 9,
@@ -7109,12 +7470,19 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 166,
+      "wallMs": 56,
       "llmCalls": 0,
       "costUsd": 0,
       "guard": {
         "blocked": 0,
         "allowed": 0
+      },
+      "telemetry": {
+        "events": 1,
+        "invalid": 0,
+        "types": [
+          "fill_completed"
+        ]
       },
       "report": {
         "filled": 10,
@@ -7247,12 +7615,19 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 157,
+      "wallMs": 55,
       "llmCalls": 0,
       "costUsd": 0,
       "guard": {
         "blocked": 0,
         "allowed": 0
+      },
+      "telemetry": {
+        "events": 1,
+        "invalid": 0,
+        "types": [
+          "fill_completed"
+        ]
       },
       "report": {
         "filled": 10,
@@ -7348,12 +7723,19 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 234,
+      "wallMs": 56,
       "llmCalls": 0,
       "costUsd": 0,
       "guard": {
         "blocked": 0,
         "allowed": 0
+      },
+      "telemetry": {
+        "events": 1,
+        "invalid": 0,
+        "types": [
+          "fill_completed"
+        ]
       },
       "report": {
         "filled": 6,
@@ -7481,12 +7863,20 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 696,
+      "wallMs": 396,
       "llmCalls": 0,
       "costUsd": 0,
       "guard": {
         "blocked": 0,
         "allowed": 0
+      },
+      "telemetry": {
+        "events": 2,
+        "invalid": 0,
+        "types": [
+          "fill_completed",
+          "fill_completed"
+        ]
       },
       "report": {
         "filled": 9,
@@ -7601,12 +7991,19 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 220,
+      "wallMs": 49,
       "llmCalls": 1,
       "costUsd": 0.0006659,
       "guard": {
         "blocked": 0,
         "allowed": 0
+      },
+      "telemetry": {
+        "events": 1,
+        "invalid": 0,
+        "types": [
+          "fill_completed"
+        ]
       },
       "report": {
         "filled": 7,
@@ -7775,12 +8172,19 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 195,
+      "wallMs": 63,
       "llmCalls": 1,
       "costUsd": 0.0007013,
       "guard": {
         "blocked": 0,
         "allowed": 0
+      },
+      "telemetry": {
+        "events": 1,
+        "invalid": 0,
+        "types": [
+          "fill_completed"
+        ]
       },
       "report": {
         "filled": 13,
@@ -7923,12 +8327,19 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 177,
+      "wallMs": 58,
       "llmCalls": 0,
       "costUsd": 0,
       "guard": {
         "blocked": 0,
         "allowed": 0
+      },
+      "telemetry": {
+        "events": 1,
+        "invalid": 0,
+        "types": [
+          "fill_completed"
+        ]
       },
       "report": {
         "filled": 6,
@@ -8071,12 +8482,23 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 1840,
+      "wallMs": 1542,
       "llmCalls": 0,
       "costUsd": 0,
       "guard": {
         "blocked": 0,
         "allowed": 1
+      },
+      "telemetry": {
+        "events": 5,
+        "invalid": 0,
+        "types": [
+          "fill_completed",
+          "fill_completed",
+          "review_opened",
+          "review_closed",
+          "submit_confirmed"
+        ]
       },
       "report": {
         "filled": 10,
@@ -8192,12 +8614,19 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 3152,
+      "wallMs": 3054,
       "llmCalls": 0,
       "costUsd": 0,
       "guard": {
         "blocked": 0,
         "allowed": 0
+      },
+      "telemetry": {
+        "events": 1,
+        "invalid": 0,
+        "types": [
+          "fill_completed"
+        ]
       },
       "report": {
         "filled": 5,
@@ -8348,12 +8777,19 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 1322,
+      "wallMs": 1249,
       "llmCalls": 0,
       "costUsd": 0,
       "guard": {
         "blocked": 0,
         "allowed": 0
+      },
+      "telemetry": {
+        "events": 1,
+        "invalid": 0,
+        "types": [
+          "fill_completed"
+        ]
       },
       "report": {
         "filled": 11,
@@ -8553,12 +8989,21 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 6445,
+      "wallMs": 6315,
       "llmCalls": 0,
       "costUsd": 0,
       "guard": {
         "blocked": 0,
         "allowed": 0
+      },
+      "telemetry": {
+        "events": 3,
+        "invalid": 0,
+        "types": [
+          "fill_completed",
+          "fill_completed",
+          "fill_completed"
+        ]
       },
       "report": {
         "filled": 17,
@@ -8664,12 +9109,19 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 1333,
+      "wallMs": 1259,
       "llmCalls": 0,
       "costUsd": 0,
       "guard": {
         "blocked": 0,
         "allowed": 0
+      },
+      "telemetry": {
+        "events": 1,
+        "invalid": 0,
+        "types": [
+          "fill_completed"
+        ]
       },
       "report": {
         "filled": 8,

@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Job Applier",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "Fills job applications from your profile, drafts answers with AI, and submits only after you review and confirm.",
   "permissions": [
     "storage",

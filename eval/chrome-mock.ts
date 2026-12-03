@@ -14,7 +14,7 @@ export function chromeMockScript(seed: unknown): string {
     runtime: {
       onMessage: { addListener: (fn) => listeners.push(fn) },
       getURL: (p) => p,
-      getManifest: () => ({ version: "2.0.0" }),
+      getManifest: () => ({ version: "2.1.0" }),
       sendMessage: async (msg) => {
         if (msg.type === "PING") return { ok: true };
         if (msg.type === "TELEMETRY_RECORD") { window.__japMock.telemetry.push(msg.event); return { ok: true }; }

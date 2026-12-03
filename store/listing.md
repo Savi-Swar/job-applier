@@ -108,6 +108,6 @@ returns text only.
 2. Pay the one-time $5 developer registration and complete identity verification.
 3. Enable GitHub Pages (Settings → Pages → Deploy from branch `master`, folder `/docs`) so the
    privacy policy URL resolves.
-4. `pnpm store:pack` and upload `store/dist/job-applier-2.0.0.zip`.
+4. `pnpm store:pack` and upload `store/dist/job-applier-2.1.0.zip`.
 5. Paste the fields above. Upload the four screenshots and the promo tile.
 6. Visibility: Unlisted for the first 10 users, then Public.

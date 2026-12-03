@@ -49,13 +49,13 @@ at 1280×800 and the 440×280 promo tile), and the packer.
 cd ~/Projects/job-applier && pnpm install && pnpm build && pnpm store:pack
 ```
 
-Output: `store/dist/job-applier-2.0.0.zip`.
+Output: `store/dist/job-applier-2.1.0.zip`.
 
 2. Open https://chrome.google.com/webstore/devconsole, sign in with the Google account you
    want to publish under (this is public as the publisher).
 3. Accept the Developer Agreement, pay the **$5 one-time registration fee** (card, Google
    Pay). Verify the contact email when prompted.
-4. Click **New item** → upload `store/dist/job-applier-2.0.0.zip`.
+4. Click **New item** → upload `store/dist/job-applier-2.1.0.zip`.
 5. **Store listing** tab: paste from `store/listing.md` in order (Name, Summary, Category,
    Language, Detailed description). Upload the 4 screenshots and the promo tile from
    `store/screenshots/`.

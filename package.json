@@ -1,6 +1,6 @@
 {
   "name": "job-applier",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "private": true,
   "description": "Chrome extension that fills job applications with an LLM agent, gated by a confirm-before-submit safety layer and measured by a public eval harness.",
   "license": "MIT",
