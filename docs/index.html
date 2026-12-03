@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Job Applier: autofill and AI answers, submit only when you say so</title>
+    <style>
+      body {
+        margin: 0;
+        font:
+          17px/1.55 -apple-system,
+          system-ui,
+          sans-serif;
+        color: #1f2328;
+      }
+      header {
+        background: linear-gradient(135deg, #0f172a, #1e3a8a);
+        color: #e2e8f0;
+        padding: 72px 20px;
+      }
+      .in {
+        max-width: 860px;
+        margin: 0 auto;
+      }
+      h1 {
+        font-size: 40px;
+        margin: 0 0 12px;
+        color: #fff;
+      }
+      .lead {
+        font-size: 21px;
+        max-width: 640px;
+      }
+      .cta {
+        display: inline-block;
+        margin-top: 24px;
+        background: #fff;
+        color: #1e3a8a;
+        font-weight: 700;
+        padding: 12px 20px;
+        border-radius: 8px;
+        text-decoration: none;
+      }
+      section {
+        padding: 48px 20px;
+      }
+      h2 {
+        font-size: 26px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 24px;
+      }
+      .card {
+        background: #f6f7f9;
+        border: 1px solid #e3e6ea;
+        border-radius: 10px;
+        padding: 18px;
+      }
+      .num {
+        font-size: 34px;
+        font-weight: 700;
+        color: #1e3a8a;
+      }
+      footer {
+        padding: 32px 20px;
+        color: #59636e;
+        border-top: 1px solid #e3e6ea;
+      }
+      a {
+        color: #1a6feb;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="in">
+        <h1>Job Applier</h1>
+        <p class="lead">
+          A Chrome extension that fills job applications from your profile, drafts the essay questions with
+          AI, shows you every value, and submits only when you click. Nothing irreversible ever happens
+          without you.
+        </p>
+        <a class="cta" href="https://github.com/Savi-Swar/job-applier">View on GitHub</a>
+        <p style="margin-top: 14px; font-size: 14px; opacity: 0.8">
+          Chrome Web Store listing coming soon. Install from source today: see the README.
+        </p>
+      </div>
+    </header>
+    <section>
+      <div class="in">
+        <h2>Measured, not promised</h2>
+        <div class="grid">
+          <div class="card">
+            <div class="num">23</div>
+            reconstructed application flows across 11 job boards in the public eval harness
+          </div>
+          <div class="card">
+            <div class="num">100%</div>
+            task success on those flows after the first round of fixes (first run: 95.7%)
+          </div>
+          <div class="card">
+            <div class="num">0</div>
+            unconfirmed irreversible actions, enforced by a confirm gate with 70+ tests and a CI check
+          </div>
+          <div class="card">
+            <div class="num">&lt;0.1¢</div>
+            estimated AI cost per application that needs drafted answers (Gemini 2.5 Flash list price)
+          </div>
+        </div>
+        <p style="margin-top: 18px; color: #59636e">
+          The flows are faithful reconstructions, not live employer pages. Numbers, method and limits are in
+          the <a href="https://github.com/Savi-Swar/job-applier#results">README</a>.
+        </p>
+      </div>
+    </section>
+    <section style="background: #f6f7f9">
+      <div class="in">
+        <h2>How the safety layer works</h2>
+        <p>
+          Every action the agent can take is classified. Reversible edits (typing, picking options) run freely
+          and record an undo. Irreversible ones (submitting, sending, paying, deleting your data) can only run
+          through a confirm gate that mints a single-use token from a real click on the review panel. A second
+          layer watches the page itself and stops any script-initiated submit that does not carry a live
+          token, while never touching a human click.
+        </p>
+      </div>
+    </section>
+    <footer>
+      <div class="in">
+        <a href="privacy.html">Privacy policy</a> ·
+        <a href="https://github.com/Savi-Swar/job-applier/blob/master/DESIGN.md">Design spec</a> · MIT
+        licensed
+      </div>
+    </footer>
+  </body>
+</html>
