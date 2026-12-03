@@ -101,7 +101,10 @@ const strArray =
   (v, p, issues) => {
     if (!Array.isArray(v)) issues.push(`${p}: expected array`);
     else if (v.length > max) issues.push(`${p}: too many items`);
-    else v.forEach((x, i) => { each(x, `${p}.${String(i)}`, issues); });
+    else
+      v.forEach((x, i) => {
+        each(x, `${p}.${String(i)}`, issues);
+      });
   };
 
 const TARGET_SHAPE: Record<string, Check> = { selector: str(500, 1), label: str(300), fieldText: str(1000) };
