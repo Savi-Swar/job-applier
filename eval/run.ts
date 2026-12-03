@@ -54,7 +54,10 @@ const HEADED = args.includes("--headed");
 const CONCURRENCY = Number(opt("concurrency") ?? "4");
 
 const ROOT = process.cwd();
-const FIXTURES = join(ROOT, "eval", "fixtures");
+// --fixtures picks the set: eval/fixtures (curated, committed) or eval/fixtures-matrix (generated).
+const FIXTURES = join(ROOT, opt("fixtures") ?? join("eval", "fixtures"));
+// --out names the summary file inside eval/results (default latest.json).
+const OUT_NAME = opt("out") ?? "latest.json";
 const CONTENT_JS = readFileSync(join(ROOT, "extension", "content.js"), "utf8");
 const SAFETY_JS_PATH = join(ROOT, "extension", "dist", "safety.js");
 if (!existsSync(SAFETY_JS_PATH)) throw new Error("extension/dist/safety.js missing: run pnpm build");
@@ -406,8 +409,7 @@ async function main(): Promise<void> {
   mkdirSync(join(ROOT, "eval", "results"), { recursive: true });
   const stamp = out.at.replace(/[:.]/g, "-");
   writeFileSync(join(ROOT, "eval", "results", `${stamp}.json`), JSON.stringify(out, null, 2) + "\n");
-  if (!FILTER)
-    writeFileSync(join(ROOT, "eval", "results", "latest.json"), JSON.stringify(out, null, 2) + "\n");
+  if (!FILTER) writeFileSync(join(ROOT, "eval", "results", OUT_NAME), JSON.stringify(out, null, 2) + "\n");
 
   console.log("");
   console.log(

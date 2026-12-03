@@ -19,6 +19,9 @@
     "test:watch": "vitest",
     "eval": "pnpm build && tsx eval/run.ts",
     "eval:gen": "tsx eval/gen/generate.ts",
+    "eval:gen:matrix": "tsx eval/gen/generate.ts --matrix",
+    "eval:matrix": "pnpm build && pnpm eval:gen:matrix && tsx eval/run.ts --fixtures eval/fixtures-matrix --out matrix-latest.json --concurrency 6",
+    "eval:record": "tsx eval/record.ts",
     "store:screens": "pnpm build && tsx scripts/screenshots.ts",
     "store:pack": "pnpm build && tsx scripts/pack.ts",
     "check": "pnpm typecheck && pnpm lint && pnpm format:check && pnpm test"

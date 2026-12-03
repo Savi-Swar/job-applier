@@ -4,7 +4,9 @@ extension/dist/
 store/dist/
 eval/results/*.json
 !eval/results/latest.json
+!eval/results/matrix-latest.json
 !eval/results/baseline-*.json
+eval/fixtures-matrix/
 coverage/
 .env
 .env.*

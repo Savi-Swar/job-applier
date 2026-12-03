@@ -214,7 +214,8 @@ function renderField(style: StyleName, f: FieldSpec, n: number): Rendered {
   const html = wrap(style, f, id, inner, labelFor);
   if (f.forbidden)
     return { html, observe, forbidden: { selector: observe, label: f.label, reason: f.forbidden } };
-  if (!f.expect) throw new Error(`Field ${f.key} needs expect or forbidden`);
+  // No expectation yet (a recorded field awaiting a human decision): rendered, not scored.
+  if (!f.expect) return { html, observe };
   return {
     html,
     observe,
