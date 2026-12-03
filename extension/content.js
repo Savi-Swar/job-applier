@@ -383,7 +383,7 @@ if (!window.__jobApplierLoaded) {
     let opts = optionsIn(menu);
     for (const c of cands) {
       const m = matchOption(opts, c);
-      if (m) { clickReact(m); await sleep(120); comboDeadStreak = 0; return true; }
+      if (m) { clickReact(m); await sleep(120); comboDeadStreak = 0; return m.textContent.trim() || true; }
     }
     const value0 = cands[0]; // for the search path below
 
@@ -400,7 +400,7 @@ if (!window.__jobApplierLoaded) {
       if (opts.length) sawOptions = true;
       for (const c of cands) {
         const m = matchOption(opts, c);
-        if (m) { clickReact(m); await sleep(150); comboDeadStreak = 0; return true; }
+        if (m) { clickReact(m); await sleep(150); comboDeadStreak = 0; return m.textContent.trim() || true; }
       }
       // options loaded but none match → stop waiting (prefix retry or give up)
       if (sawOptions && performance.now() - t0 > 700) break;
@@ -835,7 +835,12 @@ if (!window.__jobApplierLoaded) {
           report.filled.push(fieldQuestion(el) || rule.keys[0]);
           reviewEntries.push({
             label: fieldQuestion(el) || rule.keys[0],
-            value: type === "radio" ? ownLabel(el) : el.tagName === "SELECT" ? (el.selectedOptions[0]?.textContent || String(val)).trim() : String(el.value || val),
+            value:
+              type === "radio" ? ownLabel(el)
+              : el.tagName === "SELECT" ? (el.selectedOptions[0]?.textContent || String(val)).trim()
+              : el.tagName === "BUTTON" ? el.textContent.trim()
+              : typeof ok === "string" ? ok
+              : String(el.value || val),
             source: rule.fromAnswers ? "answer" : "profile",
           });
           continue;

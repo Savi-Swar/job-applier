@@ -522,7 +522,10 @@ async function recordLlmCost(model, inputTokens, outputTokens, source, latencyMs
 async function callGemini(prompt, { json = false, long = false } = {}) {
   // Claude (Max plan, free) first; Gemini free tier as the fallback
   const t0 = Date.now();
-  try {
+  // The local Claude CLI bridge is a developer convenience, off unless enabled in
+  // Options, so ordinary users never pay a probe round-trip per draft.
+  const { settings: llmSettings = {} } = await chrome.storage.local.get("settings");
+  if (llmSettings.claudeBridge === true) try {
     const text = await callClaudeBridge(prompt);
     if (text?.trim()) {
       recordLlmCost("claude-bridge", Math.ceil(prompt.length / 4), Math.ceil(text.length / 4), "estimate", Date.now() - t0).catch(() => {});

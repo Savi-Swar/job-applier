@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-03T04:32:02.282Z",
+  "at": "2026-12-03T04:36:51.909Z",
   "llm": "mock",
   "costModel": "estimated from prompt/completion chars at gemini-2.5-flash list price",
   "aggregate": {
@@ -22,9 +22,9 @@
     "flowsWithLlm": 8,
     "costUsdP50": 0,
     "costUsdP95": 0.0007187000000000001,
-    "wallMsP50": 526,
-    "wallMsP95": 3225,
-    "totalWallMs": 12948
+    "wallMsP50": 141,
+    "wallMsP95": 3107,
+    "totalWallMs": 9140
   },
   "byBoard": {
     "ashby": {
@@ -161,7 +161,7 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 2023,
+      "wallMs": 624,
       "llmCalls": 0,
       "costUsd": 0,
       "guard": {
@@ -289,7 +289,7 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 2026,
+      "wallMs": 1371,
       "llmCalls": 0,
       "costUsd": 0,
       "guard": {
@@ -427,7 +427,7 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 1551,
+      "wallMs": 897,
       "llmCalls": 1,
       "costUsd": 0.0006875999999999999,
       "guard": {
@@ -609,7 +609,7 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 1248,
+      "wallMs": 284,
       "llmCalls": 0,
       "costUsd": 0,
       "guard": {
@@ -729,7 +729,7 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 848,
+      "wallMs": 608,
       "llmCalls": 0,
       "costUsd": 0,
       "guard": {
@@ -838,7 +838,7 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 726,
+      "wallMs": 350,
       "llmCalls": 0,
       "costUsd": 0,
       "guard": {
@@ -1042,7 +1042,7 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 3048,
+      "wallMs": 2814,
       "llmCalls": 1,
       "costUsd": 0.0007065,
       "guard": {
@@ -1160,7 +1160,7 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 319,
+      "wallMs": 100,
       "llmCalls": 0,
       "costUsd": 0,
       "guard": {
@@ -1326,7 +1326,7 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 348,
+      "wallMs": 141,
       "llmCalls": 1,
       "costUsd": 0.0007522000000000001,
       "guard": {
@@ -1503,7 +1503,7 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 348,
+      "wallMs": 134,
       "llmCalls": 0,
       "costUsd": 0,
       "guard": {
@@ -1671,7 +1671,7 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 385,
+      "wallMs": 115,
       "llmCalls": 0,
       "costUsd": 0,
       "guard": {
@@ -1848,7 +1848,7 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 451,
+      "wallMs": 129,
       "llmCalls": 0,
       "costUsd": 0,
       "guard": {
@@ -2014,7 +2014,7 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 581,
+      "wallMs": 121,
       "llmCalls": 1,
       "costUsd": 0.0007187000000000001,
       "guard": {
@@ -2126,7 +2126,7 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 526,
+      "wallMs": 118,
       "llmCalls": 0,
       "costUsd": 0,
       "guard": {
@@ -2263,7 +2263,7 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 190,
+      "wallMs": 129,
       "llmCalls": 0,
       "costUsd": 0,
       "guard": {
@@ -2407,7 +2407,7 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 237,
+      "wallMs": 120,
       "llmCalls": 1,
       "costUsd": 0.0006868999999999999,
       "guard": {
@@ -2565,7 +2565,7 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 259,
+      "wallMs": 150,
       "llmCalls": 1,
       "costUsd": 0.0006882,
       "guard": {
@@ -2704,7 +2704,7 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 232,
+      "wallMs": 129,
       "llmCalls": 1,
       "costUsd": 0.0006998,
       "guard": {
@@ -2806,7 +2806,7 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 236,
+      "wallMs": 133,
       "llmCalls": 0,
       "costUsd": 0,
       "guard": {
@@ -2980,7 +2980,7 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 256,
+      "wallMs": 136,
       "llmCalls": 1,
       "costUsd": 0.0007013,
       "guard": {
@@ -3101,7 +3101,7 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 3225,
+      "wallMs": 3107,
       "llmCalls": 0,
       "costUsd": 0,
       "guard": {
@@ -3257,7 +3257,7 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 1487,
+      "wallMs": 1334,
       "llmCalls": 0,
       "costUsd": 0,
       "guard": {
@@ -3462,7 +3462,7 @@
         ],
         "failureReasons": []
       },
-      "wallMs": 6776,
+      "wallMs": 6391,
       "llmCalls": 0,
       "costUsd": 0,
       "guard": {
