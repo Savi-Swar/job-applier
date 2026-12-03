@@ -205,8 +205,9 @@ flows both are zero.
 
 ## 4. Tool layer
 
-Structured actions replace inline DOM mutation. Each action is a plain object validated with
-Zod before it runs.
+Structured actions replace inline DOM mutation. Each action is a plain object validated by a
+small hand-written validator before it runs (zod was tried and dropped: it put 475 kB into the
+content-script bundle, which is now 22 kB).
 
 ```ts
 type Action =
@@ -226,7 +227,7 @@ type Target = { selector: string; label: string; fieldText: string }   // what, 
 type Source = "profile" | "rule" | "answer" | "ai" | "file" | "user"
 ```
 
-- `src/tools/schema.ts`: Zod schemas, `parseAction(unknown): Action` (throws on anything
+- `src/tools/schema.ts`: per-kind shape tables, `parseAction(unknown): Action` (throws on anything
   unknown, extra keys rejected, strings length-capped, selectors validated with
   `document.querySelector` in a try).
 - `src/tools/registry.ts`: `ActionRegistry` maps kind → `{ execute, undo?, class }`. Registering
