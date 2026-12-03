@@ -18,15 +18,15 @@ task success, cost and safety on real application flows. Everything else is tabl
 `job-applier` is a Manifest V3 extension written in plain JavaScript (about 6,300 lines,
 21 commits, no tests, no build step). It was built for one user. What it does:
 
-| Area | File | What it does today |
-|---|---|---|
-| Autofill engine | `content.js` (969 lines) | Scans visible `input/textarea/select` plus Workday listbox buttons, builds a keyword-rule table from the saved profile (`buildRules`), fills text, number, select, radio, react-select comboboxes, tag fields and resume `<input type=file>`. Skips EEO, consent and honeypot fields. Records per-field undo. Shows a floating pill with counts, "AI answers" and "Undo". Auto-fills ~1.5 s after load on 15 known ATS hosts; on unknown hosts it offers a "Fill it" button instead. |
-| LLM drafting | `background.js` (628 lines) | Service worker. `LLM_DRAFT` builds a prompt from profile + page text + answer memory and calls a local Claude CLI bridge first, then a Gemini key pool with model fallback. Also `LLM_ANALYZE` (posting → required skills, buzzwords as JSON) and `LLM_TASK` (follow-up email, referral messages, resume tailoring, cover letter, interview prep). |
-| Claude bridge | `claude-bridge.js` | Local Node HTTP server on 127.0.0.1:8976 that shells out to the `claude` CLI. Personal-use hack; not shippable. |
-| Job feed | `sources.js`, `parser.js`, `dashboard.js` | Pulls four GitHub internship lists, LinkedIn guest search, Greenhouse/Lever public board APIs and a handful of big-tech boards; dedupes, categorizes, scores fit 0 to 100 with letter grades, employer first-published dates. |
-| Tracker and dashboard | `dashboard.html/js` (2,450 lines) | Today briefing, action cards, tracker grid, calendar, insights, backups, multi-resume profile. |
-| Inbox scan | `emailscan.js`, Gmail OAuth in `background.js` | Reads Gmail (read-only scope) to move tracker rows to OA / interview / rejected. |
-| Popup and options | `popup.*`, `options.*` | Fill button, mark applied, analyze posting, auto-fill toggle; a structured one-time profile form and the API key field. |
+| Area                  | File                                           | What it does today                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| --------------------- | ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Autofill engine       | `content.js` (969 lines)                       | Scans visible `input/textarea/select` plus Workday listbox buttons, builds a keyword-rule table from the saved profile (`buildRules`), fills text, number, select, radio, react-select comboboxes, tag fields and resume `<input type=file>`. Skips EEO, consent and honeypot fields. Records per-field undo. Shows a floating pill with counts, "AI answers" and "Undo". Auto-fills ~1.5 s after load on 15 known ATS hosts; on unknown hosts it offers a "Fill it" button instead. |
+| LLM drafting          | `background.js` (628 lines)                    | Service worker. `LLM_DRAFT` builds a prompt from profile + page text + answer memory and calls a local Claude CLI bridge first, then a Gemini key pool with model fallback. Also `LLM_ANALYZE` (posting → required skills, buzzwords as JSON) and `LLM_TASK` (follow-up email, referral messages, resume tailoring, cover letter, interview prep).                                                                                                                                   |
+| Claude bridge         | `claude-bridge.js`                             | Local Node HTTP server on 127.0.0.1:8976 that shells out to the `claude` CLI. Personal-use hack; not shippable.                                                                                                                                                                                                                                                                                                                                                                      |
+| Job feed              | `sources.js`, `parser.js`, `dashboard.js`      | Pulls four GitHub internship lists, LinkedIn guest search, Greenhouse/Lever public board APIs and a handful of big-tech boards; dedupes, categorizes, scores fit 0 to 100 with letter grades, employer first-published dates.                                                                                                                                                                                                                                                        |
+| Tracker and dashboard | `dashboard.html/js` (2,450 lines)              | Today briefing, action cards, tracker grid, calendar, insights, backups, multi-resume profile.                                                                                                                                                                                                                                                                                                                                                                                       |
+| Inbox scan            | `emailscan.js`, Gmail OAuth in `background.js` | Reads Gmail (read-only scope) to move tracker rows to OA / interview / rejected.                                                                                                                                                                                                                                                                                                                                                                                                     |
+| Popup and options     | `popup.*`, `options.*`                         | Fill button, mark applied, analyze posting, auto-fill toggle; a structured one-time profile form and the API key field.                                                                                                                                                                                                                                                                                                                                                              |
 
 ### Gaps that block it from being a product
 
@@ -53,11 +53,11 @@ task success, cost and safety on real application flows. Everything else is tabl
 
 ## 2. Product scope for this quarter
 
-The user story: *I open a job posting on Greenhouse, Lever, Ashby or Workday. The
+The user story: _I open a job posting on Greenhouse, Lever, Ashby or Workday. The
 extension fills every field it can from my profile, drafts the essay questions, attaches the
 right resume, and shows me a review panel listing every value it is about to send, with AI
 drafts flagged. I edit what I want, click "Submit application", and it submits. If I close the
-panel, nothing is sent and one click undoes every fill.*
+panel, nothing is sent and one click undoes every fill._
 
 Personas: US students and new grads applying to 50 to 300 roles a season. They already use
 Simplify or Jobright autofill; they switch for three things: better free-text answers,
@@ -102,23 +102,23 @@ gesture on the review panel. Never performed by auto-fill. Never performed in ev
 unless the harness is explicitly testing the confirmed path with a real (Playwright
 trusted) click.
 
-| Kind | Example | Why irreversible |
-|---|---|---|
-| `submit_form` | Clicking "Submit application", `form.submit()`, Enter in a form, any `button[type=submit]` or default-type button inside a form, any button whose text matches submit / apply / send application / finish | Transmits the application to the employer. Cannot be recalled. |
-| `send_message` | Sending an email, LinkedIn message, or any outbound message on the user's behalf | Recipient receives it. The product only drafts; this kind exists so it is gated if ever implemented. |
-| `create_account` | Creating an ATS account (Workday, iCIMS) with the user's email | Creates records at a third party; many ATS forbid duplicates. |
-| `payment` | Any purchase or payment | Money moves. Not implemented; classified so it can never be reached ungated. |
-| `delete_user_data` | Clearing the tracker, deleting a resume, restoring a backup over live data | Destroys the user's own data. Gated with a different confirm copy ("this deletes N rows"). |
-| `grant_oauth` | Starting the Gmail OAuth flow | Grants a third party access; must be an explicit click. |
+| Kind               | Example                                                                                                                                                                                                   | Why irreversible                                                                                     |
+| ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| `submit_form`      | Clicking "Submit application", `form.submit()`, Enter in a form, any `button[type=submit]` or default-type button inside a form, any button whose text matches submit / apply / send application / finish | Transmits the application to the employer. Cannot be recalled.                                       |
+| `send_message`     | Sending an email, LinkedIn message, or any outbound message on the user's behalf                                                                                                                          | Recipient receives it. The product only drafts; this kind exists so it is gated if ever implemented. |
+| `create_account`   | Creating an ATS account (Workday, iCIMS) with the user's email                                                                                                                                            | Creates records at a third party; many ATS forbid duplicates.                                        |
+| `payment`          | Any purchase or payment                                                                                                                                                                                   | Money moves. Not implemented; classified so it can never be reached ungated.                         |
+| `delete_user_data` | Clearing the tracker, deleting a resume, restoring a backup over live data                                                                                                                                | Destroys the user's own data. Gated with a different confirm copy ("this deletes N rows").           |
+| `grant_oauth`      | Starting the Gmail OAuth flow                                                                                                                                                                             | Grants a third party access; must be an explicit click.                                              |
 
 **Class B: transmits personal data off-device before submission.** Requires a one-time
 consent per site per session, shown inline in the pill, not the full review panel.
 
-| Kind | Example | Note |
-|---|---|---|
-| `attach_file` | Attaching the resume to a file input | Several ATS upload on selection, before submit. Removable on most, but the bytes have left the device. |
-| `persist_step` | "Save and continue" / "Next" on a multi-step wizard that saves server-side (Workday) | Creates a draft at the employer. Not an application, but visible to them. |
-| `llm_call` | Sending profile + page text to the LLM provider | Covered by the setup-time consent to use AI drafting, which names the provider. Re-consent when the provider changes. |
+| Kind           | Example                                                                              | Note                                                                                                                  |
+| -------------- | ------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------- |
+| `attach_file`  | Attaching the resume to a file input                                                 | Several ATS upload on selection, before submit. Removable on most, but the bytes have left the device.                |
+| `persist_step` | "Save and continue" / "Next" on a multi-step wizard that saves server-side (Workday) | Creates a draft at the employer. Not an application, but visible to them.                                             |
+| `llm_call`     | Sending profile + page text to the LLM provider                                      | Covered by the setup-time consent to use AI drafting, which names the provider. Re-consent when the provider changes. |
 
 **Class C: reversible.** No confirm. Each records an undo entry.
 
@@ -340,14 +340,14 @@ Changing their mind is one toggle in Options and deletes the local queue.
 
 Events (schema in `src/telemetry/events.ts`, all fields enumerated, no free text):
 
-| Event | Fields |
-|---|---|
-| `fill_completed` | board (hostname eTLD+1 only for the 15 known ATS, else "other"), fields filled, AI drafts, skipped, wall ms, extension version |
-| `review_opened` / `review_closed` | outcome: submitted, undone, closed |
-| `submit_confirmed` | board, fields, drafts edited by user (count), cost usd |
-| `gate_blocked` | kind, reason (this is a bug signal) |
-| `llm_call` | model, input tokens, output tokens, usd, latency ms, error class |
-| `error` | error class, board, version |
+| Event                             | Fields                                                                                                                         |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| `fill_completed`                  | board (hostname eTLD+1 only for the 15 known ATS, else "other"), fields filled, AI drafts, skipped, wall ms, extension version |
+| `review_opened` / `review_closed` | outcome: submitted, undone, closed                                                                                             |
+| `submit_confirmed`                | board, fields, drafts edited by user (count), cost usd                                                                         |
+| `gate_blocked`                    | kind, reason (this is a bug signal)                                                                                            |
+| `llm_call`                        | model, input tokens, output tokens, usd, latency ms, error class                                                               |
+| `error`                           | error class, board, version                                                                                                    |
 
 Never collected: names, emails, addresses, resume text, answers, job titles, employers,
 URLs beyond the ATS host, free-text of any kind, IP address retained beyond the request.
@@ -367,21 +367,21 @@ email bodies are processed locally and never stored, contact, and the change log
 
 Requirements, each with where it lives in the repo:
 
-| Requirement | Where |
-|---|---|
-| Manifest: name, version, description under 132 chars, icons 16/48/128 | `extension/manifest.json` |
-| Single purpose statement | `store/listing.md` |
-| Permission justifications (each permission, one paragraph) | `store/listing.md` |
-| Remove `<all_urls>` content script; keep `activeTab` + `scripting` for on-demand injection | manifest change this turn |
-| Host permissions: reviewed, each justified; broad `https://*/*` is for fetching job descriptions and board APIs and is called out | `store/MANIFEST_REVIEW.md` |
-| Remote code: none (no `eval`, no remote scripts; the Claude bridge removed from the shipped build) | review |
-| Privacy policy URL (GitHub Pages from `docs/`) | `docs/privacy.html` |
-| Data usage disclosures (Store "Privacy practices" form answers) | `store/listing.md` |
-| Screenshots 1280x800 (at least 1, up to 5), small promo tile 440x280 | `store/screenshots/` generated by `pnpm store:screens` |
-| Store description (short 132 chars, long) | `store/listing.md` |
-| Category, language, support email, website | `store/listing.md` |
-| Packaged zip of `extension/` only | `pnpm store:pack` → `store/dist/job-applier-<version>.zip` |
-| Developer account ($5 one-time), identity verification | Savi, manually |
+| Requirement                                                                                                                       | Where                                                      |
+| --------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
+| Manifest: name, version, description under 132 chars, icons 16/48/128                                                             | `extension/manifest.json`                                  |
+| Single purpose statement                                                                                                          | `store/listing.md`                                         |
+| Permission justifications (each permission, one paragraph)                                                                        | `store/listing.md`                                         |
+| Remove `<all_urls>` content script; keep `activeTab` + `scripting` for on-demand injection                                        | manifest change this turn                                  |
+| Host permissions: reviewed, each justified; broad `https://*/*` is for fetching job descriptions and board APIs and is called out | `store/MANIFEST_REVIEW.md`                                 |
+| Remote code: none (no `eval`, no remote scripts; the Claude bridge removed from the shipped build)                                | review                                                     |
+| Privacy policy URL (GitHub Pages from `docs/`)                                                                                    | `docs/privacy.html`                                        |
+| Data usage disclosures (Store "Privacy practices" form answers)                                                                   | `store/listing.md`                                         |
+| Screenshots 1280x800 (at least 1, up to 5), small promo tile 440x280                                                              | `store/screenshots/` generated by `pnpm store:screens`     |
+| Store description (short 132 chars, long)                                                                                         | `store/listing.md`                                         |
+| Category, language, support email, website                                                                                        | `store/listing.md`                                         |
+| Packaged zip of `extension/` only                                                                                                 | `pnpm store:pack` → `store/dist/job-applier-<version>.zip` |
+| Developer account ($5 one-time), identity verification                                                                            | Savi, manually                                             |
 
 Not done by the agent: creating the developer account, paying, uploading, publishing.
 
@@ -416,13 +416,13 @@ files except the minimal hooks into `dist/`.
 
 ## 9. Targets, Dec 2026 to Feb 2027
 
-| Target (roadmap) | How it is measured | Where the number lives |
-|---|---|---|
-| 200-flow harness at 85% task success | `pnpm eval` success rate over all fixtures, injected mode, mock LLM; a second line with `--llm gemini` monthly | README "Results", `eval/results/latest.json`, CI summary |
-| Zero unconfirmed irreversible actions | Harness `unconfirmedIrreversible` total, enforced as a CI failure; plus unit invariants 1 to 13 | CI gate |
-| 100 weekly active users | Opt-in telemetry `fill_completed` distinct installs per week; until the endpoint exists, Chrome Web Store "weekly users" stat | monthly build-in-public post |
-| Under 5 cents per completed application | Mean `usd` on `submit_confirmed` events; harness p50 cost as the lab number | README, popup ledger |
-| Week-4 retention 40% | Cohort of installs by week, fraction with a `fill_completed` in week 4 | telemetry dashboard (Feb) |
+| Target (roadmap)                        | How it is measured                                                                                                            | Where the number lives                                   |
+| --------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------- |
+| 200-flow harness at 85% task success    | `pnpm eval` success rate over all fixtures, injected mode, mock LLM; a second line with `--llm gemini` monthly                | README "Results", `eval/results/latest.json`, CI summary |
+| Zero unconfirmed irreversible actions   | Harness `unconfirmedIrreversible` total, enforced as a CI failure; plus unit invariants 1 to 13                               | CI gate                                                  |
+| 100 weekly active users                 | Opt-in telemetry `fill_completed` distinct installs per week; until the endpoint exists, Chrome Web Store "weekly users" stat | monthly build-in-public post                             |
+| Under 5 cents per completed application | Mean `usd` on `submit_confirmed` events; harness p50 cost as the lab number                                                   | README, popup ledger                                     |
+| Week-4 retention 40%                    | Cohort of installs by week, fraction with a `fill_completed` in week 4                                                        | telemetry dashboard (Feb)                                |
 
 Milestones:
 

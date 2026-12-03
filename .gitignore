@@ -1,2 +1,13 @@
 node_modules/
 .DS_Store
+extension/dist/
+store/dist/
+eval/results/*.json
+!eval/results/latest.json
+coverage/
+.env
+.env.*
+!.env.example
+*.log
+playwright-report/
+test-results/

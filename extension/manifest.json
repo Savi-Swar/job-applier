@@ -31,13 +31,8 @@
   },
   "content_scripts": [
     {
-      "matches": [
-        "http://127.0.0.1/__job-applier-status*"
-      ],
-      "js": [
-        "parser.js",
-        "status.js"
-      ],
+      "matches": ["http://127.0.0.1/__job-applier-status*"],
+      "js": ["parser.js", "status.js"],
       "run_at": "document_idle"
     },
     {
@@ -47,10 +42,7 @@
         "https://outlook.office365.com/*",
         "https://outlook.live.com/*"
       ],
-      "js": [
-        "parser.js",
-        "emailscan.js"
-      ],
+      "js": ["parser.js", "emailscan.js"],
       "run_at": "document_idle"
     },
     {
@@ -74,19 +66,13 @@
         "https://*.taleo.net/*",
         "https://*.eightfold.ai/*"
       ],
-      "js": [
-        "content.js"
-      ],
+      "js": ["content.js"],
       "run_at": "document_idle",
       "all_frames": true
     },
     {
-      "matches": [
-        "<all_urls>"
-      ],
-      "js": [
-        "content.js"
-      ],
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
       "run_at": "document_idle",
       "all_frames": true
     }

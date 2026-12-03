@@ -1,0 +1,45 @@
+{
+  "name": "job-applier",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Chrome extension that fills job applications with an LLM agent, gated by a confirm-before-submit safety layer and measured by a public eval harness.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "packageManager": "pnpm@12.25.1",
+  "scripts": {
+    "build": "tsx scripts/build.ts",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "eval": "pnpm build && tsx eval/run.ts",
+    "eval:gen": "tsx eval/gen/generate.ts",
+    "store:screens": "pnpm build && tsx scripts/screenshots.ts",
+    "store:pack": "pnpm build && tsx scripts/pack.ts",
+    "check": "pnpm typecheck && pnpm lint && pnpm format:check && pnpm test"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/chrome": "^0.3.9",
+    "@types/node": "^26.6.11",
+    "@vitest/coverage-v8": "^5.1.2",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.16.0",
+    "eslint-config-prettier": "^10.1.9",
+    "globals": "^17.15.0",
+    "happy-dom": "^21.0.4",
+    "playwright": "^1.65.2",
+    "prettier": "^3.10.1",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.74.0",
+    "vitest": "^5.1.2",
+    "zod": "^4.6.7"
+  },
+  "dependencies": {}
+}

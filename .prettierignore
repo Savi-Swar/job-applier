@@ -1,0 +1,10 @@
+# Legacy extension code is excluded until each file is migrated to src/ (see DESIGN.md §8).
+extension/*.js
+extension/*.html
+extension/dist/
+eval/fixtures/**/*.html
+eval/results/
+store/dist/
+store/screenshots/
+pnpm-lock.yaml
+node_modules/

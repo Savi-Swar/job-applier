@@ -50,7 +50,7 @@ Also includes a **dashboard** (popup → "Dashboard: feed & tracker") with five 
   Filters (persisted): text search, location, max age, category chips,
   per-source, hide closed, hide already-tracked. Auto-refreshes when >6h old.
   Clicking **apply ↗** opens the posting AND queues a "Did you apply?" card —
-  answer Yes and it lands in the tracker as *applied* with today's date.
+  answer Yes and it lands in the tracker as _applied_ with today's date.
 - **Application tracker** — a spreadsheet-style grid: company, role, category,
   status (saved → filled → applied → OA → interview → offer / rejected /
   ghosted), applied date, referral pipeline (none → want one → asked →
