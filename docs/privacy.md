@@ -78,11 +78,15 @@ extension will ask again before sending anything.
 
 ## Your choices
 
-- Delete everything: uninstall the extension, or use Options → Reset.
+- Export everything: Options → Your data → Export everything (JSON). The file includes your
+  API key and resumes; keep it private.
+- Delete everything: Options → Your data → Delete everything. This clears all local storage,
+  revokes the Gmail grant at Google if one exists, and cannot be undone. Uninstalling the
+  extension also removes its storage.
 - Turn off AI drafting: untick "Draft free-text answers with AI" in the popup.
-- Turn off telemetry: Options → Telemetry.
-- Disconnect Gmail: Options → Gmail → Disconnect, and revoke access at
-  myaccount.google.com/permissions.
+- Turn off telemetry: Options → Anonymous usage statistics.
+- Disconnect Gmail: Options → Your data → Disconnect Gmail (revokes the grant at Google and
+  forgets the tokens here). You can also revoke it at myaccount.google.com/permissions.
 
 ## Contact
 
@@ -94,3 +98,4 @@ GitHub profile.
 2026-12-02: first version.
 2026-12-03: cost ledger fields described; telemetry export/delete controls named.
 2026-12-03: "Share this week" summary described (local only); share event fields listed.
+2026-12-03: "Your data" controls named (export, delete everything, disconnect Gmail).

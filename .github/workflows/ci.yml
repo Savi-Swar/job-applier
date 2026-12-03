@@ -21,6 +21,8 @@ jobs:
       - run: pnpm format:check
       - run: pnpm test
       - run: pnpm build
+      - name: Dependency audit (high and above, production graph)
+        run: pnpm audit --prod --audit-level high
 
   eval:
     name: eval harness (mock LLM)

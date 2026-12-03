@@ -1,0 +1,41 @@
+name: Board not filled
+description: A job application form was not filled, or a field got the wrong value
+labels: [engine, fixture-needed]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do **not** paste the employer's page, your profile values, or the URL of a live posting.
+        The structure recorder captures what the fix needs (labels and field types only).
+  - type: input
+    id: board
+    attributes:
+      label: Job board system
+      description: greenhouse, lever, ashby, workday, icims, smartrecruiters, workable, jobvite, bamboohr, dover, rippling, oracle, successfactors, taleo, eightfold, other
+    validations:
+      required: true
+  - type: textarea
+    id: fields
+    attributes:
+      label: Which fields, and what happened
+      description: Field label as shown on the page, and whether it was skipped, wrong, or broke the page.
+      placeholder: |
+        "Phone (with country code)" skipped
+        "Highest level of education" picked "Other" instead of "Bachelor's"
+    validations:
+      required: true
+  - type: textarea
+    id: recording
+    attributes:
+      label: Recorder output (optional, strongly preferred)
+      description: Attach the JSON written by `pnpm eval:record -- <url> --board <board> --slug <slug>` into eval/recorded/.
+      render: json
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Confirmations
+      options:
+        - label: Nothing was submitted without my click on the review panel (otherwise use the security report).
+          required: true
+        - label: The text above contains no employer page content, personal values or live URLs.
+          required: true

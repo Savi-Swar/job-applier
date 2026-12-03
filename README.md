@@ -208,7 +208,9 @@ column: cost-aware model routing (cheap model first for short structured calls, 
 model for essays; "best quality" switch in Options), Firefox and Edge packages built and
 linted in CI, the public benchmark page with a validated leaderboard, and the "Share this
 week" summary in the popup (text and image card, built locally, no employer names unless
-you ask). Still in that column and blocked on the owner: billing (Stripe account) and the
-500-flow target from live-board recordings. Next build items: react-select/listbox/tag fills
-through the action layer, then the Jun–Aug column (data deletion flow, security review,
-support process). See DESIGN.md sections 9 and 10.
+you ask). From the Jun–Aug column: Options → Your data (export, disconnect Gmail, delete
+everything), SECURITY.md with the threat model and a dependency audit in CI, SUPPORT.md with
+issue and PR templates. Blocked on the owner: billing (Stripe account) and the 500-flow
+target from live-board recordings. Next build items: react-select/listbox/tag fills through
+the action layer, adjacent web tasks behind the same gate, the 1,000-flow write-up. See
+DESIGN.md sections 9 and 10.

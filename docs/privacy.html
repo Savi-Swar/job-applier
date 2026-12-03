@@ -130,11 +130,20 @@
     </ul>
     <h2>Your choices</h2>
     <ul>
-      <li>Delete everything: uninstall the extension, or use Options → Reset.</li>
-      <li>Turn off AI drafting: untick "Draft free-text answers with AI" in the popup.</li>
-      <li>Turn off telemetry: Options → Telemetry.</li>
       <li>
-        Disconnect Gmail: Options → Gmail → Disconnect, and revoke access at myaccount.google.com/permissions.
+        Export everything: Options → Your data → Export everything (JSON). The file includes your API key and
+        resumes; keep it private.
+      </li>
+      <li>
+        Delete everything: Options → Your data → Delete everything. This clears all local storage, revokes the
+        Gmail grant at Google if one exists, and cannot be undone. Uninstalling the extension also removes its
+        storage.
+      </li>
+      <li>Turn off AI drafting: untick "Draft free-text answers with AI" in the popup.</li>
+      <li>Turn off telemetry: Options → Anonymous usage statistics.</li>
+      <li>
+        Disconnect Gmail: Options → Your data → Disconnect Gmail (revokes the grant at Google and forgets the
+        tokens here). You can also revoke it at myaccount.google.com/permissions.
       </li>
     </ul>
     <h2>Contact</h2>
@@ -149,6 +158,7 @@
     <p>2026-12-02: first version.</p>
     <p>2026-12-03: cost ledger fields described; telemetry export/delete controls named.</p>
     <p>2026-12-03: "Share this week" summary described (local only); share event fields listed.</p>
+    <p>2026-12-03: "Your data" controls named (export, delete everything, disconnect Gmail).</p>
     <footer style="margin-top: 40px; color: #59636e">
       Source of this page: <code>docs/privacy.md</code> in the repository.
     </footer>

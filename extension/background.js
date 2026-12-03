@@ -279,7 +279,52 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
       .catch((err) => sendResponse({ ok: false, error: String(err.message || err) }));
     return true;
   }
+  // ---- the user's data: export, disconnect Gmail, delete everything (Options → Your data) ----
+  if (msg.type === "DATA_EXPORT") {
+    chrome.storage.local.get(null)
+      .then((all) => sendResponse({ ok: true, data: all }))
+      .catch((err) => sendResponse({ ok: false, error: String(err.message || err) }));
+    return true;
+  }
+  if (msg.type === "GMAIL_DISCONNECT") {
+    gmailDisconnect()
+      .then((r) => sendResponse({ ok: true, ...r }))
+      .catch((err) => sendResponse({ ok: false, error: String(err.message || err) }));
+    return true;
+  }
+  if (msg.type === "DATA_DELETE_ALL") {
+    (async () => {
+      const gmail = await gmailDisconnect().catch(() => ({ revoked: false }));
+      await chrome.storage.local.clear();
+      await chrome.alarms.clearAll().catch(() => {});
+      return { revoked: gmail.revoked };
+    })()
+      .then((r) => sendResponse({ ok: true, ...r }))
+      .catch((err) => sendResponse({ ok: false, error: String(err.message || err) }));
+    return true;
+  }
 });
+
+// Revoke the Gmail grant at Google (best effort; the user can also do it at
+// myaccount.google.com/permissions) and forget every Gmail key locally.
+const GMAIL_KEYS = ["gmailAccess", "gmailAccessExp", "gmailRefresh", "gmailClientId", "gmailClientSecret",
+  "lastGmailSync", "syncedEmailIds", "gmailParserV", "gmailNoAutoTrack"];
+async function gmailDisconnect() {
+  const { gmailRefresh, gmailAccess } = await chrome.storage.local.get(["gmailRefresh", "gmailAccess"]);
+  let revoked = false;
+  for (const token of [gmailRefresh, gmailAccess].filter(Boolean)) {
+    try {
+      const res = await fetch("https://oauth2.googleapis.com/revoke", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: "token=" + encodeURIComponent(token),
+      });
+      if (res.ok) { revoked = true; break; }
+    } catch { /* offline: local keys are still removed below */ }
+  }
+  await chrome.storage.local.remove(GMAIL_KEYS);
+  return { revoked, hadGmail: Boolean(gmailRefresh || gmailAccess) };
+}
 
 // ---------- autonomous inbox monitor (Gmail API) ----------
 

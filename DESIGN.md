@@ -491,6 +491,10 @@ Milestones:
 - LLM-driven planning of which actions to take; this quarter the planner is rule-based and
   the LLM only writes text.
 - Tasks beyond job applications (Jun to Aug).
+- ~~Data deletion flow, security policy, support process (Jun to Aug).~~ Done early: Options →
+  Your data (export everything, disconnect Gmail with token revocation, delete everything;
+  verified in the real Options page), `SECURITY.md` with the one-paragraph threat model and
+  `pnpm audit --prod` in CI, `SUPPORT.md` plus issue and PR templates.
 - Scraping login-gated boards (LinkedIn Easy Apply, Jobright). LinkedIn automation stays
   excluded for account-safety reasons.
 - Full TypeScript migration of `dashboard.js` and the feed. They work; they are not the

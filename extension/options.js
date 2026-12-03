@@ -285,3 +285,37 @@ document.getElementById("teleClear").addEventListener("click", async () => {
   await chrome.runtime.sendMessage({ type: "TELEMETRY_CLEAR" });
   await teleRefresh();
 });
+
+// ---------- your data: export, disconnect Gmail, delete everything ----------
+const dataStatus = document.getElementById("dataStatus");
+document.getElementById("dataExport").addEventListener("click", async () => {
+  const r = await chrome.runtime.sendMessage({ type: "DATA_EXPORT" });
+  if (!r || !r.ok) { dataStatus.textContent = "Export failed: " + (r && r.error); return; }
+  const blob = new Blob([JSON.stringify(r.data, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `job-applier-data-${new Date().toISOString().slice(0, 10)}.json`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  dataStatus.textContent = "Exported. The file contains your API key and resumes; keep it private.";
+});
+document.getElementById("gmailDisconnect").addEventListener("click", async () => {
+  const r = await chrome.runtime.sendMessage({ type: "GMAIL_DISCONNECT" });
+  if (!r || !r.ok) { dataStatus.textContent = "Could not disconnect: " + (r && r.error); return; }
+  dataStatus.textContent = !r.hadGmail
+    ? "Gmail was not connected."
+    : r.revoked
+      ? "Gmail disconnected and the grant revoked at Google."
+      : "Gmail forgotten here; revoke the grant at myaccount.google.com/permissions too.";
+});
+document.getElementById("dataDelete").addEventListener("click", async () => {
+  const ok = confirm(
+    "Delete everything Job Applier stores in this browser?\n\nProfile, resumes, tracker, saved answers, " +
+    "cost ledger, usage statistics and the Gmail grant will be erased. This cannot be undone."
+  );
+  if (!ok) return;
+  const r = await chrome.runtime.sendMessage({ type: "DATA_DELETE_ALL" });
+  if (!r || !r.ok) { dataStatus.textContent = "Delete failed: " + (r && r.error); return; }
+  dataStatus.textContent = "Everything deleted. Reloading…";
+  setTimeout(() => location.reload(), 800);
+});

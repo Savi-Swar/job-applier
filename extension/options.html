@@ -121,6 +121,19 @@
       </div>
     </div>
 
+    <div class="card" id="dataCard">
+      <h2>Your data</h2>
+      <p class="hint">Everything the extension knows is stored in this browser: profile, resumes, tracker, saved
+      answers, AI cost ledger, usage statistics, and the Gmail grant if you connected one. Nobody else holds a
+      copy, so exporting and deleting are instant and final.</p>
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <button type="button" class="secondary" id="dataExport">Export everything (JSON)</button>
+        <button type="button" class="secondary" id="gmailDisconnect">Disconnect Gmail</button>
+        <button type="button" class="secondary" id="dataDelete" style="color:#b42318">Delete everything</button>
+        <span class="hint" id="dataStatus" style="margin:0"></span>
+      </div>
+    </div>
+
     <div class="card">
       <h2>Custom answers (advanced)</h2>
       <p class="hint">Extra stock answers for oddball questions the form above doesn't cover. Any field whose label

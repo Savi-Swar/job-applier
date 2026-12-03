@@ -1,0 +1,21 @@
+name: Feature request
+description: A new board, field type or capability
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What you are trying to do
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What would help
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Scope check
+      options:
+        - label: This does not ask the extension to submit, send, pay or create accounts without a click, and does not involve LinkedIn Easy Apply or other login-gated automation (both are out of scope by design).
+          required: true

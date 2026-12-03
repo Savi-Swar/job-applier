@@ -1,0 +1,27 @@
+name: Bug report
+description: A crash, an error message, or a UI problem
+labels: [bug]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Extension version and browser
+      placeholder: 2.1.0, Chrome 131 / Firefox 142 / Edge
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what you expected
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+  - type: textarea
+    id: console
+    attributes:
+      label: Console output (optional)
+      description: chrome://extensions → Job Applier → "service worker" or the page console. Remove anything personal first.
+      render: text
