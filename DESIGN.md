@@ -242,9 +242,15 @@ type Source = "profile" | "rule" | "answer" | "ai" | "file" | "user"
   item and would plug in behind the same validation.
 
 Migration: `content.js` keeps working as the engine while actions are introduced underneath
-it. The first action to go through the layer is `submit_form` (because it is the one that
-matters). Fill actions are migrated board by board as fixtures land, with the harness
-proving no regression.
+it. The first action to go through the layer was `submit_form` (because it is the one that
+matters). Fill actions followed with the harness proving no regression: text, number,
+select, radio, checkbox and resume in `src/tools/dom.ts`; react-select comboboxes (static
+and async search, with the prefix retry), Workday listbox buttons and "type to add" tag
+inputs in `src/tools/widgets.ts` (`pick_option` takes an `alternatives` list so a
+demographics candidate chain opens the menu once; `add_tag` returns the count added). The
+widget executors register no undo, since closing a react-select does not restore its
+previous value; the engine's dead-dropdown breaker reads the executor's failure detail.
+What remains in the engine is field matching, the review panel and wizard navigation.
 
 ---
 

@@ -41,7 +41,7 @@ export type Action =
   | (Targeted & { kind: "choose_radio"; optionLabel: string; source: Source })
   | (Targeted & { kind: "set_checkbox"; checked: boolean; source: Source })
   | (Targeted & { kind: "open_dropdown" })
-  | (Targeted & { kind: "pick_option"; option: string })
+  | (Targeted & { kind: "pick_option"; option: string; alternatives?: string[] })
   | (Targeted & { kind: "add_tag"; values: string[] })
   | (Targeted & { kind: "expand_section" })
   | (Targeted & { kind: "draft_answer"; question: string })
@@ -109,6 +109,10 @@ const strArray =
 
 const TARGET_SHAPE: Record<string, Check> = { selector: str(500, 1), label: str(300), fieldText: str(1000) };
 const TARGET_OPTIONAL = new Set(["fieldText"]);
+/** Keys a kind may omit. Everything else in SHAPES is required. */
+const OPTIONAL: Partial<Record<ActionKind, ReadonlySet<string>>> = {
+  pick_option: new Set(["alternatives"]),
+};
 
 function checkShape(
   v: unknown,
@@ -161,7 +165,7 @@ const SHAPES: Record<ActionKind, Record<string, Check>> = {
   choose_radio: { target, optionLabel: short, source },
   set_checkbox: { target, checked: bool, source },
   open_dropdown: { target },
-  pick_option: { target, option: short },
+  pick_option: { target, option: short, alternatives: strArray(20, short) },
   add_tag: { target, values: strArray(20, short) },
   expand_section: { target },
   draft_answer: { target, question: short },
@@ -180,7 +184,7 @@ export function parseAction(input: unknown): Action {
   kindCheck(kind, "kind", issues);
   if (issues.length) throw new ActionValidationError(`Invalid action: ${issues.join("; ")}`, issues);
   const shape = { id, kind: kindCheck, ...SHAPES[kind as ActionKind] };
-  checkShape(input, "", shape, new Set(), issues);
+  checkShape(input, "", shape, OPTIONAL[kind as ActionKind] ?? new Set(), issues);
   if (issues.length) throw new ActionValidationError(`Invalid action: ${issues.join("; ")}`, issues);
   // Validated: narrow by construction.
   return input as Action;

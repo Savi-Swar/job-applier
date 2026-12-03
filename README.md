@@ -139,9 +139,11 @@ wrapping every irreversible executor, and the DOM guard blocking synthetic click
 - **Mock LLM in CI.** Answer quality is not scored; the harness checks that a draft of
   reasonable length landed in the right box and nowhere else.
 - **One persona.** Dual-degree, multiple jobs and non-US profiles need their own flows.
-- **The legacy engine is still one JavaScript file.** Text, number, select, radio, resume and
-  AI-draft fills go through the typed tool layer; react-select, Workday listbox and tag widgets
-  still use legacy setters. Migration continues with the harness as the regression net.
+- **The legacy engine is still one JavaScript file.** Every fill now goes through the typed
+  tool layer (text, number, select, radio, resume, AI drafts, react-select comboboxes, Workday
+  listbox buttons, tag inputs); field matching, the review panel and the wizard logic are
+  still in `content.js`. The combobox and tag executors register no undo, because those
+  widgets have no reliable inverse; the review panel still lists them.
 - **No users yet.** The product is not on the Chrome Web Store; the three steps that need the
   owner's accounts are in HANDOFF.md. Telemetry has no server, so WAU and retention cannot be
   measured until it is listed.
@@ -211,6 +213,6 @@ week" summary in the popup (text and image card, built locally, no employer name
 you ask). From the Jun–Aug column: Options → Your data (export, disconnect Gmail, delete
 everything), SECURITY.md with the threat model and a dependency audit in CI, SUPPORT.md with
 issue and PR templates. Blocked on the owner: billing (Stripe account) and the 500-flow
-target from live-board recordings. Next build items: react-select/listbox/tag fills through
-the action layer, adjacent web tasks behind the same gate, the 1,000-flow write-up. See
-DESIGN.md sections 9 and 10.
+target from live-board recordings. All fills, including react-select, listbox and tag
+widgets, now run through the action layer. Next build items: adjacent web tasks behind the
+same gate, the 1,000-flow write-up. See DESIGN.md sections 9 and 10.

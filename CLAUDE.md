@@ -27,7 +27,8 @@ pnpm format                     # prettier (legacy extension/*.js|html are exclu
 profile → sets values → collects `reviewEntries`. `extension/dist/safety.js` (bundled from
 `src/`) loads first and exposes `window.__japSafety`: one `ConfirmGate` whose confirmer is
 the review panel, one `SubmitGuard` on the document, and `actions` (the typed tool layer in
-`src/tools`, through which simple fills run). `extension/dist/telemetry.js` is loaded by
+`src/tools`, through which every fill runs: DOM executors in `dom.ts`, react-select/listbox/tag
+executors in `widgets.ts`). `extension/dist/telemetry.js` is loaded by
 `background.js` with importScripts; the background is the only telemetry writer. `content.js` calls
 `SAFETY.reviewAndSubmit(entries)`; that is the only way anything gets submitted.
 `background.js` does LLM calls (Gemini key pool; optional local Claude bridge behind

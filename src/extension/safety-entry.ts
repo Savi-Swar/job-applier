@@ -9,6 +9,7 @@ import { UndoStack } from "../safety/undo.js";
 import { CostMeter } from "../eval/cost.js";
 import { boardOf } from "../telemetry/board.js";
 import { registerDomExecutors, type FileResolver } from "../tools/dom.js";
+import { registerWidgetExecutors } from "../tools/widgets.js";
 import { ActionLog, executeAction, type LogEntry } from "../tools/executor.js";
 import { ActionRegistry } from "../tools/registry.js";
 
@@ -38,6 +39,7 @@ if (!window.__japSafety) {
   let resolver: FileResolver = () => Promise.resolve(null);
   const registry = new ActionRegistry(rt.gate);
   registerDomExecutors(registry, (id) => resolver(id));
+  registerWidgetExecutors(registry);
   const log = new ActionLog();
   let seq = 0;
   const actions: ActionsApi = {

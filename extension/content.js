@@ -30,8 +30,23 @@ if (!window.__jobApplierLoaded) {
   }
   // Returns the executor's detail (e.g. the option text), true, or false.
   async function act(kind, el, label, fields) {
-    const entry = await SAFETY.actions.execute({ id: SAFETY.actions.nextId(), kind, target: targetFor(el, label), ...fields });
+    const entry = await actEntry(kind, el, label, fields);
     return entry.ok ? entry.detail || true : false;
+  }
+  function actEntry(kind, el, label, fields) {
+    return SAFETY.actions.execute({ id: SAFETY.actions.nextId(), kind, target: targetFor(el, label), ...fields });
+  }
+  // pick_option through the action layer, keeping the engine's outcomes: the
+  // option text on success; for a searchable combobox any failure is "manual"
+  // (query left typed and the menu open for the user, as before) and counts
+  // toward the dead-dropdown breaker; for a listbox button only a menu that
+  // never showed options counts, and the result is false.
+  async function pickOption(el, label, cands) {
+    const e = await actEntry("pick_option", el, label, { option: String(cands[0]), alternatives: cands.slice(1).map(String) });
+    if (e.ok) { comboDeadStreak = 0; return e.detail || true; }
+    if (el.tagName !== "BUTTON") { comboDeadStreak++; return "manual"; }
+    if (/no options appeared/.test(e.detail || "")) comboDeadStreak++;
+    return false;
   }
 
   chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
@@ -472,8 +487,15 @@ if (!window.__jobApplierLoaded) {
     return "manual";
   }
 
+  async function addTags(el, label, values) {
+    if (!SAFETY) return fillTagField(el, values);
+    const e = await actEntry("add_tag", el, label, { values: values.slice(0, 10).map(String) });
+    return e.ok ? Number(e.detail) || 0 : 0;
+  }
+
   // "Type to add" tag fields (Workday skills, languages): type each value, pick
   // the suggestion if one appears, else press Enter to add it as a free tag.
+  // Legacy path, used only when the safety bundle is absent.
   async function fillTagField(el, values) {
     let added = 0;
     for (const v of values.slice(0, 10)) {
@@ -829,12 +851,12 @@ if (!window.__jobApplierLoaded) {
       ) {
         if (matches(text, ["skills", "skill set", "key skills", "areas of expertise"]) &&
             !matches(text, ["clearance", "no skill"]) && (profile.skills || []).length) {
-          const n = await fillTagField(el, profile.skills);
+          const n = await addTags(el, "Skills", profile.skills);
           if (n) { highlight(el, "#22a55b"); report.filled.push(`Skills (${n})`); reviewEntries.push({ label: "Skills", value: profile.skills.slice(0, n).join(", "), source: "profile" }); continue; }
         }
         if (matches(text, ["languages", "language"]) && !matches(text, ["programming"])) {
           const langs = profile.languages && profile.languages.length ? profile.languages : ["English"];
-          const n = await fillTagField(el, langs);
+          const n = await addTags(el, "Languages", langs);
           if (n) { highlight(el, "#22a55b"); report.filled.push(`Languages (${n})`); reviewEntries.push({ label: "Languages", value: langs.slice(0, n).join(", "), source: "profile" }); continue; }
         }
       }
@@ -874,7 +896,7 @@ if (!window.__jobApplierLoaded) {
           // (unless force — country phone code must override a wrong geo-default)
           const cur = el.textContent.trim().toLowerCase();
           if (cur && !rule.force && !/select|choose|please|—|-$/i.test(cur) && cur.length > 2) ok = false;
-          else ok = comboDeadStreak >= 3 ? false : await fillListboxButton(el, cands);
+          else ok = comboDeadStreak >= 3 ? false : SAFETY ? await pickOption(el, q, cands) : await fillListboxButton(el, cands);
         }
         else if (el.tagName === "SELECT") {
           ok = false;
@@ -897,7 +919,7 @@ if (!window.__jobApplierLoaded) {
         } else if (type === "checkbox") {
           ok = false; // still too ambiguous; leave to the user
         } else if (isCombobox(el)) {
-          ok = comboDeadStreak >= 3 ? false : await fillCombobox(el, cands);
+          ok = comboDeadStreak >= 3 ? false : SAFETY ? await pickOption(el, q, cands) : await fillCombobox(el, cands);
         } else if (type === "number") {
           const m = String(val).match(/-?\d+(\.\d+)?/);
           if (m) ok = SAFETY ? await act("fill_number", el, q, { value: Number(m[0]), source: src }) : (setNativeValue(el, m[0]), true);
@@ -911,8 +933,8 @@ if (!window.__jobApplierLoaded) {
           continue;
         }
         if (ok) {
-          // the action layer records its own undo; legacy undo only for widgets it does not cover yet
-          if (el.tagName !== "BUTTON" && (!SAFETY || isCombobox(el)))
+          // the action layer records its own undo; legacy undo only without the safety bundle
+          if (el.tagName !== "BUTTON" && !SAFETY)
             recordUndo(el, type === "radio" ? "radio" : el.tagName === "SELECT" ? "select" : "text", prevVal ?? "");
           highlight(el, "#22a55b");
           report.filled.push(fieldQuestion(el) || rule.keys[0]);

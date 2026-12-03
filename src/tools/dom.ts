@@ -1,8 +1,8 @@
 /**
  * DOM executors for the reversible fill actions. Registered on the content
  * script's ActionRegistry so the legacy engine can route every simple edit
- * through validation, the action log and undo. Multi-step widgets (react-select,
- * Workday listboxes, tag inputs) stay in the engine until they get their own kinds.
+ * through validation, the action log and undo. Multi-step widgets (react-select, Workday listboxes, tag inputs)
+ * live in widgets.ts.
  */
 import type { ActionRegistry, ExecResult } from "./registry.js";
 
