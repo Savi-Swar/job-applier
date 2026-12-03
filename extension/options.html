@@ -63,6 +63,11 @@
     font-weight: 650; font-size: 14px; cursor: pointer; box-shadow: 0 2px 14px rgba(99,102,241,.35);
   }
   button.primary:hover { filter: brightness(1.1); }
+  button.secondary {
+    padding: 7px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface);
+    color: var(--accent); font-weight: 600; font-size: 13px; cursor: pointer;
+  }
+  button.secondary:hover { background: var(--accent-soft); }
   .ok { color: #16863f; font-weight: 600; }
   .err { color: #d03325; font-weight: 600; }
   code { background: var(--code-bg); padding: 1px 6px; border-radius: 5px; font-size: 12px; }
@@ -88,6 +93,23 @@
       <b>per model per key</b>; the tool auto-falls-back across 3 models, and you can paste
       <b>several keys separated by commas</b> (each free at aistudio.google.com) to multiply your headroom.</p>
       <div class="grid"><div class="field full"><input type="password" id="apiKey" placeholder="AIza… / AQ.…"></div></div>
+    </div>
+
+    <div class="card" id="telemetryCard">
+      <h2>Anonymous usage statistics (off by default)</h2>
+      <p class="hint">When on, the extension records <b>counts only</b>: which job board family (never the
+      site), how many fields were filled, drafted or skipped, review outcomes, model name, token counts and
+      estimated cost. No names, emails, URLs, employers, titles, answers or page text; the schema
+      forbids free text and is tested. Everything stays in this browser until you export it yourself;
+      there is no server. See the <a href="https://savi-swar.github.io/job-applier/privacy.html" target="_blank" rel="noopener">privacy policy</a>.</p>
+      <label style="display:flex;gap:10px;align-items:center;font-weight:600;margin:8px 0 12px">
+        <input type="checkbox" id="teleOptIn"> Record anonymous usage statistics on this browser
+      </label>
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <span class="hint" id="teleCount" style="margin:0">0 events stored</span>
+        <button type="button" class="secondary" id="teleExport">Export as JSON</button>
+        <button type="button" class="secondary" id="teleClear">Delete all events</button>
+      </div>
     </div>
 
     <div class="card">

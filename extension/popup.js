@@ -30,6 +30,25 @@ const fillBtn = document.getElementById("fill");
   });
 })();
 
+// ---- cost per task, from the local ledger ----
+// A "task" is one page load that made AI calls. Shows total spend, tasks, and
+// the p50 per task: the number the roadmap tracks (target: under 5 cents).
+(async () => {
+  const el = document.getElementById("cost");
+  const { costLedger = [] } = await chrome.storage.local.get("costLedger");
+  if (!costLedger.length) { el.textContent = "AI spend so far: $0.00 (no AI calls yet)"; return; }
+  const byTask = new Map();
+  for (const e of costLedger) {
+    const k = e.taskId || `legacy-${e.at}`;
+    byTask.set(k, (byTask.get(k) || 0) + (e.usd || 0));
+  }
+  const total = [...byTask.values()].reduce((a, b) => a + b, 0);
+  const sorted = [...byTask.values()].sort((a, b) => a - b);
+  const p50 = sorted[Math.floor((sorted.length - 1) / 2)];
+  const money = (v) => (v < 0.01 ? `$${v.toFixed(4)}` : `$${v.toFixed(2)}`);
+  el.textContent = `AI spend: ${money(total)} over ${byTask.size} page${byTask.size === 1 ? "" : "s"} · p50 ${money(p50)} per page · ${costLedger.length} calls`;
+})();
+
 // ---- ensure content script is present in the active tab, return tab ----
 async function readyTab() {
   const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });

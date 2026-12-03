@@ -254,3 +254,30 @@ document.getElementById("save").addEventListener("click", async () => {
   statusEl.innerHTML = `<span class="ok">Saved ✓</span>`;
   setTimeout(() => (statusEl.textContent = ""), 2500);
 });
+
+// ---------- opt-in telemetry (the background owns the queue) ----------
+
+async function teleRefresh() {
+  const st = await chrome.runtime.sendMessage({ type: "TELEMETRY_STATE" });
+  document.getElementById("teleOptIn").checked = !!(st && st.optIn);
+  const n = st ? st.size : 0;
+  document.getElementById("teleCount").textContent = `${n} event${n === 1 ? "" : "s"} stored${st && st.installId ? " · install id " + st.installId.slice(0, 8) + "…" : ""}`;
+}
+teleRefresh().catch(() => {});
+document.getElementById("teleOptIn").addEventListener("change", async (e) => {
+  await chrome.runtime.sendMessage({ type: "TELEMETRY_SET_OPTIN", optIn: e.target.checked });
+  await teleRefresh();
+});
+document.getElementById("teleExport").addEventListener("click", async () => {
+  const data = await chrome.runtime.sendMessage({ type: "TELEMETRY_EXPORT" });
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `job-applier-telemetry-${new Date().toISOString().slice(0, 10)}.json`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+});
+document.getElementById("teleClear").addEventListener("click", async () => {
+  await chrome.runtime.sendMessage({ type: "TELEMETRY_CLEAR" });
+  await teleRefresh();
+});

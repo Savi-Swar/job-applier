@@ -8,6 +8,14 @@ if (!window.__jobApplierLoaded) {
   // Safety runtime (dist/safety.js, loaded before this file): confirm gate, submit
   // guard, review panel. Without it the extension never submits anything.
   const SAFETY = window.__japSafety || null;
+
+  // One task id per page load: groups this page's LLM calls in the cost ledger.
+  // Telemetry (opt-in, counts only) goes to the background, the single writer.
+  const TASK_ID = crypto.randomUUID();
+  const BOARD = SAFETY ? SAFETY.boardOf(location.hostname) : "other";
+  function tele(event, extra = {}) {
+    try { chrome.runtime.sendMessage({ type: "TELEMETRY_RECORD", event, ...extra }).catch(() => {}); } catch (_) {}
+  }
   // Everything filled on this page, for the review panel: { label, value, source }.
   let reviewEntries = [];
 
@@ -42,6 +50,7 @@ if (!window.__jobApplierLoaded) {
     if (msg.type === "GET_AUDIT") {
       sendResponse({ ok: true, audit: SAFETY ? SAFETY.gate.audit : [], guard: SAFETY ? { blocked: SAFETY.guard.blocked, allowed: SAFETY.guard.allowed } : null });
     }
+    if (msg.type === "TASK_ID") { sendResponse({ ok: true, taskId: TASK_ID }); return; }
     if (msg.type === "PING") {
       sendResponse({ ok: true });
     }
@@ -679,6 +688,7 @@ if (!window.__jobApplierLoaded) {
 
   async function fillPage(useAI) {
     comboDeadStreak = 0; // fresh page assessment per run
+    const fillT0 = performance.now();
     const store = await chrome.storage.local.get([
       "profile", "resume", "resumes", "activeResumeId",
     ]);
@@ -927,7 +937,7 @@ if (!window.__jobApplierLoaded) {
           .sort((x, y) => y.sim - x.sim)
           .slice(0, 2)
           .map((x) => ({ q: x.a.q, a: x.a.a }));
-        const res = await chrome.runtime.sendMessage({ type: "LLM_DRAFT", question: q, jobText, pastAnswers });
+        const res = await chrome.runtime.sendMessage({ type: "LLM_DRAFT", question: q, jobText, pastAnswers, taskId: TASK_ID, board: BOARD });
         if (res && res.ok) {
           if (SAFETY) {
             const okAi = await act("fill_text", el, q, { value: String(res.text), source: "ai" });
@@ -987,6 +997,9 @@ if (!window.__jobApplierLoaded) {
       await trackApplication({ status: "filled", resumeUsed: activeResume?.name || "" });
       report.tracked = true;
     }
+    tele({ type: "fill_completed", board: BOARD, filled: Math.min(10000, report.filled.length),
+      ai: Math.min(10000, report.ai.length), skipped: Math.min(10000, report.skipped.length),
+      wallMs: Math.min(10000, Math.round(performance.now() - fillT0)) });
 
     // gap log: remember what this site's form didn't cover, for future adapters
     if (report.skipped.length) {
@@ -1041,11 +1054,16 @@ if (!window.__jobApplierLoaded) {
   // token that lets the page's submit control fire. Everything else declines.
   async function reviewAndSubmit() {
     if (!SAFETY) return { status: "refused", detail: "Safety runtime not loaded — reload the extension." };
+    tele({ type: "review_opened", board: BOARD, entries: Math.min(10000, reviewEntries.length) });
     const outcome = await SAFETY.reviewAndSubmit(reviewEntries, {
       onUndoAll: () => undoLastFill(),
       near: document.querySelector("form textarea, form input:not([type=hidden])"),
     });
+    tele({ type: "review_closed", board: BOARD,
+      outcome: outcome.status === "submitted" ? "submitted" : outcome.status === "declined" ? "declined" : "closed" });
     if (outcome.status === "submitted") {
+      tele({ type: "submit_confirmed", board: BOARD, fields: Math.min(10000, reviewEntries.length),
+        draftsEdited: 0, usdMicros: 0 }, { taskId: TASK_ID });
       await trackApplication({ status: "applied" });
       const w = document.getElementById("__japWidget");
       if (w) w.innerHTML = `<span>✅ Submitted — tracked as applied</span>` + wBtn("✕");

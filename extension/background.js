@@ -1,7 +1,28 @@
 // Service worker: Gemini API calls (content scripts can't cross CORS) + the
 // morning briefing alarm.
 
-importScripts("parser.js", "sources.js");
+importScripts("parser.js", "sources.js", "dist/telemetry.js");
+
+// ---------- opt-in telemetry (single writer; see src/telemetry/service.ts) ----------
+// Off until the user turns it on in Options. Events carry counts and enums only.
+const TELEMETRY = self.__japTelemetry.createService(
+  { get: (k) => chrome.storage.local.get(k), set: (o) => chrome.storage.local.set(o) },
+  chrome.runtime.getManifest().version,
+);
+function tele(event) {
+  TELEMETRY.record(event).catch(() => {});
+}
+// Which page's task an LLM call belongs to, for the cost ledger. Set by the
+// message handler right before the call; the worker is single-threaded and a
+// draft resolves before the next message is handled in practice.
+let currentTask = { taskId: null, board: "other" };
+
+// Spend on one page's task, in USD, from the local ledger.
+async function taskCostUsd(taskId) {
+  if (!taskId) return 0;
+  const { costLedger = [] } = await chrome.storage.local.get("costLedger");
+  return costLedger.filter((e) => e.taskId === taskId).reduce((a, e) => a + (e.usd || 0), 0);
+}
 
 // ---------- morning briefing (daily notification at 8am) ----------
 
@@ -177,6 +198,24 @@ const DEFAULT_API_KEY = "";
 const BG_VERSION = 13; // v12 = hourly background feed + big-tech/quant boards — dashboard checks this
 
 chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
+  if (self.__japTelemetry.isTelemetryMessage(msg)) {
+    (async () => {
+      // submit_confirmed carries the task's spend, looked up here so pages never see the ledger
+      if (msg.type === "TELEMETRY_RECORD" && msg.event && msg.event.type === "submit_confirmed" && msg.taskId) {
+        msg.event.usdMicros = Math.min(10000, Math.round((await taskCostUsd(msg.taskId)) * 1e6));
+      }
+      return TELEMETRY.handle(msg);
+    })()
+      .then((r) => sendResponse(r))
+      .catch((err) => sendResponse({ ok: false, error: String(err.message || err) }));
+    return true;
+  }
+  if (msg.type === "TASK_COST") {
+    taskCostUsd(msg.taskId)
+      .then((usd) => sendResponse({ ok: true, usd }))
+      .catch(() => sendResponse({ ok: true, usd: 0 }));
+    return true;
+  }
   if (msg.type === "DEDUPE_IMPORTS") {
     const run = importQueue.then(async () => {
       const { importedJobs = {} } = await chrome.storage.local.get("importedJobs");
@@ -202,6 +241,7 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     return; // synchronous response
   }
   if (msg.type === "LLM_DRAFT") {
+    currentTask = { taskId: msg.taskId || null, board: msg.board || "other" };
     draftAnswer(msg.question, msg.jobText, msg.pastAnswers)
       .then((text) => sendResponse({ ok: true, text }))
       .catch((err) => sendResponse({ ok: false, error: String(err.message || err) }));
@@ -514,8 +554,14 @@ async function recordLlmCost(model, inputTokens, outputTokens, source, latencyMs
   const [pin, pout] = PRICES[model] || [0.3, 2.5];
   const usd = (inputTokens * pin + outputTokens * pout) / 1e6;
   const { costLedger = [] } = await chrome.storage.local.get("costLedger");
-  costLedger.push({ at: Date.now(), model, inputTokens, outputTokens, usd, source, latencyMs });
+  // taskId groups the calls made for one page, so the popup can show cost per
+  // application; board is the ATS label (never the hostname).
+  costLedger.push({ at: Date.now(), model, inputTokens, outputTokens, usd, source, latencyMs,
+    taskId: currentTask.taskId, board: currentTask.board });
   await chrome.storage.local.set({ costLedger: costLedger.slice(-500) });
+  tele({ type: "llm_call", model: String(model).slice(0, 40), inputTokens: Math.min(10000, inputTokens),
+    outputTokens: Math.min(10000, outputTokens), usdMicros: Math.min(10000, Math.round(usd * 1e6)),
+    latencyMs: Math.min(10000, Math.round(latencyMs)), error: "none" });
   return usd;
 }
 
