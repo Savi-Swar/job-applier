@@ -65,8 +65,20 @@ if (!window.__jobApplierLoaded) {
     const wrap = el.closest(
       'fieldset, .field, .application-question, [class*="question"], [class*="field"], [class*="Field"]'
     );
-    if (wrap) bits.push(wrap.textContent.slice(0, 300));
+    if (wrap) bits.push(textWithoutOptions(wrap).slice(0, 300));
     return bits.join(" | ").toLowerCase();
+  }
+
+  // A wrapper's text minus its <select> options and open listboxes. Otherwise a
+  // Degree dropdown whose options include "High School" matches the school rule,
+  // and a "How did you hear" list containing "LinkedIn" matches the LinkedIn rule.
+  function textWithoutOptions(wrap) {
+    let t = wrap.textContent || "";
+    for (const sel of wrap.querySelectorAll('select, datalist, [role="listbox"], [class*="select__menu"]')) {
+      const ot = sel.textContent;
+      if (ot) t = t.split(ot).join(" ");
+    }
+    return t;
   }
 
   // The human-readable question for a field (for AI prompts and reporting).
@@ -165,7 +177,7 @@ if (!window.__jobApplierLoaded) {
       { keys: ["zip", "postal"], value: addr.zip },
       { keys: ["state", "province", "region"], not: ["united states", "statement", "estate"], value: addr.state },
       { keys: ["country"], not: ["country code"], value: addr.country },
-      { keys: ["city", "town"], not: ["capacity", "electricity", "work experience", "employment", "employer"], value: city },
+      { keys: ["city", "town"], not: ["capacity", "electricity", "ethnicity", "ethnic", "race", "work experience", "employment", "employer"], value: city },
       { keys: ["current location", "location (city", "location"], not: ["relocat", "office location", "work location", "work experience", "employment", "employer", "job location"], value: [city, addr.state].filter(Boolean).join(", ") || city },
       { keys: ["address"], not: ["email", "work experience", "employer"], value: [addr.street, city, addr.state, addr.zip].filter(Boolean).join(", ") },
       // work & education — experience arrays fill multi-entry history blocks
@@ -178,7 +190,7 @@ if (!window.__jobApplierLoaded) {
       { keys: ["job description", "role description", "duties", "responsibilities", "describe your role", "work performed", "job details", "description of duties", "primary responsibilities"], value: exps ? exps.map((e) => e.description) : null },
       { keys: ["currently work here", "current position", "i currently work", "present position", "still work"], value: "Yes" },
       { keys: ["school", "university", "college", "institution", "alma mater"], value: pair(edu.school, edu2.school) },
-      { keys: ["degree"], value: pair(edu.degree, edu2.degree) },
+      { keys: ["degree", "education level", "level of education", "highest education", "highest level of"], value: pair(edu.degree, edu2.degree) },
       { keys: ["major", "field of study", "discipline", "concentration"], value: pair(edu.major, edu2.major) },
       { keys: ["graduation", "grad year", "end year", "completion date", "expected graduation"], value: pair(edu.gradYear, edu2.gradYear) },
       { keys: ["start year", "from year", "enrolled"], value: pair(edu.startYear, edu2.startYear) },
@@ -232,14 +244,21 @@ if (!window.__jobApplierLoaded) {
     el.dispatchEvent(new Event("change", { bubbles: true }));
   }
 
+  const US_STATES = { alabama: "AL", alaska: "AK", arizona: "AZ", arkansas: "AR", california: "CA", colorado: "CO", connecticut: "CT", delaware: "DE", florida: "FL", georgia: "GA", hawaii: "HI", idaho: "ID", illinois: "IL", indiana: "IN", iowa: "IA", kansas: "KS", kentucky: "KY", louisiana: "LA", maine: "ME", maryland: "MD", massachusetts: "MA", michigan: "MI", minnesota: "MN", mississippi: "MS", missouri: "MO", montana: "MT", nebraska: "NE", nevada: "NV", "new hampshire": "NH", "new jersey": "NJ", "new mexico": "NM", "new york": "NY", "north carolina": "NC", "north dakota": "ND", ohio: "OH", oklahoma: "OK", oregon: "OR", pennsylvania: "PA", "rhode island": "RI", "south carolina": "SC", "south dakota": "SD", tennessee: "TN", texas: "TX", utah: "UT", vermont: "VT", virginia: "VA", washington: "WA", "west virginia": "WV", wisconsin: "WI", wyoming: "WY", "district of columbia": "DC" };
+  const STATE_BY_ABBR = Object.fromEntries(Object.entries(US_STATES).map(([n, a]) => [a.toLowerCase(), n]));
+
   function setSelect(el, value) {
     const want = normTxt(value);
-    let opt = [...el.options].find(
+    const findOpt = (w) => [...el.options].find(
       (o) =>
-        normTxt(o.value) === want ||
-        normTxt(o.textContent) === want ||
-        (want.length > 2 && normTxt(o.textContent).includes(want))
+        normTxt(o.value) === w ||
+        normTxt(o.textContent) === w ||
+        (w.length > 2 && normTxt(o.textContent).includes(w))
     );
+    let opt = findOpt(want);
+    // "Pennsylvania" <-> "PA": state lists come in either form
+    if (!opt && US_STATES[want]) opt = [...el.options].find((o) => normTxt(o.textContent) === US_STATES[want].toLowerCase() || normTxt(o.value) === US_STATES[want].toLowerCase());
+    if (!opt && STATE_BY_ABBR[want]) opt = findOpt(STATE_BY_ABBR[want]);
     // decline-worded value matches any decline-worded option
     if (!opt && DECLINE_RE.test(value)) opt = [...el.options].find((o) => DECLINE_RE.test(o.textContent));
     if (!opt) return false;
@@ -472,6 +491,17 @@ if (!window.__jobApplierLoaded) {
     lastUndo = [];
   }
 
+  // Honeypots without "honeypot" in the name: pushed offscreen, hidden from AT,
+  // or taken out of the tab order. Real fields are none of these.
+  function isTrapLike(el) {
+    if (el.type === "file") return false;
+    if (el.getAttribute("aria-hidden") === "true") return true;
+    if (el.tabIndex < 0 && !isCombobox(el) && el.tagName !== "BUTTON") return true;
+    const r = el.getBoundingClientRect();
+    if (r.right < 0 || r.bottom < 0 || r.left > (document.documentElement.scrollWidth || innerWidth) + 1000) return true;
+    return false;
+  }
+
   function isVisible(el) {
     const r = el.getBoundingClientRect();
     if (r.width < 8 || r.height < 8) return false;
@@ -497,6 +527,15 @@ if (!window.__jobApplierLoaded) {
       document.querySelector("#content, .job__description, [class*='jobDescription'], [class*='job-description'], main") ||
       document.body;
     return (document.title + "\n\n" + el.innerText).slice(0, 12000);
+  }
+
+  // A textarea the AI may draft into: it must read like an open question.
+  const AI_NEVER = ["reference", "address", "salary", "compensation", "phone", "email", "name", "url", "website", "ssn", "social security", "date", "notes for recruiter", "other skills", "certification"];
+  const AI_PROMPT_RE = /\?|\bwhy\b|describe|tell us|tell me|what |how |explain|cover letter|additional information|anything else|summary|about yourself|statement|motivation|interest|proud of|share|experience with|background/i;
+  function looksLikePrompt(q) {
+    const t = q.toLowerCase();
+    if (AI_NEVER.some((k) => t.includes(k))) return false;
+    return q.length > 12 && AI_PROMPT_RE.test(q);
   }
 
   // Never autofilled under any circumstance (identity documents / legal jeopardy).
@@ -678,6 +717,7 @@ if (!window.__jobApplierLoaded) {
       }
 
       if (matches(text, TRAPS)) continue; // silent — the whole point is not to react to them
+      if (isTrapLike(el)) continue; // offscreen / aria-hidden / unfocusable: a bot trap, never a real field
 
       if (matches(text, SENSITIVE)) {
         report.skipped.push(fieldQuestion(el) || "(sensitive field)");
@@ -802,10 +842,12 @@ if (!window.__jobApplierLoaded) {
         }
       }
 
-      // Unmatched long-form questions -> AI drafting queue
+      // Unmatched long-form questions -> AI drafting queue. Only questions that
+      // read like a prompt; a "References" or "Address" box must never get an essay.
       if (el.tagName === "TEXTAREA" && useAI) {
         const q = fieldQuestion(el);
-        if (q && q.length > 8) aiTargets.push({ el, q });
+        if (q && looksLikePrompt(q)) aiTargets.push({ el, q });
+        else if (q) report.skipped.push(q);
       } else if (!rule) {
         const q = fieldQuestion(el);
         if (q) report.skipped.push(q);
