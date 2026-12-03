@@ -182,7 +182,7 @@ if (!window.__jobApplierLoaded) {
       // Phone number field wants the NATIONAL number — never the "+1" prefix (that
       // fails validation when the country code is a separate field). And never the
       // Extension / Device-Type / Country-code fields.
-      { keys: ["phone number", "mobile number", "cell phone", "telephone", "phone", "mobile"], not: ["extension", "device", "type", "country", "code", "confirm", "work phone"], value: phoneNational },
+      { keys: ["phone number", "mobile number", "cell phone", "telephone", "phone", "mobile"], not: ["extension", "device", "type", "country", "code", "confirm", "work phone", "emergency", "supervisor", "reference", "recruiter"], value: phoneNational },
       { keys: ["phone extension", "extension"], value: "" }, // explicit no-fill
       { keys: ["linkedin"], value: links.linkedin },
       { keys: ["github", "git hub"], value: links.github },
@@ -193,8 +193,8 @@ if (!window.__jobApplierLoaded) {
       { keys: ["state", "province", "region"], not: ["united states", "statement", "estate"], value: addr.state },
       { keys: ["country"], not: ["country code"], value: addr.country },
       { keys: ["city", "town"], not: ["capacity", "electricity", "ethnicity", "ethnic", "race", "work experience", "employment", "employer"], value: city },
-      { keys: ["current location", "location (city", "location"], not: ["relocat", "office location", "work location", "work experience", "employment", "employer", "job location"], value: [city, addr.state].filter(Boolean).join(", ") || city },
-      { keys: ["address"], not: ["email", "work experience", "employer"], value: [addr.street, city, addr.state, addr.zip].filter(Boolean).join(", ") },
+      { keys: ["current location", "location (city", "location", "where are you located", "where are you based", "located in"], not: ["relocat", "office location", "work location", "work experience", "employment", "employer", "job location"], value: [city, addr.state].filter(Boolean).join(", ") || city },
+      { keys: ["address"], not: ["email", "work experience", "employer", "line 2", "line2", "address 2", "address2", "apartment", "suite", "unit number"], value: [addr.street, city, addr.state, addr.zip].filter(Boolean).join(", ") },
       // work & education — experience arrays fill multi-entry history blocks
       // by occurrence (1st Employer field = most recent job, 2nd = next, …)
       { keys: ["years of experience", "years experience", "years of relevant", "how many years"], value: work.yearsExperience },
@@ -227,7 +227,7 @@ if (!window.__jobApplierLoaded) {
       { keys: ["relocat"], value: lg.relocate },
       { keys: ["18 years", "at least 18", "over 18", "minimum age", "age of 18"], value: lg.over18 },
       { keys: ["background check", "background screening"], value: lg.backgroundCheck },
-      { keys: ["previously employed", "previously worked", "former employee", "ever worked for", "ever been employed", "previous worker"], value: lg.previouslyEmployed },
+      { keys: ["previously employed", "previously been employed", "previously worked", "former employee", "ever worked for", "ever been employed", "been employed by", "previous worker"], value: lg.previouslyEmployed },
       { keys: ["relative", "family member", "immediate family"], value: lg.relativesAtCompany },
       { keys: ["security clearance"], value: lg.clearance },
       { keys: ["non-compete", "noncompete", "non compete", "restrictive covenant"], value: lg.nonCompete },
@@ -284,6 +284,13 @@ if (!window.__jobApplierLoaded) {
 
   // React comboboxes (modern Greenhouse, Ashby): type the value, wait for the
   // async option list to render, click the matching option.
+  // A combobox that holds several values (react-select isMulti, tag inputs,
+  // aria-multiselectable). Single-select comboboxes take one value by rule.
+  function isMultiValue(el) {
+    if (el.multiple || el.getAttribute("aria-multiselectable") === "true") return true;
+    return !!el.closest('.tag-input, [class*="multi" i], [aria-multiselectable="true"], [data-multiple], [class*="tag" i], [class*="chip" i]');
+  }
+
   function isCombobox(el) {
     return (
       el.getAttribute("role") === "combobox" ||
@@ -457,27 +464,35 @@ if (!window.__jobApplierLoaded) {
   }
 
   // Workday-style dropdowns: a <button aria-haspopup="listbox"> that opens a menu
-  async function fillListboxButton(el, value) {
+  // values: one string or a priority list. The menu is opened once and every
+  // candidate is tried against the options that appear. Returns the chosen
+  // option's text, or false. Only a menu that never shows options counts
+  // toward the dead-dropdown circuit breaker; "no candidate matched" does not.
+  async function fillListboxButton(el, values) {
+    const wants = (Array.isArray(values) ? values : [values]).map((v) => String(v).toLowerCase()).filter(Boolean);
     el.click();
-    const want = String(value).toLowerCase();
     const t0 = performance.now();
+    let sawOptions = false;
     for (let tries = 0; tries < 6; tries++) {
       await sleep(200);
       const opts = [...document.querySelectorAll('[role="option"], [role="listbox"] li, [role="menuitem"]')].filter(isVisible);
-      const match =
-        opts.find((o) => o.textContent.trim().toLowerCase() === want) ||
-        opts.find((o) => o.textContent.trim().toLowerCase().includes(want));
-      if (match) {
-        clickReact(match);
-        await sleep(100);
-        comboDeadStreak = 0;
-        return true;
+      if (opts.length) sawOptions = true;
+      for (const want of wants) {
+        const match =
+          opts.find((o) => o.textContent.trim().toLowerCase() === want) ||
+          opts.find((o) => o.textContent.trim().toLowerCase().includes(want));
+        if (match) {
+          clickReact(match);
+          await sleep(100);
+          comboDeadStreak = 0;
+          return match.textContent.trim() || true;
+        }
       }
-      if (performance.now() - t0 > 900 && !opts.length) break;
+      if (sawOptions || (performance.now() - t0 > 900 && !opts.length)) break;
     }
     // close the menu we opened so the page isn't left in a weird state
     el.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
-    comboDeadStreak++;
+    if (!sawOptions) comboDeadStreak++;
     return false;
   }
 
@@ -752,7 +767,7 @@ if (!window.__jobApplierLoaded) {
         continue;
       }
 
-      if (matches(text, CONSENT)) {
+      if (matches(text, CONSENT) && (type === "checkbox" || !matches(text, ["background check", "background screening"]))) {
         report.skipped.push(fieldQuestion(el) || "(consent — yours to sign)");
         continue;
       }
@@ -774,7 +789,8 @@ if (!window.__jobApplierLoaded) {
       // (Only for empty text/combobox fields, so we don't spam a filled one.)
       if (
         (isCombobox(el) || (el.tagName === "INPUT" && (type === "text" || !el.getAttribute("type")))) &&
-        !(el.value && el.value.trim())
+        !(el.value && el.value.trim()) &&
+        (!isCombobox(el) || isMultiValue(el))
       ) {
         if (matches(text, ["skills", "skill set", "key skills", "areas of expertise"]) &&
             !matches(text, ["clearance", "no skill"]) && (profile.skills || []).length) {
@@ -826,7 +842,7 @@ if (!window.__jobApplierLoaded) {
           // (unless force — country phone code must override a wrong geo-default)
           const cur = el.textContent.trim().toLowerCase();
           if (cur && !rule.force && !/select|choose|please|—|-$/i.test(cur) && cur.length > 2) ok = false;
-          else { ok = false; for (const c of cands) { if (comboDeadStreak >= 3) break; if (await fillListboxButton(el, String(c))) { ok = true; break; } } }
+          else ok = comboDeadStreak >= 3 ? false : await fillListboxButton(el, cands);
         }
         else if (el.tagName === "SELECT") {
           ok = false;
@@ -888,7 +904,8 @@ if (!window.__jobApplierLoaded) {
       // read like a prompt; a "References" or "Address" box must never get an essay.
       if (el.tagName === "TEXTAREA" && useAI) {
         const q = fieldQuestion(el);
-        if (q && looksLikePrompt(q)) aiTargets.push({ el, q });
+        const promptText = [q, el.getAttribute("placeholder") || ""].filter(Boolean).join(" ");
+        if (q && looksLikePrompt(promptText)) aiTargets.push({ el, q });
         else if (q) report.skipped.push(q);
       } else if (!rule) {
         const q = fieldQuestion(el);
