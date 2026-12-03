@@ -559,8 +559,11 @@ if (!window.__jobApplierLoaded) {
     if (el.type === "file") return false;
     if (el.getAttribute("aria-hidden") === "true") return true;
     if (el.tabIndex < 0 && !isCombobox(el) && el.tagName !== "BUTTON") return true;
+    // Offscreen means outside the DOCUMENT, not outside the current viewport: a
+    // page scrolled past its first fields must still fill them.
     const r = el.getBoundingClientRect();
-    if (r.right < 0 || r.bottom < 0 || r.left > (document.documentElement.scrollWidth || innerWidth) + 1000) return true;
+    const top = r.top + window.scrollY, left = r.left + window.scrollX;
+    if (left + r.width < 0 || top + r.height < 0 || left > (document.documentElement.scrollWidth || innerWidth) + 1000) return true;
     return false;
   }
 
