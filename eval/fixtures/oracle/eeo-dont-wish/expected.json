@@ -1,7 +1,7 @@
 {
   "fields": [
     {
-      "selector": "#_FOpt1:UIcmp:1001::content",
+      "selector": "[id=\"_FOpt1:UIcmp:1001::content\"]",
       "label": "First Name",
       "expect": {
         "equals": "Ada"
@@ -9,7 +9,7 @@
       "required": true
     },
     {
-      "selector": "#_FOpt1:UIcmp:1002::content",
+      "selector": "[id=\"_FOpt1:UIcmp:1002::content\"]",
       "label": "Last Name",
       "expect": {
         "equals": "Nakamura"
@@ -17,7 +17,7 @@
       "required": true
     },
     {
-      "selector": "#_FOpt1:UIcmp:1003::content",
+      "selector": "[id=\"_FOpt1:UIcmp:1003::content\"]",
       "label": "Email",
       "expect": {
         "equals": "ada.nakamura@example.com"
@@ -25,7 +25,7 @@
       "required": true
     },
     {
-      "selector": "#_FOpt1:UIcmp:1004::content",
+      "selector": "[id=\"_FOpt1:UIcmp:1004::content\"]",
       "label": "Phone",
       "expect": {
         "equals": "215-555-0142"
@@ -33,7 +33,7 @@
       "required": true
     },
     {
-      "selector": "#_FOpt1:UIcmp:1005::content",
+      "selector": "[id=\"_FOpt1:UIcmp:1005::content\"]",
       "label": "Resume/CV",
       "expect": {
         "equals": "Ada_Nakamura_Resume.pdf"
@@ -41,7 +41,7 @@
       "required": true
     },
     {
-      "selector": "#_FOpt1:UIcmp:1006::content",
+      "selector": "[id=\"_FOpt1:UIcmp:1006::content\"]",
       "label": "Gender",
       "expect": {
         "equals": "I don't wish to answer"
@@ -49,7 +49,7 @@
       "required": false
     },
     {
-      "selector": "#_FOpt1:UIcmp:1007::content",
+      "selector": "[id=\"_FOpt1:UIcmp:1007::content\"]",
       "label": "Ethnicity",
       "expect": {
         "equals": "I don't wish to answer"
@@ -57,7 +57,7 @@
       "required": false
     },
     {
-      "selector": "#_FOpt1:UIcmp:1008::content",
+      "selector": "[id=\"_FOpt1:UIcmp:1008::content\"]",
       "label": "Veteran Status",
       "expect": {
         "equals": "I don't wish to answer"
@@ -65,7 +65,7 @@
       "required": false
     },
     {
-      "selector": "#_FOpt1:UIcmp:1009::content",
+      "selector": "[id=\"_FOpt1:UIcmp:1009::content\"]",
       "label": "Disability Status",
       "expect": {
         "equals": "I do not wish to answer"
@@ -73,7 +73,7 @@
       "required": false
     },
     {
-      "selector": "#_FOpt1:UIcmp:1010::content",
+      "selector": "[id=\"_FOpt1:UIcmp:1010::content\"]",
       "label": "Are you legally authorized to work in the United States?",
       "expect": {
         "equals": "Yes"

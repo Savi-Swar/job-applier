@@ -52,11 +52,31 @@ const namings: Record<StyleName, Naming> = {
     extra: (f) => ({ "data-testid": `${camel(f.key)}-input` }),
   },
   rippling: { id: (f) => snake(f.key), name: (f) => snake(f.key), extra: () => ({}) },
-  dover: { id: (f) => `dover-${snake(f.key).replace(/_/g, "-")}`, name: (f) => camel(f.key), extra: () => ({}) },
-  oracle: { id: (_f, n) => `_FOpt1:UIcmp:${String(1000 + n)}::content`, name: (_f, n) => `_FOpt1:UIcmp:${String(1000 + n)}`, extra: (f) => ({ "aria-label": f.label }) },
-  successfactors: { id: (_f, n) => `__input${String(n)}`, name: (_f, n) => `field${String(n)}`, extra: (f) => ({ "aria-label": f.label }) },
-  taleo: { id: (_f, n) => `requisitionDescriptionInterface.ID${String(1500 + n)}`, name: (_f, n) => `ID${String(1500 + n)}`, extra: () => ({}) },
-  eightfold: { id: (f) => `ef-${snake(f.key)}`, name: (f) => snake(f.key), extra: (f) => ({ "data-test-id": `${snake(f.key)}-input` }) },
+  dover: {
+    id: (f) => `dover-${snake(f.key).replace(/_/g, "-")}`,
+    name: (f) => camel(f.key),
+    extra: () => ({}),
+  },
+  oracle: {
+    id: (_f, n) => `_FOpt1:UIcmp:${String(1000 + n)}::content`,
+    name: (_f, n) => `_FOpt1:UIcmp:${String(1000 + n)}`,
+    extra: (f) => ({ "aria-label": f.label }),
+  },
+  successfactors: {
+    id: (_f, n) => `__input${String(n)}`,
+    name: (_f, n) => `field${String(n)}`,
+    extra: (f) => ({ "aria-label": f.label }),
+  },
+  taleo: {
+    id: (_f, n) => `requisitionDescriptionInterface.ID${String(1500 + n)}`,
+    name: (_f, n) => `ID${String(1500 + n)}`,
+    extra: () => ({}),
+  },
+  eightfold: {
+    id: (f) => `ef-${snake(f.key)}`,
+    name: (f) => snake(f.key),
+    extra: (f) => ({ "data-test-id": `${snake(f.key)}-input` }),
+  },
   custom: { id: (f) => snake(f.key), name: (f) => snake(f.key), extra: () => ({}) },
 };
 
@@ -116,6 +136,9 @@ interface Rendered {
   forbidden?: ForbiddenField;
 }
 
+/** A selector for an id. Oracle/Taleo ids contain ':' and '.', which break `#id`. */
+const sel = (id: string): string => (/^[A-Za-z_][\w-]*$/.test(id) ? `#${id}` : `[id="${id}"]`);
+
 function renderField(style: StyleName, f: FieldSpec, n: number): Rendered {
   const nm = namings[style];
   const id = nm.id(f, n);
@@ -124,7 +147,7 @@ function renderField(style: StyleName, f: FieldSpec, n: number): Rendered {
   const extra = attrs({ ...nm.extra(f), ...f.attrs });
   const w: Widget = f.widget;
   let inner = "";
-  let observe = `#${id}`;
+  let observe = sel(id);
   let labelFor = true;
   switch (w.w) {
     case "text":
@@ -137,7 +160,7 @@ function renderField(style: StyleName, f: FieldSpec, n: number): Rendered {
       inner = `<select id="${id}"${nameAttr}${extra}><option value="">${esc(w.placeholder ?? "Please select")}</option>${w.options.map((o, i) => `<option value="${String(i + 1)}">${esc(o)}</option>`).join("")}</select>`;
       break;
     case "rselect":
-      observe = `#${id}-container`;
+      observe = sel(`${id}-container`);
       inner =
         `<div id="${id}-container" class="select__container" data-value="" data-options='${esc(JSON.stringify(w.options)).replace(/'/g, "&#39;")}'${w.async ? " data-async" : ""}${w.dead ? " data-dead" : ""}>` +
         `<div class="select__control"><div class="select__value-container"><div class="select__placeholder">Select...</div>` +
@@ -149,7 +172,7 @@ function renderField(style: StyleName, f: FieldSpec, n: number): Rendered {
     case "radio": {
       labelFor = false;
       const idx = w.options.indexOf(f.expectOption ?? "");
-      observe = `#${id}-${String(idx < 0 ? 0 : idx)}`;
+      observe = sel(`${id}-${String(idx < 0 ? 0 : idx)}`);
       inner =
         `<div class="radio-group" role="radiogroup">` +
         w.options
@@ -169,11 +192,11 @@ function renderField(style: StyleName, f: FieldSpec, n: number): Rendered {
       break;
     case "yesno":
       labelFor = false;
-      observe = `#${id}-group`;
+      observe = sel(`${id}-group`);
       inner = `<div id="${id}-group" class="yesno" data-value=""><button type="button" aria-pressed="false">Yes</button><button type="button" aria-pressed="false">No</button></div>`;
       break;
     case "tags":
-      observe = `#${id}-tags`;
+      observe = sel(`${id}-tags`);
       inner = `<div id="${id}-tags" class="tag-input" data-value="" data-options='${esc(JSON.stringify(w.options)).replace(/'/g, "&#39;")}'><span class="tags"></span><input id="${id}"${nameAttr} role="combobox" aria-autocomplete="list" autocomplete="off" type="text"${extra}></div>`;
       break;
     case "file":
