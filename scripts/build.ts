@@ -4,7 +4,7 @@ import { mkdirSync } from "node:fs";
 
 mkdirSync("extension/dist", { recursive: true });
 await build({
-  entryPoints: { safety: "src/extension/safety-entry.ts" },
+  entryPoints: { safety: "src/extension/safety-entry.ts", telemetry: "src/extension/telemetry-entry.ts" },
   bundle: true,
   format: "iife",
   target: ["chrome120"],
