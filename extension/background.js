@@ -1,7 +1,7 @@
 // Service worker: Gemini API calls (content scripts can't cross CORS) + the
 // morning briefing alarm.
 
-importScripts("parser.js", "sources.js", "dist/telemetry.js");
+importScripts("parser.js", "sources.js", "dist/telemetry.js", "dist/routing.js");
 
 // ---------- opt-in telemetry (single writer; see src/telemetry/service.ts) ----------
 // Off until the user turns it on in Options. Events carry counts and enums only.
@@ -191,6 +191,16 @@ chrome.notifications.onClicked.addListener((id) => {
 // quota runs dry we fall through the chain, and when a key is exhausted we
 // rotate to the next one. Field autofill never touches the API at all.
 const GEMINI_MODELS = ["gemini-flash-latest", "gemini-flash-lite-latest", "gemini-2.0-flash"];
+// Cost-aware routing (src/llm/routing.ts, bundled into dist/routing.js): short,
+// structured calls try the cheap model first; essays, long postings and users
+// who picked "best quality" in Options try the strong one first. Either way the
+// whole chain is still walked on quota errors.
+const ROUTING = typeof self !== "undefined" && self.__japRouting ? self.__japRouting : null;
+function modelOrder({ json, long, promptChars, preference }) {
+  if (!ROUTING) return GEMINI_MODELS;
+  const kind = json ? "json" : long ? "task" : "draft";
+  return ROUTING.orderModels({ kind, promptChars, long, preference: preference === "quality" ? "quality" : "cost" });
+}
 const geminiUrl = (model, key) =>
   `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(key)}`;
 
@@ -594,7 +604,8 @@ async function callGemini(prompt, { json = false, long = false } = {}) {
   });
 
   let lastDetail = "";
-  for (const model of GEMINI_MODELS) {
+  const order = modelOrder({ json, long, promptChars: prompt.length, preference: llmSettings.modelPreference });
+  for (const model of order) {
     for (const key of keys) {
       let res;
       try {

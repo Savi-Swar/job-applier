@@ -93,6 +93,15 @@
       <b>per model per key</b>; the tool auto-falls-back across 3 models, and you can paste
       <b>several keys separated by commas</b> (each free at aistudio.google.com) to multiply your headroom.</p>
       <div class="grid"><div class="field full"><input type="password" id="apiKey" placeholder="AIza… / AQ.…"></div></div>
+      <label style="display:flex;gap:10px;align-items:center;margin-top:12px">
+        <span style="font-weight:600">AI model preference</span>
+        <select id="modelPreference" style="max-width:260px">
+          <option value="cost">Lowest cost (cheap model first for short answers)</option>
+          <option value="quality">Best quality (strong model first for everything)</option>
+        </select>
+      </label>
+      <p class="hint" style="margin-top:6px">Cover letters, tailoring and long postings always start on the stronger
+      model. The popup shows what each application actually cost.</p>
     </div>
 
     <div class="card" id="telemetryCard">

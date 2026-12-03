@@ -187,7 +187,8 @@ function migrated(p) {
 }
 
 async function load() {
-  const { apiKey, profile, theme } = await chrome.storage.local.get(["apiKey", "profile", "theme"]);
+  const { apiKey, profile, theme, settings = {} } = await chrome.storage.local.get(["apiKey", "profile", "theme", "settings"]);
+  document.getElementById("modelPreference").value = settings.modelPreference === "quality" ? "quality" : "cost";
   const dark = theme === "dark";
   document.documentElement.dataset.theme = dark ? "dark" : "light";
   // Personal-use default key (also hardcoded in background.js as the fallback).
@@ -211,7 +212,7 @@ load();
 
 let dirty = false;
 document.addEventListener("input", (e) => {
-  if (e.target.matches("[data-k], #apiKey, #answers, #expJson")) dirty = true;
+  if (e.target.matches("[data-k], #apiKey, #answers, #expJson, #modelPreference")) dirty = true;
 });
 window.addEventListener("beforeunload", (e) => {
   if (dirty) e.preventDefault(); // browser shows "leave site?" prompt
@@ -245,8 +246,11 @@ document.getElementById("save").addEventListener("click", async () => {
   profile.skills = (profile.skillsText || "").split(/[,\n]/).map((s) => s.trim()).filter(Boolean);
   delete profile.current; delete profile.salaryExpectation; delete profile.availability; delete profile.source;
 
+  // settings is shared with other toggles (claudeBridge); merge, never replace
+  const { settings: prevSettings = {} } = await chrome.storage.local.get("settings");
   await chrome.storage.local.set({
     apiKey: document.getElementById("apiKey").value.trim(),
+    settings: { ...prevSettings, modelPreference: document.getElementById("modelPreference").value },
     profile,
     profileConfirmed: true, // powers the Today-tab setup checklist
   });
