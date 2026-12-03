@@ -43,6 +43,18 @@ export default tseslint.config(
       ],
     },
   },
+  // Tests: non-null assertions and casts on DOM lookups are the normal idiom.
+  {
+    files: ["src/**/*.test.ts"],
+    rules: {
+      "@typescript-eslint/no-non-null-assertion": "off",
+      "@typescript-eslint/non-nullable-type-assertion-style": "off",
+      "@typescript-eslint/no-unnecessary-type-assertion": "off",
+      "@typescript-eslint/no-confusing-void-expression": "off",
+      "@typescript-eslint/no-unnecessary-condition": "off",
+      "@typescript-eslint/unbound-method": "off",
+    },
+  },
   // Legacy extension JS (pre-TypeScript): keep it honest, not pretty. Each file is
   // migrated into src/ over the quarter; until then only real errors fail CI.
   {
