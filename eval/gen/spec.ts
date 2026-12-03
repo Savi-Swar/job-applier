@@ -52,6 +52,11 @@ export type StyleName =
   | "jobvite"
   | "bamboohr"
   | "rippling"
+  | "dover"
+  | "oracle"
+  | "successfactors"
+  | "taleo"
+  | "eightfold"
   | "custom";
 
 export type Step = { action: "fill" } | { action: "click"; selector: string } | { action: "confirm_submit" };

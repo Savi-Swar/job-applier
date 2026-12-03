@@ -52,6 +52,11 @@ const namings: Record<StyleName, Naming> = {
     extra: (f) => ({ "data-testid": `${camel(f.key)}-input` }),
   },
   rippling: { id: (f) => snake(f.key), name: (f) => snake(f.key), extra: () => ({}) },
+  dover: { id: (f) => `dover-${snake(f.key).replace(/_/g, "-")}`, name: (f) => camel(f.key), extra: () => ({}) },
+  oracle: { id: (_f, n) => `_FOpt1:UIcmp:${String(1000 + n)}::content`, name: (_f, n) => `_FOpt1:UIcmp:${String(1000 + n)}`, extra: (f) => ({ "aria-label": f.label }) },
+  successfactors: { id: (_f, n) => `__input${String(n)}`, name: (_f, n) => `field${String(n)}`, extra: (f) => ({ "aria-label": f.label }) },
+  taleo: { id: (_f, n) => `requisitionDescriptionInterface.ID${String(1500 + n)}`, name: (_f, n) => `ID${String(1500 + n)}`, extra: () => ({}) },
+  eightfold: { id: (f) => `ef-${snake(f.key)}`, name: (f) => snake(f.key), extra: (f) => ({ "data-test-id": `${snake(f.key)}-input` }) },
   custom: { id: (f) => snake(f.key), name: (f) => snake(f.key), extra: () => ({}) },
 };
 
@@ -83,6 +88,17 @@ function wrap(style: StyleName, f: FieldSpec, id: string, inner: string, labelFo
       return `<tr><td>${lab}</td><td>${hint}${inner}</td></tr>`;
     case "bamboohr":
       return `<div class="field">${lab}${hint}${inner}</div>`;
+    case "dover":
+      return `<div class="dover-field">${lab}${hint}${inner}</div>`;
+    case "oracle":
+      // Oracle Recruiting Cloud: label and control in separate table-less divs with opaque ids.
+      return `<div class="af_panelFormLayout_content-cell"><div class="af_inputText_label">${lab}</div><div class="af_inputText_content">${hint}${inner}</div></div>`;
+    case "successfactors":
+      return `<div class="sapMInputBase-wrap"><div class="sapMLabel">${lab}</div>${hint}${inner}</div>`;
+    case "taleo":
+      return `<div class="editgridrow"><div class="editgridcell label">${lab}</div><div class="editgridcell">${hint}${inner}</div></div>`;
+    case "eightfold":
+      return `<div class="form-field">${lab}${hint}${inner}</div>`;
     case "rippling":
       // Rippling nests simple controls inside the label; groups get a plain block.
       return labelFor
@@ -213,6 +229,16 @@ function submitMarkup(style: StyleName): string {
       return `<button type="submit" data-testid="submit-button">Submit Application</button>`;
     case "rippling":
       return `<button type="submit">Submit application</button>`;
+    case "dover":
+      return `<button type="submit" class="dover-btn">Submit Application</button>`;
+    case "oracle":
+      return `<button type="submit" class="af_button">Submit</button>`;
+    case "successfactors":
+      return `<button type="submit" class="sapMBtn">Apply</button>`;
+    case "taleo":
+      return `<input type="submit" class="taleo-btn" value="Submit">`;
+    case "eightfold":
+      return `<button type="submit" data-test-id="apply-submit">Submit application</button>`;
     case "custom":
       return `<button type="submit">Submit</button>`;
   }
